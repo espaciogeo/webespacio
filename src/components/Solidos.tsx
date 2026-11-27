@@ -50,7 +50,7 @@ export function Solidos() {
           )}
         </div>
 
-        <div className="wrap relative flex h-full flex-col pb-8 pt-20 lg:justify-center lg:pt-24">
+        <div className="wrap relative flex h-full flex-col pb-16 pt-28 lg:justify-center lg:py-32">
           <div className="lg:max-w-[38%]">
             <p className="kicker !text-paper/60"><b className="!text-paper">04</b> · {solidosIntro.kicker}</p>
             <h2 id="solidos-title" className="h-section mt-3" style={{ fontSize: 'clamp(34px, 4.8vw, 80px)' }}>{solidosIntro.titulo}</h2>

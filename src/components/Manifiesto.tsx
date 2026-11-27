@@ -89,7 +89,7 @@ export function Manifiesto() {
           </div>
           <figure className="col-span-6 col-start-7 -mt-2 hidden sm:block lg:col-span-2 lg:col-start-11 lg:mt-24">
             <div className="aspect-[4/3] overflow-hidden rotate-[1.5deg] shadow-[0_18px_30px_-20px_var(--shadow-strong)]">
-              <Img name="vesica-lapiz" alt="Vesica piscis trazada a lápiz sobre papel" sizes="(min-width:1024px) 16vw, 45vw" className="h-full w-full object-cover" />
+              <Img name="home-manifiesto" alt="Vesica piscis trazada a lápiz sobre papel" sizes="(min-width:1024px) 16vw, 45vw" className="h-full w-full object-cover" />
             </div>
             <figcaption className="kicker mt-3 !normal-case !tracking-normal">{manifiesto.nota}</figcaption>
           </figure>

@@ -13,7 +13,7 @@ export default function ClaseGratuita() {
         <div className="grid overflow-hidden rounded-[28px] bg-ink lg:grid-cols-12">
           <div className="p-6 sm:p-9 lg:col-span-8 lg:p-12"><ClaseCard /></div>
           <div className="relative hidden lg:col-span-4 lg:block">
-            <MediaImgLocal name="taller-grupo" alt="Grupo de estudiantes en un taller presencial" />
+            <MediaImgLocal name="home-clase-gratuita" alt="Clase gratuita de Geometría Sagrada en vivo" />
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ import type { PageData } from '../types';
 import { MaskTitle, WpForm } from '../components/site/Bits';
 import { Img } from '../lib/Img';
 import { Trazo } from '../components/site/Trazo';
+import { Torbellino } from '../components/site/Torbellino';
 import { Blog } from '../components/Blog';
 import { Equipo } from '../components/Equipo';
 import { clase, links, redes } from '../content';
@@ -15,34 +16,6 @@ const S3 = Math.sqrt(3);
 const hex = (r: number) => Array.from({ length: 6 }, (_, k) => [r * Math.cos((k * Math.PI) / 3), r * Math.sin((k * Math.PI) / 3)]);
 
 /* ---------- Trazos propios de la página ---------- */
-function Torbellino() {
-  // torbellino: círculos que crecen sobre espirales logarítmicas, del átomo (centro) a la galaxia (borde)
-  const ARMS = 6, STEPS = 15;
-  const arms = Array.from({ length: ARMS }, (_, a) => Array.from({ length: STEPS }, (_, i) => {
-    const th = (a * 2 * Math.PI) / ARMS + i * 0.42, rho = 0.1 * Math.pow(1.27, i);
-    return { x: rho * Math.cos(th), y: rho * Math.sin(th), r: rho * 0.34, i };
-  }));
-  const spiral = (a: number) => Array.from({ length: 141 }, (_, k) => { const i = k / 10, th = (a * 2 * Math.PI) / ARMS + i * 0.42, rho = 0.1 * Math.pow(1.27, i); return `${(rho * Math.cos(th)).toFixed(3)},${(rho * Math.sin(th)).toFixed(3)}`; }).join(' ');
-  return (
-    <svg viewBox="-4.2 -4.2 8.4 8.4" className="h-full w-full overflow-visible" role="img" aria-label="Torbellino: el mismo patrón desde el átomo hasta la galaxia">
-      <g className="qh-spin">
-        <g fill="none" stroke="var(--pencil)" strokeWidth={0.012}>
-          {Array.from({ length: ARMS }, (_, a) => <polyline key={a} points={spiral(a)} />)}
-        </g>
-        {arms.map((arm, a) => (
-          <g key={a} fill="none" stroke="var(--ink)">
-            {arm.map((c) => <circle key={c.i} cx={c.x} cy={c.y} r={c.r} strokeWidth={0.008 + c.r * 0.03} opacity={0.35 + (c.i / STEPS) * 0.65} />)}
-          </g>
-        ))}
-        <circle r={0.05} fill="var(--accent)" />
-      </g>
-      <g fill="var(--accent-ink)" style={{ fontFamily: 'var(--font-mono)' }} fontSize={0.17}>
-        <text x={0.16} y={0.42}>átomo</text>
-        <text x={2.2} y={-3.25}>galaxia</text>
-      </g>
-    </svg>
-  );
-}
 
 function Helice() {
   const pts = (ph: number) => Array.from({ length: 81 }, (_, i) => { const y = i * 0.1 - 4; return `${(Math.sin(y * 1.25 + ph) * 1.1).toFixed(3)},${y.toFixed(2)}`; });
@@ -117,10 +90,10 @@ const pilaresQH = [
 ];
 
 const propuestasQH = [
-  { titulo: 'Clases gratuitas', img: 'monique-taller', texto: 'Un sábado al mes, nos encontramos en vivo y en directo desde nuestra web para compartir y multiplicar este conocimiento con todo el mundo. ¡Registrate y sumate a nuestras clases!', href: links.claseGratuita },
-  { titulo: 'Nuestros eBooks', img: 'trazo-compas-2', texto: '¿Quieres comenzar a aprender Geometría Sagrada? Nuestros eBooks son ideales entonces. Aprenderás los principios básicos y tus primeros trazos… ¡y además tendrás regalos sorpresa!', href: links.ebook },
+  { titulo: 'Clases gratuitas', img: 'qh-clases-gratuitas', texto: 'Un sábado al mes, nos encontramos en vivo y en directo desde nuestra web para compartir y multiplicar este conocimiento con todo el mundo. ¡Registrate y sumate a nuestras clases!', href: links.claseGratuita },
+  { titulo: 'Nuestros eBooks', img: 'qh-ebooks', texto: '¿Quieres comenzar a aprender Geometría Sagrada? Nuestros eBooks son ideales entonces. Aprenderás los principios básicos y tus primeros trazos… ¡y además tendrás regalos sorpresa!', href: links.ebook },
   { titulo: 'Nuestros cursos', img: 'trazo-toro', texto: 'La Geometría Sagrada se aplica en 4 pilares: Trazos, Construcciones, Armonización de Espacios y Medicina de las Formas. Hay un curso para cada opción. ¡Conoce nuestras propuestas!', href: links.cursos },
-  { titulo: 'Formación profesional', img: 'taller-alumnas', texto: 'Más de 2000 estudiantes en todo el mundo están aprendiendo de manera profesional este conocimiento ancestral, y todo desde sus casas. ¡Hace click para conocer más!', href: links.formacionInfo },
+  { titulo: 'Formación profesional', img: 'qh-formacion', texto: 'Más de 2000 estudiantes en todo el mundo están aprendiendo de manera profesional este conocimiento ancestral, y todo desde sus casas. ¡Hace click para conocer más!', href: links.formacionInfo },
 ];
 
 type FormBlock = { t: 'form'; name: string; fields: any[]; submit: string; formId: string; postId: string; redirect?: string };

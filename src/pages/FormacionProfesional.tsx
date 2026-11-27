@@ -45,12 +45,12 @@ const TESTIMONIOS = [
   { texto: 'Es una medicina. Al respirar y recorrer los trazos siento ajustes internos, claridad y hasta mensajes de mis ancestros que me ayudan a sanar y encontrar verdadero sentido.', nombre: 'Gracia B.', lugar: 'Estudiante de nuestra Formación, en Colombia', pais: 'co' },
 ];
 const SALIDAS = [
-  { t: 'Brindar asesoramiento en armonización y limpieza de ambientes', x: 'Para limpiar, cuidar y proteger la energía de las casas y oficinas de tu comunidad.', img: 'trazo-toro' },
-  { t: 'Ofrecer tus servicios como Terapista Geómetra', x: 'O complementarlos con tu actividad, y ayudar a las personas a reordenarse energética y geométricamente.', img: 'monique-taller' },
+  { t: 'Brindar asesoramiento en armonización y limpieza de ambientes', x: 'Para limpiar, cuidar y proteger la energía de las casas y oficinas de tu comunidad.', img: 'fp-armonizacion' },
+  { t: 'Ofrecer tus servicios como Terapista Geómetra', x: 'O complementarlos con tu actividad, y ayudar a las personas a reordenarse energética y geométricamente.', img: 'fp-terapista' },
   { t: 'Ofrecer tus propios cursos y talleres en tu ciudad', x: 'Y viajar por el mundo compartiendo y multiplicando, con el aval y promoción del Espacio de Geometría Sagrada.', img: 'taller-grupo' },
   { t: 'Aplicar en tu propia vida', x: 'Cada una de las herramientas que este conocimiento ofrece, con absoluta Maestría, alcanzando un profundo nivel de conocimiento acerca de ti.', img: 'trazo-compas' },
   { t: 'Formar parte del staff de Formadores Geómetras', x: 'Lo que te ayudará a ganar visibilidad internacional al mismo tiempo que te posicionará como referente en tu localidad.', img: 'equipo-retrato' },
-  { t: 'Acceder a programas de formación continua', x: 'Para sumar más saberes y experiencias, con los líderes más influyentes en el campo del desarrollo del potencial humano.', img: 'construccion-manos' },
+  { t: 'Acceder a programas de formación continua', x: 'Para sumar más saberes y experiencias, con los líderes más influyentes en el campo del desarrollo del potencial humano.', img: 'fp-formacion-continua' },
 ];
 // Formulario de contacto con mensaje (el de la página del Dossier en WordPress: nombre, email y mensaje)
 export const CONTACTO = { name: 'Contacto', formId: 'd050aec', postId: '32072', submit: 'Enviar consulta', fields: [
@@ -151,7 +151,7 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
         {/* PENDIENTE: Pablo pasa la foto de la Formación Profesional */}
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-full lg:[&_img]:absolute lg:[&_img]:inset-0">
-            <Img name="taller-alumnas" alt="Alumnas de la Formación trazando Geometría Sagrada" sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
+            <Img name="fp-la-formacion" alt="Alumnas de la Formación trazando Geometría Sagrada" sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>

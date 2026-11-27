@@ -44,10 +44,10 @@ export function Hero() {
           {/* "Geometría Sagrada" en Playfair Display (solo acá), alineado a la izquierda; la flor de la vida queda a la derecha sin pisarse */}
           <h1 id="hero-title" className={`u237 display hero-playfair mb-6 select-none lg:mb-8 ${ready || reduced ? 'is-in is-drawn' : ''}`}
             style={{ fontSize: 'clamp(44px, min(13vw, 19svh), 112px)' }}>
-            <span className="u237-ln"><span className="u237-in" style={{ ['--i' as string]: 0, ['--d' as string]: '350ms' }}>Geometría</span></span>
+            <span className="u237-ln"><span className="u237-in" style={{ ['--i' as string]: 0, ['--d' as string]: '350ms' }}>Del compás</span></span>
             <span className="u237-ln relative">
               <span className="relative inline-block">
-              <span className="u237-in" style={{ ['--i' as string]: 1, ['--d' as string]: '350ms' }}>Sagrada</span>
+              <span className="u237-in" style={{ ['--i' as string]: 1, ['--d' as string]: '350ms' }}>a tu vida</span>
               <svg className="u237-u absolute left-0 h-[0.14em] w-full" style={{ bottom: '-0.04em', transitionDelay: '1.5s' }} viewBox="0 0 210 22" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 14c30-8 62-9 96-5s70 6 108-4" />
               </svg>

@@ -140,7 +140,7 @@ function Piece({ g, dark }: { g: Group; dark?: boolean }) {
 const MEDIA = new Set(['images', 'image', 'gallery', 'video', 'map']);
 const WIDE = new Set(['compare', 'plans', 'tickets', 'table', 'embed', 'bookbuy', 'calculator', 'stats', 'videos', 'cards', 'steps', 'quotes']);
 
-type Sec = { blocks: Block[]; kicker?: string; id?: string; tone?: 'dark' | 'soft' };
+type Sec = { blocks: Block[]; kicker?: string; id?: string; tone?: 'dark' | 'soft' | 'azul'; centrado?: boolean; tituloCentrado?: boolean };
 // sinMargen: sin la columna vacía de la izquierda cuando la sección no tiene kicker (hoy solo Formación profesional).
 export function Sections({ sections, narrow = false, sinMargen = false }: { sections: Sec[]; narrow?: boolean; sinMargen?: boolean }) {
   return (
@@ -157,11 +157,11 @@ export function Sections({ sections, narrow = false, sinMargen = false }: { sect
         const flip = si % 2 === 1;
         const dark = s.tone === 'dark';
         const libre = sinMargen && !s.kicker;
-        const tone = dark ? 'bg-ink text-paper [&_.text-ink-2]:text-paper/80 [&_.prose-egs]:text-paper/85 [&_.prose-egs_strong]:text-paper [&_.kicker]:text-paper/70 [&_.kicker_b]:text-paper' : s.tone === 'soft' ? 'bg-[var(--paper-2)]' : '';
+        const tone = s.tone === 'azul' ? 'bg-[#094372] text-white [&_.kicker]:text-white/80 ' : dark ? 'bg-ink text-paper [&_.text-ink-2]:text-paper/80 [&_.prose-egs]:text-paper/85 [&_.prose-egs_strong]:text-paper [&_.kicker]:text-paper/70 [&_.kicker_b]:text-paper' : s.tone === 'soft' ? 'bg-[var(--paper-2)]' : '';
         return (
-          <section key={si} id={s.id} data-rv className={`rv border-t hairline py-[var(--section-y)] scroll-mt-24 ${tone}`}>
+          <section key={si} id={s.id} data-rv className={`rv border-t hairline py-[var(--section-y)] scroll-mt-24 ${tone} ${s.centrado ? 'text-center' : ''}`}>
             <div className="wrap grid grid-cols-12 gap-x-4 gap-y-8">
-              {!libre && <p className={`kicker col-span-12 ${wide ? '' : 'lg:col-span-2'}`}>{s.kicker}</p>}
+              {!libre && s.kicker && <p className={`kicker col-span-12 ${wide || s.centrado ? '' : 'lg:col-span-2'} ${s.centrado ? 'text-center' : ''}`}>{s.kicker}</p>}
               {split ? (
                 <>
                   <div className={`col-span-12 flex min-w-0 flex-col gap-6 ${libre ? (flip ? 'lg:col-span-6 lg:order-3 lg:col-start-7' : 'lg:col-span-6') : `lg:col-span-5 ${flip ? 'lg:order-3 lg:col-start-8' : ''}`}`}>
@@ -173,8 +173,8 @@ export function Sections({ sections, narrow = false, sinMargen = false }: { sect
                   </div>
                 </>
               ) : (
-                <div className={`col-span-12 flex min-w-0 flex-col gap-6 ${libre ? (wide ? '' : 'lg:col-span-10') : narrow ? 'lg:col-span-7 lg:col-start-3' : wide ? '' : 'lg:col-span-9'}`}>
-                  {title && <Piece g={title} />}
+                <div className={`col-span-12 flex min-w-0 flex-col gap-6 ${s.centrado ? 'lg:col-span-12 items-center text-center' : libre ? (wide ? '' : 'lg:col-span-10') : narrow ? 'lg:col-span-7 lg:col-start-3' : wide ? '' : 'lg:col-span-9'}`}>
+                  <div className={s.tituloCentrado ? 'text-center' : ''}>{title && <Piece g={title} />}</div>
                   {rest.map((g, i) => <Piece key={i} g={g} />)}
                 </div>
               )}

@@ -75,12 +75,8 @@ export const formacionesIndex = {
         facts: [{ label: 'Duración', value: '2 noches y dos días' }, { label: 'Cupos', value: '30 personas' }, { label: 'Hoy', value: P.experiencias.uruguay.hoy }], cta: 'Reservar mi lugar' },
       { path: '/formaciones/experiencias/buenos-aires-28-de-noviembre/', size: 'm', kicker: 'Workshop · 28 de noviembre', title: 'Experiencias Geométricas · Volumen 3', image: IMG.entrada,
         facts: [{ label: 'Duración', value: '1 día, de 10.45 a 16.30 hs' }, { label: 'Lugar', value: 'Belgrano, Buenos Aires' }, { label: 'Desde', value: P.experiencias.buenosAires.opciones[0].precio }], cta: 'Elegí tu entrada' },
-      { path: '/formaciones/experiencias/presentacion-del-libro/', size: 's', kicker: '7 de noviembre', title: 'Presentación del libro', image: IMG.libroMockup,
-        facts: [{ label: 'Para quién', value: 'Lectores, Estudiantes y Formadores' }, { label: 'Duración', value: '45 minutos' }], cta: 'Confirmar mi lugar' },
     ] },
     { title: 'Comunidad', items: [
-      { path: '/formaciones/club-formadores/', size: 'l', kicker: 'Club', title: 'Club Formadores Geómetras', image: 'local:taller-alumnas',
-        facts: [{ label: 'Para quién', value: 'Formadores certificados del Espacio' }, { label: 'Duración', value: 'Plan mensual o anual' }, { label: 'Desde', value: 'USD 0 (validación)' }], cta: 'Ver opciones' },
       { path: '/clase-gratuita/', size: 'm', kicker: 'Gratis · un sábado al mes', title: 'Clase gratuita mensual', image: 'local:vesica-lapiz',
         facts: [{ label: 'Para quién', value: 'Para dar tus primeros pasos' }, { label: 'Duración', value: 'Una clase en vivo por mes' }], cta: 'Inscribite gratis' },
     ] },

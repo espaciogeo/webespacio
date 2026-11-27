@@ -36,10 +36,10 @@ export function MaskTitle({ text, className = '', style }: { text: string; class
   );
 }
 
-export function PageHero({ kicker, title, lede, trazo, children, facts, image, breadcrumb }: { kicker: string; title: string; lede?: string; trazo: TrazoTipo; children?: React.ReactNode; facts?: { label: string; value: string }[]; image?: MediaRef | null; breadcrumb?: { label: string; href: string }[] }) {
+export function PageHero({ kicker, title, lede, trazo, children, facts, subtitle, alineado, image, breadcrumb }: { kicker: string; title: string; lede?: string; trazo: TrazoTipo; children?: React.ReactNode; facts?: { label: string; value: string }[]; subtitle?: string; alineado?: 'centro'; image?: MediaRef | null; breadcrumb?: { label: string; href: string }[] }) {
   return (
-    <section className="wrap relative grid grid-cols-12 items-end gap-x-4 gap-y-8 pb-[7svh] pt-28 sm:pt-32 lg:min-h-[64svh] lg:pt-36">
-      <div className="col-span-12 min-w-0 lg:col-span-8">
+    <section className={`wrap relative grid grid-cols-12 gap-x-4 gap-y-8 pb-[7svh] pt-28 sm:pt-32 lg:pt-36 ${alineado ? 'items-center' : 'items-end lg:min-h-[64svh]'}`}>
+      <div className={`col-span-12 min-w-0 lg:col-span-8 ${alineado ? 'lg:-translate-y-10' : ''}`}>
         {breadcrumb && (
           <nav aria-label="Ruta" className="mb-5">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-ink-2">
@@ -49,6 +49,7 @@ export function PageHero({ kicker, title, lede, trazo, children, facts, image, b
         )}
         <p className="kicker">{kicker}</p>
         <MaskTitle text={title} className="display mt-5" style={{ fontSize: title.length > 48 ? 'var(--fs-article)' : 'var(--fs-hero)', lineHeight: 0.98 }} />
+        {subtitle && <p className="mt-3 font-display text-[clamp(20px,2vw,28px)] font-medium leading-snug text-ink-2">{subtitle}</p>}
         {lede && <p className="mt-7 max-w-[56ch] text-reading leading-relaxed text-ink-2">{lede}</p>}
         {facts && facts.length > 0 && (
           <dl className="mt-8 grid max-w-[880px] grid-cols-1 gap-x-6 gap-y-4 border-t hairline pt-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
@@ -65,9 +66,9 @@ export function PageHero({ kicker, title, lede, trazo, children, facts, image, b
       <div className={`pointer-events-none relative col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 lg:self-center ${image ? '' : 'col-span-8 col-start-3 sm:col-span-6 sm:col-start-4'}`}>
         {image ? (
           <div className="relative">
-            <Trazo tipo={trazo} className="absolute inset-0 w-full opacity-60 lg:-inset-[12%] lg:w-[124%]" />
-            <div className="relative mx-auto max-w-[420px] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-40px_var(--shadow-strong)]">
-              <MediaImg m={image} alt="" eager sizes="(min-width:1024px) 30vw, 80vw" className="h-auto w-full" />
+            {(trazo as string) !== 'ninguno' && <Trazo tipo={trazo} className="absolute inset-0 w-full opacity-60 lg:-inset-[12%] lg:w-[124%]" />}
+            <div className="relative mx-auto max-w-[420px] overflow-hidden rounded-[24px] bg-white shadow-[0_30px_60px_-40px_var(--shadow-strong)]">
+              <MediaImg m={image} alt="" eager sizes="(min-width:1024px) 30vw, 80vw" className="h-auto w-full [filter:brightness(1.06)_contrast(1.04)]" />
             </div>
           </div>
         ) : <Trazo tipo={trazo} className="w-full" />}

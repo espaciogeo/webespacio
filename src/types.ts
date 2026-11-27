@@ -24,15 +24,15 @@ export type Block =
   | { t: 'compare'; cols: { id: string; name: string; highlight?: boolean }[]; groups: { title: string; rows: { label: string; cells: (string | boolean | string[])[] }[] }[]; ctas: { text: string; href: string }[][]; note?: string; currency?: string }
   | { t: 'plans'; regions: { id: string; name: string; plans: { id: string; name: string; price: string; per?: string; badge?: string; lead?: string; includes: string[]; note?: string; cta: { text: string; href: string } }[] }[] }
   | { t: 'tickets'; items: { img?: MediaRef | null; kicker: string; title: string; text: string; before?: string; price: string; items: string[]; cta: { text: string; href: string }; note?: string }[] }
-  | { t: 'bookbuy'; ar: { title: string; pack: string; price: string; href: string; note: string; disclaimer: string }; stores: { intro: string; items: { name: string; text: string; href: string; cta: string }[]; notes: string[] }; world: { intro: string; countries: { name: string; region: string; href: string }[]; note: string } };
+  | { t: 'bookbuy'; ar: { title: string; img?: string | null; pack: string; price: string; href: string; note: string; disclaimer: string }; stores: { intro: string; items: { name: string; text: string; href: string; cta: string }[]; notes: string[] }; world: { intro: string; countries: { name: string; region: string; href: string }[]; note: string } };
 
 export type PageKind = 'institucional' | 'legal' | 'producto' | 'confirmacion';
 export type Fact = { label: string; value: string };
 export type PageData = {
   id: string; slug: string; path: string; kind: PageKind; title: string; date: string; modified: string;
-  seo: { title: string; description: string }; noindex: boolean; sections: { blocks: Block[]; title?: string; kicker?: string; id?: string; tone?: 'dark' | 'soft' }[];
+  seo: { title: string; description: string }; noindex: boolean; sections: { blocks: Block[]; title?: string; kicker?: string; id?: string; tone?: 'dark' | 'soft' | 'azul'; centrado?: boolean; tituloCentrado?: boolean }[];
   // opcionales de las páginas de formaciones/eBooks
-  hero?: { kicker?: string; lede?: string; image?: MediaRef | null; facts?: Fact[]; trazo?: string };
+  hero?: { kicker?: string; subtitle?: string; alineado?: 'centro'; lede?: string; image?: MediaRef | null; facts?: Fact[]; trazo?: string };
   cta?: { text: string; href: string };
   faq?: { title: string; html: string }[];
   faqNote?: string;

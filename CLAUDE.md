@@ -42,3 +42,6 @@ Rediseño del sitio espaciodegeometriasagrada.com. Hablá siempre en español (r
 - React 19 + Vite 6 + Tailwind 3 + framer-motion + three.js. Sitio multipágina prerenderizado.
 - Comandos: `npm run dev` (local en :5173), `npm run build` (lo mismo que corre Vercel).
 - Base de datos: Supabase. Cliente en `src/lib/supabase.ts` (lee `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`). Las reglas de seguridad (RLS) están en la base; nunca usar la service_role key en el sitio.
+
+## Ubicación (31/10/2026)
+- Todo el proyecto vive en C:\Users\Pablo\Documents\PROYECTO W\egs-rediseno\ (antes Downloads\Telegram Desktop). Ahí están INICIAR-SITIO.bat, INICIAR-VIDEOS.bat, videos-egs\ (Remotion) y propuestas\.

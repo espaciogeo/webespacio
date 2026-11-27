@@ -255,20 +255,21 @@ export function BookBuy({ ar, stores, world }: B<'bookbuy'>) {
   const regions = [...new Set(world.countries.map((c) => c.region))];
   return (
     <div className="grid gap-6">
-      <Segmented label="¿Dónde vivís?" value={tab} onChange={(v) => setTab(v as 'ar' | 'mundo')} options={[{ id: 'ar', label: 'Vivo en Argentina' }, { id: 'mundo', label: 'Vivo fuera de Argentina' }]} />
+      <div className="flex justify-center"><Segmented label="¿Dónde vivís?" value={tab} onChange={(v) => setTab(v as 'ar' | 'mundo')} options={[{ id: 'ar', label: 'Vivo en Argentina' }, { id: 'mundo', label: 'Vivo fuera de Argentina' }]} /></div>
       {tab === 'ar' ? (
         <div className="grid gap-6 lg:grid-cols-12">
           <article className="plan is-hl lg:col-span-5">
             <h3 className="font-display text-h3 font-bold">{ar.title}</h3>
+            {ar.img && <img src={ar.img} alt="Libro Geometría Sagrada" loading="lazy" className="mx-auto mt-4 block w-[200px] rounded-[8px]" />}
             <p className="mt-2 text-body text-ink-2">{ar.pack}</p>
             <p className="mt-4 font-display text-stat font-bold leading-none tracking-[-0.04em]">{ar.price}</p>
             <div className="mt-6"><Cta text="Quiero este pack" href={ar.href} full /></div>
-            <p className="mt-3 text-small text-ink-3">{ar.note}</p>
-            <p className="mt-4 text-small text-ink-3">{ar.disclaimer}</p>
+            <p className="mt-3 text-center text-small font-bold text-ink">{ar.note}</p>
+            <p className="mt-4 text-small text-ink-3" dangerouslySetInnerHTML={{ __html: ar.disclaimer }} />
           </article>
           <div className="lg:col-span-7">
             <h3 className="font-display text-h4 font-bold">¿Dónde prefieres comprar tu libro?</h3>
-            <p className="mt-3 text-body leading-relaxed text-ink-2">{stores.intro}</p>
+            <div className="mt-3 text-body leading-relaxed text-ink-2" dangerouslySetInnerHTML={{ __html: stores.intro }} />
             <ul className="mt-5 divide-y divide-[var(--hair)] border-y hairline">
               {stores.items.map((s) => (
                 <li key={s.name} className="flex flex-wrap items-center justify-between gap-3 py-4">
@@ -277,12 +278,13 @@ export function BookBuy({ ar, stores, world }: B<'bookbuy'>) {
                 </li>
               ))}
             </ul>
-            {stores.notes.map((n) => <p key={n} className="mt-3 text-small text-ink-3">{n}</p>)}
+            {stores.notes.map((n) => <p key={n} className="mt-3 text-small text-ink-3" dangerouslySetInnerHTML={{ __html: n }} />)}
           </div>
         </div>
       ) : (
         <div>
           <h3 className="font-display text-h4 font-bold">Busca el Libro en Tu País</h3>
+          <p className="mt-3 text-small text-ink-2" dangerouslySetInnerHTML={{ __html: world.note }} />
           <p className="mt-3 max-w-[70ch] text-body leading-relaxed text-ink-2">{world.intro}</p>
           {regions.map((rg) => (
             <div key={rg} className="mt-6">
@@ -294,7 +296,7 @@ export function BookBuy({ ar, stores, world }: B<'bookbuy'>) {
               </ul>
             </div>
           ))}
-          <p className="mt-6 text-small font-medium text-ink-2">{world.note}</p>
+          
         </div>
       )}
     </div>

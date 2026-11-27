@@ -50,5 +50,105 @@
   "libro": {
     "w": 632,
     "h": 885
+  },
+  "home-clase-gratuita": {
+    "w": 1586,
+    "h": 992
+  },
+  "home-ebooks-masterclass": {
+    "w": 1600,
+    "h": 1000
+  },
+  "home-formaciones": {
+    "w": 1600,
+    "h": 1000
+  },
+  "home-pilar-armonizacion": {
+    "w": 1586,
+    "h": 992
+  },
+  "home-pilar-medicina": {
+    "w": 1600,
+    "h": 1000
+  },
+  "home-manifiesto": {
+    "w": 1586,
+    "h": 992
+  },
+  "equipo-monique": {
+    "w": 1080,
+    "h": 1600
+  },
+  "equipo-pablo": {
+    "w": 1080,
+    "h": 1600
+  },
+  "libro-tapa": {
+    "w": 1600,
+    "h": 1000
+  },
+  "qh-adn": {
+    "w": 1000,
+    "h": 1600
+  },
+  "qh-clases-gratuitas": {
+    "w": 992,
+    "h": 1586
+  },
+  "qh-ebooks": {
+    "w": 1000,
+    "h": 1600
+  },
+  "qh-formacion": {
+    "w": 1586,
+    "h": 992
+  },
+  "equipo-nadia": {
+    "w": 993,
+    "h": 1584
+  },
+  "equipo-serena": {
+    "w": 1000,
+    "h": 1600
+  },
+  "equipo-maite": {
+    "w": 993,
+    "h": 1584
+  },
+  "equipo-maru": {
+    "w": 992,
+    "h": 1585
+  },
+  "equipo-ceci": {
+    "w": 1000,
+    "h": 1600
+  },
+  "equipo-pato": {
+    "w": 992,
+    "h": 1586
+  },
+  "equipo-lucas": {
+    "w": 992,
+    "h": 1586
+  },
+  "equipo-graciela": {
+    "w": 993,
+    "h": 1584
+  },
+  "fp-la-formacion": {
+    "w": 1600,
+    "h": 1000
+  },
+  "fp-armonizacion": {
+    "w": 1586,
+    "h": 992
+  },
+  "fp-terapista": {
+    "w": 1600,
+    "h": 1000
+  },
+  "fp-formacion-continua": {
+    "w": 1586,
+    "h": 992
   }
 }

@@ -4,7 +4,7 @@
 // Sin precios, links de pago, bonos ni cupos. Clases en vivo: 2.º y 4.º sábado. Sin garantía.
 import { ArrowRight } from 'lucide-react';
 import type { PageData } from '../types';
-import { MaskTitle } from '../components/site/Bits';
+import { MaskTitle, Video } from '../components/site/Bits';
 import { Cifras } from '../components/Cifras';
 import { Img } from '../lib/Img';
 import { links } from '../content';
@@ -78,11 +78,8 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
             <a href={ENTREVISTA} className="btn btn-ghost mt-8">Solicitá tu entrevista</a>
           </div>
         </div>
-        {/* PENDIENTE: video de presentación de la Especialización, si lo hay */}
         <div className="col-span-12 min-w-0 lg:col-span-6">
-          <div className="aspect-[4/3] overflow-hidden rounded-[22px]">
-            <Img name="monique-taller" alt="Monique Dumoulin en un taller del Espacio" eager sizes="(min-width:1024px) 56vw, 100vw" className="h-full w-full object-cover" />
-          </div>
+          <Video provider="vimeo" id="1087218500" title="Presentación de la Especialización en Terapias" />
         </div>
       </section>
 
@@ -159,14 +156,30 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
         </div>
       </section>
 
-      {/* También incluye */}
-      <section className="wrap grid grid-cols-12 gap-x-6 gap-y-8 py-[var(--section-y)]" data-rv>
-        <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-5" style={h2}>También incluye</h2>
-        <ul className="col-span-12 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-7">
-          {INCLUYE.map((x) => (
-            <li key={x} className="flex gap-3 text-[17px] leading-relaxed text-ink-2"><span aria-hidden className="mt-[0.55em] h-2 w-2 flex-none rounded-full bg-[#66cc99]" />{x}</li>
-          ))}
-        </ul>
+      {/* También incluye: acompañamiento en cajas + regalos en azul */}
+      <section className="wrap py-[var(--section-y)]" data-rv>
+        <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>También incluye</h2>
+        <div className="mt-10 grid grid-cols-12 gap-6">
+          <ul className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {INCLUYE.slice(0, 7).map((x, i) => (
+              <li key={x} data-rv className="rv flex items-start gap-4 rounded-[20px] bg-[var(--paper-2)] p-5" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }}>
+                <span aria-hidden className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white text-[#094372] shadow-[inset_0_0_0_1.5px_#66cc99]">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+                </span>
+                <span className="pt-1.5 text-[17px] leading-snug text-ink">{x}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="sec-azul relative col-span-12 overflow-hidden rounded-[24px] p-7 lg:col-span-4">
+            <FlorFondo />
+            <p className="kicker relative !text-white/70">De regalo</p>
+            <ul className="relative mt-5 grid gap-5">
+              {INCLUYE.slice(7).map((x) => (
+                <li key={x} className="border-t border-white/20 pt-4 font-display text-[20px] font-medium leading-snug">{x}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <SecTestimonios entrevista={ENTREVISTA} />

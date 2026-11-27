@@ -34,10 +34,8 @@ export const nav: NavItem[] = [
       { label: 'Especialización en Terapias', href: '/formaciones/especializacion-en-terapias/', text: 'Protocolos de Geometría Sagrada para tus terapias' },
       { label: 'Armonización de Espacios', href: '/formaciones/armonizacion-de-espacios/', text: 'Tres caminos de 9 meses' },
       { label: 'Experiencias y retiros', href: '/formaciones/experiencias/', text: 'Eventos presenciales en tu ciudad' },
-      { label: 'Club Formadores Geómetras', href: '/formaciones/club-formadores/', text: 'Para Formadores certificados' },
-      { label: 'Cursos online', href: '/formaciones/cursos/', text: 'Grabados, acceso de por vida' },
+      // Cursos online: off por ahora (pedido de Pablo, 23/10)
       { label: 'Clase gratuita mensual', href: links.claseGratuita, text: 'Un sábado al mes, en vivo' },
-      { label: 'Admisión: agendá tu entrevista', href: links.admision, text: 'Entrevista de 30 minutos' },
     ],
   },
   { label: 'Libro', href: links.libro },
@@ -68,7 +66,7 @@ export const claseForm = {
 
 export const hero = {
   kicker: 'Espacio de Geometría Sagrada · desde 2014',
-  lede: 'Aprendé el lenguaje de la vida codificado en símbolos y patrones. Clases, Cursos y Talleres para aplicar en tu vida y profesión.',
+  lede: 'Aprendé como aplicar Geometría Sagrada a tu vida, a tus consultantes y a los espacios que habitás. Clases, cursos y formaciones con acompañamiento personalizado.',
   ctaPrimary: 'Sumate a la clase gratuita', // [INVENTADO] (texto del brief)
   ctaSecondary: 'Ver propuestas',
 };
@@ -112,7 +110,7 @@ export const pilares = [
     titulo: 'Armonización de Espacios',
     texto: 'Hace milenios se creaban espacios basándose en los principios de la Geometría Sagrada. Te proponemos volver a la conciencia de esa relación con tu entorno.',
     nota: 'planta · proporción áurea φ', // [INVENTADO]
-    img: null,
+    img: 'home-pilar-armonizacion',
     href: `${SITE}/category/armonizacion-de-espacios/`,
   },
   {
@@ -120,7 +118,7 @@ export const pilares = [
     titulo: 'Medicina de las Formas',
     texto: 'La práctica nacida del pasaje de lo instintivo a lo cuántico, llevada a formas de 2D y 3D para su aplicación.',
     nota: 'formas 2D → 3D', // [INVENTADO]
-    img: 'octaedros',
+    img: 'home-pilar-medicina',
     href: `${SITE}/category/medicina-de-la-forma/`,
   },
 ];
@@ -168,7 +166,7 @@ export const propuestas = [
     meta: 'Puesto #1 en España en su debut',
     cta: 'Quiero mi ejemplar',
     href: links.libro,
-    img: 'libro',
+    img: 'libro-tapa',
   },
   {
     id: 'ebooks',
@@ -177,7 +175,7 @@ export const propuestas = [
     meta: 'PDF · audios · MasterClass',
     cta: 'Ver los eBooks',
     href: links.ebooks,
-    img: 'trazo-compas-2',
+    img: 'home-ebooks-masterclass',
   },
   {
     id: 'experiencias',
@@ -195,7 +193,7 @@ export const propuestas = [
     meta: 'Entrevista de orientación sin compromiso',
     cta: 'Ver formaciones',
     href: links.formacion,
-    img: 'taller-alumnas',
+    img: 'home-formaciones',
   },
 ];
 

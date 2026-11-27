@@ -12,6 +12,14 @@
   16. Experiencias: rediseño en src/pages/Experiencias.tsx. Video a la derecha, fotos arriba, "Próximas fechas" con flyers (campo `flyer` en experienciasEventos de formaciones.ts; sin flyer se dibuja uno con los datos), oferta general armada con la info común de los 3 eventos.
   17. Videos: los de Vimeo ahora muestran su miniatura real (VimeoThumb en Bits.tsx, vía oEmbed). Armonización usa el video de Formación (YouTube BiBSGnFBoNY).
   18. Experiencias con elementos Lucian (src/components/site/ExperienciasUx.tsx + lucian.css): #389 paneles de fotos, #213 pestañas "Lo que vas a vivir", #394 filas "+ Foco · + Confianza · + Plenitud", #014 checklist "Antes de venir". La librería Lucian no es accesible desde la VM: se baja de raw.githubusercontent.com/Seokwoooo/lucian-uxui-prompt/main/api/v1/en/e/NNN.txt.
+  19. (23/10 tarde) /formaciones/ rediseñada: src/pages/Formaciones.tsx (App la usa en vez de Collection cuando el título es el de formacionesIndex). Cursos online OFF (fuera del menú y de /formaciones/; la ruta sigue viva). Club, Clase gratuita y Admisión quedan.
+- Cambios del 26/11 (en local, sin subir; `npx tsc` pasa sin errores):
+  20. Home: hero con el texto nuevo (título "Del compás a tu vida", bajada "Aprendé como aplicar Geometría Sagrada…") y animación "Giro + mouse" (FlowerOfLife.tsx reescrito; backup en FlowerOfLife-antes.tsx.txt).
+  21. Fotos "Encontrada" del doc de imágenes: 100 versiones web (800/1600 · webp/avif) copiadas a public/img y registradas en src/img-manifest.json (38 entradas). Referencias cambiadas: Home (pilares, eBooks, formaciones, manifiesto, libro), Qué hacemos (3 propuestas), Quienes somos (8 formadores, desde /img/equipo-*-800.webp), Formación profesional (foto del alto y 3 salidas).
+  22. Banner "Clase gratuita mensual" (Propuestas.tsx y ClaseGratuita.tsx): foto home-clase-gratuita. Formaciones.tsx: tarjeta Formación profesional → fp-la-formacion. Fotos aprobadas por Pablo el 26/11.
+  PENDIENTES de esta tanda: (a) Formaciones.tsx (Terapias: monique-taller) y colecciones.ts (Clase gratuita: vesica-lapiz) siguen con fotos viejas; (c) sección "Tu ADN" en Qué hacemos usa un dibujo, no una foto; (d) Formaciones.tsx y colecciones.ts siguen usando fotos viejas (taller-alumnas, vesica-lapiz); (e) el build de Vite no corre en la VM: correr `npm run build` desde PowerShell.
+  20. Experiencias: flyers usan las mismas fotos que /formaciones/ (FOTO_EVENTO en Formaciones.tsx). Quiénes somos: equipo sin filtro blanco y negro. 5 Mentes: más margen arriba y abajo. Terapias: "También incluye" rediseñado (cajas + regalos en azul).
+  21. Fotos pendientes: documento para Nadia "Fotos a buscar para la web nueva" (Claude Docs, con tabla y columna Link por página). PENDIENTE de Pablo: qué formadores van en cada especialización.
 - Cambios del 21/10 a revisar:
   1. Home · Hero: "Geometría Sagrada" en Playfair Display 400 (clase .hero-playfair, cargada en index.html; ÚNICA excepción a Montserrat), alineado a la izquierda, centrado en vertical con la flor de la vida, que queda a la derecha sin pisarse (texto con lg:max-w-[44vw]). Revisar que la "g" de Sagrada no se corte con la máscara de la animación.
   2. Home · Propuestas: título y texto de cada caja a la izquierda, botón centrado con fondo azul #094372.
@@ -43,11 +51,12 @@ _Actualizado: 20/10/2026_
 - Si se enoja o insulta: trabajar mejor, sin frenarlo ni discutir.
 
 ## Proyecto
-- Carpeta: C:\Users\Pablo\Downloads\Telegram Desktop\egs-rediseno\egs-rediseno\
+- Carpeta (desde 31/10/2026): C:\Users\Pablo\Documents\PROYECTO W\egs-rediseno\egs-rediseno\  (antes estaba en Downloads\Telegram Desktop; se movió y renombró)
   - app\ → el sitio (repo GitHub: github.com/espaciogeo/webespacio, rama main)
   - supabase\ → 01_base_de_datos.sql (esquema) y 02_academia_importacion.sql (cursos del XML; NO va a GitHub)
   - _contenido, _assets, _capturas, _export → material de trabajo (no se suben)
 - Stack: React 19 + Vite 6 + Tailwind 3 + framer-motion + three.js, multipágina prerenderizado (scripts/prerender.mjs REGENERA vercel.json en cada build: las rutas nuevas se agregan ahí, no en vercel.json).
+- Videos (Remotion): C:\Users\Pablo\Documents\PROYECTO W\egs-rediseno\videos-egs\ → doble clic en INICIAR-VIDEOS.bat (Studio en http://localhost:3000). Propuesta hero con logo: egs-rediseno\propuestas\hero-flor-logo.html
 - Correr local: doble clic en egs-rediseno\INICIAR-SITIO.bat (npm run dev --port 5173 --host). Ver en http://localhost:5173.
 - Publicar: en app\ → git add . ; git commit -m "..." ; git push → Vercel publica solo en https://webespacio.vercel.app
 - CLAUDE.md tiene las reglas de diseño y el mapa de archivos.

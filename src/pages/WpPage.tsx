@@ -30,6 +30,8 @@ export default function WpPage({ page }: { page: PageData }) {
         lede={page.hero?.lede ?? (page.seo.description || undefined)}
         trazo={(page.hero?.trazo as TrazoTipo) ?? trazoFor(page.slug)}
         facts={page.hero?.facts}
+        subtitle={page.hero?.subtitle}
+        alineado={page.hero?.alineado}
         image={page.hero?.image}
         breadcrumb={page.breadcrumb}
       >

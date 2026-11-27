@@ -353,7 +353,6 @@ export const club = page({
 const E = P.experiencias;
 // flyer: ruta de la imagen del flyer de cada evento (ej. '/img/flyers/bsas-2811.webp'). Si está vacío, se muestra un flyer armado con los datos.
 export const experienciasEventos: { path: string; title: string; sub: string; fecha: string; lugar: string; nombre: string; flyer?: string }[] = [
-  { path: '/formaciones/experiencias/presentacion-del-libro/', title: '7 de Noviembre - Buenos Aires', sub: 'Presentación Libro - Exclusiva Comunidad', fecha: 'Sábado 7 de noviembre', lugar: 'Belgrano, Buenos Aires', nombre: 'Presentación del libro' },
   { path: '/formaciones/experiencias/buenos-aires-28-de-noviembre/', title: '28 de Noviembre - Buenos Aires', sub: 'Fecha confirmada - Etapa Preventa 1', fecha: 'Sábado 28 de noviembre', lugar: 'Belgrano, Buenos Aires', nombre: 'Workshop · Laberinto de Chartres' },
   { path: '/formaciones/experiencias/retiro-maldonado-uruguay/', title: '19 al 21 de Marzo - Maldonado (Uruguay)', sub: 'Fecha confirmada - Etapa Preventa Abierta', fecha: '19 al 21 de marzo', lugar: 'Maldonado, Uruguay', nombre: 'Retiro · Activando tu Campo de Potencial' },
 ];
@@ -775,52 +774,53 @@ const MUNDO: [string, string, string][] = [
 export const libro = page({
   slug: 'libro',
   path: '/libro/',
-  title: 'Geometría Sagrada. Un camino de re-descubrimiento personal',
+  title: 'Geometría Sagrada',
   source: 'libro.espaciodegeometriasagrada.com/promo-lanzamiento',
   seo: { title: 'El libro: Geometría Sagrada, un camino de re-descubrimiento personal', description: '12 años de enseñanza condensados en 228 páginas. Un libro sobre Geometría Sagrada escrito para todo el mundo. Disponible en Argentina y en todo el mundo.' },
   hero: {
     kicker: 'El libro · Monique Dumoulin con la colaboración de Pablo Pettinaroli',
-    lede: '12 años escribiendo una historia. Hoy, toma una nueva forma.',
-    trazo: 'semilla',
+    subtitle: 'Un camino de re-descubrimiento personal',
+    alineado: 'centro' as const,
+    lede: '',
+    trazo: 'ninguno',
     image: IMG.libroPortada,
-    facts: [{ label: 'Páginas', value: '228' }, { label: 'Disponible', value: 'En todo el mundo' }, { label: 'Debut', value: 'Puesto #1 en España' }],
+    facts: [],
   },
   cta: { text: 'Adquirir tu ejemplar', href: '#comprar' },
   sections: [
-    { kicker: '12 años de enseñanza', blocks: [
-      { t: 'heading', level: 2, text: '12 años de enseñanza condensados en 228 páginas.' },
-      { t: 'text', html: ps('Un libro sobre Geometría Sagrada escrito para todo el mundo: no necesitás conocimientos previos, ni saber dibujar. Solo disposición a redescubrirte. Incluye los 4 pilares del EGS — Trazos, Construcciones 3D, Armonización de Espacios y Medicina de las Formas. Con ejercicios, láminas y acceso a micrositio con material complementario.') },
-      { t: 'image', src: IMG.libroAurora, alt: 'Libro Geometría Sagrada, un camino de redescubrimiento personal' },
+    { tone: 'azul', centrado: true, blocks: [
+      { t: 'heading', level: 2, text: 'Debut histórico: entre los 10 más vendidos de la editorial de Argentina y puesto número 1 en España. ¡Gracias a todos!' },
     ] },
-    { kicker: 'Debut histórico', blocks: [
-      { t: 'heading', level: 2, text: 'Debut histórico: entre los 10 más vendidos en la editorial. Puesto #1 en España. Gracias a tod@s!' },
-    ] },
-    { kicker: 'Libros disponibles en todo el mundo!', id: 'comprar', blocks: [
+    { kicker: 'Libros disponibles en todo el mundo!', id: 'comprar', tituloCentrado: true, blocks: [
       { t: 'heading', level: 2, text: 'Hace click en el boton para adquirir tu ejemplar.' },
       {
         t: 'bookbuy',
-        ar: { title: 'El Libro', pack: P.libro.argentina.pack, price: P.libro.argentina.precio, href: P.libro.argentina.href, note: 'Envío por Andreani a cargo del comprador', disclaimer: 'Por razones de ética comercial y convivencia con los distintos canales de distribución del libro, no contamos ni contaremos con puntos de retiro. Puedes adquirir el libro con las opciones arriba indicadas, o en las librerías abajo mencionadas. Gracias por comprender.' },
+        ar: { title: 'El Libro', img: IMG.libroPortada, pack: P.libro.argentina.pack, price: P.libro.argentina.precio, href: P.libro.argentina.href, note: 'Envío por Andreani a cargo del comprador', disclaimer: 'Por razones de <b><i>ética comercial</i></b> y <b><i>convivencia con los distintos canales de distribución del libro</i></b>, <u>no contamos ni contaremos</u> con puntos de retiro. Puedes adquirir el libro en las opciones arriba indicadas o en las librerías mencionadas al costado. Gracias por comprender.' },
         stores: {
-          intro: 'Queremos que puedas elegir la opción que mejor se adapte a vos. Si comprás el libro directamente en Espacio de Geometría Sagrada, además de apoyar nuestro trabajo y permitirnos seguir creando contenido gratuito para miles de personas, recibirás beneficios exclusivos que no están disponibles en librerías ni en otras plataformas: Regalos y materiales exclusivos. Beneficios y promociones especiales de nuestra comunidad. Si preferís adquirirlo por otros medios, también podés encontrarlo en:',
+          intro: '<p>Queremos que puedas elegir la opción que mejor se adapte a vos. <b style="color:#094372">Si comprás el libro directamente en Espacio de Geometría Sagrada</b>, además de apoyar nuestro trabajo y permitirnos seguir creando contenido gratuito para miles de personas, <b><i>recibirás beneficios exclusivos</i></b> que no están disponibles en librerías ni en otras plataformas: Regalos y materiales exclusivos.</p><p>Si preferís adquirirlo por otros medios, también podés encontrarlo en:</p>',
           items: [
             { name: 'Buscalibre', text: '(generalmente ofrece precios muy competitivos y envíos a todo el país).', href: 'https://www.buscalibre.com.ar/libro-geometria-sagrada/9789878380483/p/67594643?afiliado=de917514529683c42f4b', cta: 'Ver aquí' },
             { name: 'Yenny / El Ateneo', text: '(disponible en sus sucursales y tienda online).', href: 'https://www.yenny-elateneo.com/sucursales/?srsltid=AfmBOooW4cGvFRWEwOVKTHjh-C-mw4oQBn0uu2974xaIyjacQ7IeARMe', cta: 'Ver aquí' },
             { name: 'Cúspide', text: '(disponible en sus sucursales y tienda online).', href: 'https://cuspide.com/locales/', cta: 'Ver aquí' },
             { name: 'SBS Librerías', text: '(disponible en sucursales y tienda online).', href: 'https://www.sbs.com.ar/buscador-de-librerias', cta: 'Ver aquí' },
           ],
-          notes: ['Importante: Te sugerimos consultar con la sucursal stock disponible.', 'Importante: Las compras realizadas en plataformas o comercios de terceros son completamente independientes de Espacio de Geometría Sagrada. Por ese motivo, no incluyen dedicatorias, firmas, regalos, promociones ni beneficios exclusivos ofrecidos en nuestra tienda, y cualquier consulta relacionada con el envío, stock, cambios, devoluciones o garantía deberá gestionarse directamente con el comercio donde se realizó la compra.', '¡Gracias por elegir la opción que mejor te acompañe!'],
+          notes: ['<b>Importante:</b>', '<b>1.</b> Te sugerimos consultar con la sucursal de stock disponible.', '<b>2.</b> Las compras realizadas en plataformas o comercios de terceros son <b><i>completamente independientes</i></b> <b style="color:#094372">de Espacio de Geometría Sagrada</b>. Por ese motivo no incluyen dedicatorias, firmas, regalos, promociones ni beneficios exclusivos ofrecidos en nuestra tienda. <b>Cualquier consulta relacionada con el envío, stock, cambios, devoluciones o garantía deberá gestionarse directamente con el comercio donde se realizó la compra.</b>', '¡Gracias por elegir la opción que mejor te acompañe!'],
         },
         world: {
           intro: 'Hace click en la bandera de tu país, te dejamos el link para que puedas adquirir el libro. Hemos acordado con Buscalibre para que puedas hacer tu compra y el envío llegue más rápido. A medida que sumemos más opciones, las incluiremos en este listado.',
           countries: MUNDO.map(([name, region, href]) => ({ name, region, href })),
-          note: 'IMPORTANTE: Los libros no están firmados ni incluyen regalos adicionales.',
+          note: '<b>Importante:</b> todas las compras que hagas a través de este portal tendrás que gestionar los pedidos directamente con el comercio donde las realices. <b>Cualquier consulta relacionada con el envío, stock, cambios, devoluciones o garantía deberá gestionarse directamente con ese comercio.</b> Los libros no están firmados ni incluyen regalos adicionales.',
         },
       },
+    ] },
+    { blocks: [
+      { t: 'heading', level: 2, text: '12 años de enseñanza condensados en 228 páginas.' },
+      { t: 'text', html: ps('Un libro sobre Geometría Sagrada escrito para todo el mundo: no necesitás conocimientos previos, ni saber dibujar. Solo disposición a redescubrirte. Incluye los 4 pilares del EGS — Trazos, Construcciones 3D, Armonización de Espacios y Medicina de las Formas. Con ejercicios, láminas y acceso a micrositio con material complementario.') },
+      { t: 'image', src: IMG.libroAurora, alt: 'Libro Geometría Sagrada, un camino de redescubrimiento personal' },
     ] },
     { kicker: 'Seguí leyendo', blocks: [
       { t: 'heading', level: 2, text: 'El libro, también en los News Geométricos.' },
       { t: 'card', title: 'El libro que tardó casi 12 años', html: ps('El News Geométrico donde contamos la historia del libro.'), href: '/news-geometrico/el-libro-que-tardo-casi-12-anos/' },
-      { t: 'card', title: 'Presentación del libro en Buenos Aires', html: ps('Sábado 7 de noviembre · 15.30 hs · Belgrano. Entrada sin costo para la comunidad.'), href: '/formaciones/experiencias/presentacion-del-libro/' },
       { t: 'card', title: 'Formaciones', html: ps('El libro reúne los 4 pilares que enseñamos en nuestras formaciones.'), href: '/formaciones/' },
     ] },
   ],
@@ -936,4 +936,14 @@ export const ebooks = [
   }),
 ];
 
-export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoPresentacion, eventoUruguay, postulaEspacio, productores, libro, ...ebooks];
+export const clubGeometras = page({
+  slug: 'club-de-geometras',
+  path: '/club-de-geometras/',
+  title: 'Club de Geómetras',
+  source: 'Oferta Black Friday (texto de Pablo, 26/11/2026)',
+  seo: { title: 'Club de Geómetras · Black Friday', description: 'Geometría Sagrada en vivo todos los jueves con Monique Dumoulin, con los 6 cursos de los 4 pilares.' },
+  sections: [],
+  noindex: true,
+});
+
+export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoPresentacion, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, ...ebooks];

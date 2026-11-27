@@ -19,7 +19,7 @@ export function Propuestas() {
             <ClaseCard />
           </div>
           <div className="relative hidden min-h-[420px] overflow-hidden lg:col-span-4 lg:block">
-            <Img name="trazo-toro" alt="Trazo de Geometría Sagrada hecho a mano" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
+            <Img name="home-clase-gratuita" alt="Clase gratuita de Geometría Sagrada en vivo" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
           </div>
         </div>
         <span id="clase-title" className="sr-only">Clase gratuita</span>
@@ -31,7 +31,7 @@ export function Propuestas() {
           <article key={p.id} className="group flex flex-col overflow-hidden rounded-[22px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
             <div className="relative aspect-[4/3] overflow-hidden">
               <Img name={p.img} alt="" sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 100vw"
-                className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${p.img === 'libro' ? 'object-contain p-6' : 'object-cover'}`} />
+                className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${p.img === 'libro-tapa' ? 'object-contain p-6' : 'object-cover'}`} />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="font-display font-semibold leading-tight tracking-[-0.02em]" style={{ fontSize: 'clamp(22px, 1.8vw, 28px)' }}>{p.titulo}</h3>

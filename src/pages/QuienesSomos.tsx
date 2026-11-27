@@ -62,16 +62,15 @@ function Formadores() {
 }
 
 // Fotos desde la biblioteca de medios de FunnelUp.
-const FU = 'https://assets.cdn.filesafe.space/WGytKrOBaLvxQONqxC4s/media/';
 const equipoEgs = [
-  { nombre: 'Nadia Presberg', rol: 'Ilustración y diseño gráfico', img: FU + '6a3b07b7ae7d47683929aae0.png' },
-  { nombre: 'Serena Dradi', rol: 'Secretaría académica', img: FU + '6a3b07ba659bec99fcc3af71.png' },
-  { nombre: 'Maite Carrizo', rol: 'Filmación y edición de videos', img: FU + '6a3b07b7967e20d627cda980.png' },
-  { nombre: 'Maru Fernandez', rol: 'Asistente de comunicación', img: FU + '6a3b07b7724990971235fec7.png' },
-  { nombre: 'Ceci Redivo', rol: 'Coordinación de redes', img: FU + '6a3b079f659bec99fcc3ad1b.png' },
-  { nombre: 'Pato Hurden', rol: 'Departamento administrativo', img: FU + '6a3b07baee187be689697a5e.png' },
-  { nombre: 'Lucas Palarino', rol: 'Atención general al público', img: FU + '6a3b07b7724990971235fecc.png' },
-  { nombre: 'Graciela Castro', rol: 'Admisión de nuevos estudiantes', img: FU + '6a3b07b7724990971235fec2.png' },
+  { nombre: 'Nadia Presberg', rol: 'Ilustración y diseño gráfico', img: '/img/equipo-nadia-800.webp' },
+  { nombre: 'Serena Dradi', rol: 'Secretaría académica', img: '/img/equipo-serena-800.webp' },
+  { nombre: 'Maite Carrizo', rol: 'Filmación y edición de videos', img: '/img/equipo-maite-800.webp' },
+  { nombre: 'Maru Fernandez', rol: 'Asistente de comunicación', img: '/img/equipo-maru-800.webp' },
+  { nombre: 'Ceci Redivo', rol: 'Coordinación de redes', img: '/img/equipo-ceci-800.webp' },
+  { nombre: 'Pato Hurden', rol: 'Departamento administrativo', img: '/img/equipo-pato-800.webp' },
+  { nombre: 'Lucas Palarino', rol: 'Atención general al público', img: '/img/equipo-lucas-800.webp' },
+  { nombre: 'Graciela Castro', rol: 'Admisión de nuevos estudiantes', img: '/img/equipo-graciela-800.webp' },
 ];
 
 const lnk = 'text-[#fff] underline underline-offset-4 hover:text-[var(--accent)]';
@@ -185,7 +184,7 @@ export default function QuienesSomos(_props: { page?: PageData }) {
           {equipoEgs.map((p, i) => (
             <li key={p.nombre} data-rv className="rv eq-card group" style={{ ['--d' as string]: `${i * 70}ms` }}>
               <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eee]">
-                <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />
+                <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />
               </div>
               <p className="mt-3 font-display text-[16px] font-semibold leading-tight text-ink">{p.nombre}</p>
               <p className="mt-1 text-[13px] leading-snug text-ink-2">{p.rol}</p>
