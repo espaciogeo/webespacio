@@ -1,5 +1,6 @@
 // Formación profesional (/formaciones/formacion-profesional/): página propia, orden definido por Pablo (20/10/2026).
 // Textos tomados de la página vieja de WordPress y de admision.espaciodegeometriasagrada.com.
+import { FormadoresEquipo } from '../components/FormadoresEquipo';
 import { ArrowRight } from 'lucide-react';
 import type { Block, PageData } from '../types';
 import { MaskTitle, Video, WpForm } from '../components/site/Bits';
@@ -300,8 +301,7 @@ export function SecFormadores() {
   return (
   <section aria-labelledby="fp-formadores" className="wrap py-[var(--section-y)]" data-rv>
     <h2 id="fp-formadores" className="font-display font-medium tracking-[-0.03em]" style={h2}>Nuestro equipo de formadores</h2>
-    <img src="/img/formadores-equipo.webp" alt="Formadoras y Formadores del equipo: Patricia, Javier, Nancy, Sandra, Silvia, Lili, Marisa, Natividad, Zulay, Zunilda, Marcela, Romina, Silvia, Alodia y Lorena"
-      width={1200} height={675} loading="lazy" className="mx-auto mt-10 w-full max-w-[1100px]" />
+    <FormadoresEquipo />
   </section>
   );
 }

@@ -9,14 +9,15 @@ import { MediaImg } from '../components/site/Bits';
 import { SOLIDS } from '../lib/geometry';
 import { Propuestas } from '../components/Propuestas';
 import { Cierre } from '../components/Cierre';
+import { FormadoresEquipo } from '../components/FormadoresEquipo';
 import { canalYoutube } from '../content';
 import { formadores, codigosPais } from '../content/formadores';
 
 const flag = (pais: string) => (codigosPais[pais] ? `https://flagcdn.com/w40/${codigosPais[pais]}.png` : '');
 
 const personas = [
-  { nombre: 'Monique Dumoulin', rol: 'Fundadora y Facilitadora Geómetra', img: 'monique-taller', href: '/quienes-somos/monique-dumolin/' },
-  { nombre: 'Pablo Pettinaroli', rol: 'Director Ejecutivo', img: 'pablo-icosaedro', href: '/quienes-somos/pablo-pettinaroli/' },
+  { nombre: 'Monique Dumoulin', rol: 'Fundadora y Facilitadora Geómetra', img: 'equipo-monique', href: '/quienes-somos/monique-dumolin/' },
+  { nombre: 'Pablo Pettinaroli', rol: 'Director Ejecutivo', img: 'equipo-pablo', href: '/quienes-somos/pablo-pettinaroli/' },
 ];
 
 function Formadores() {
@@ -193,11 +194,10 @@ export default function QuienesSomos(_props: { page?: PageData }) {
         </ul>
       </section>
 
-      {/* 4 · Formadoras y Formadores del equipo */}
+      {/* 4 · Formadoras y Formadores del equipo (misma caja que "Nuestro equipo") */}
       <section aria-labelledby="formadores-equipo-title" className="wrap border-t hairline py-[14svh]">
         <h2 id="formadores-equipo-title" className="h-section" style={{ fontSize: 'clamp(31px, calc(6.4vw - 9px), 95px)' }}>Formadoras y Formadores del equipo</h2>
-        <img src="/img/formadores-equipo.webp" alt="Formadoras y Formadores del equipo: Patricia, Javier, Nancy, Sandra, Silvia, Lili, Marisa, Natividad, Zulay, Zunilda, Marcela, Romina, Silvia, Alodia y Lorena"
-          width={1200} height={675} loading="lazy" className="mx-auto mt-10 w-full max-w-[1100px]" />
+        <FormadoresEquipo />
       </section>
 
       {/* 5 · Formadores certificados */}

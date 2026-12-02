@@ -20,6 +20,10 @@
   PENDIENTES de esta tanda: (a) Formaciones.tsx (Terapias: monique-taller) y colecciones.ts (Clase gratuita: vesica-lapiz) siguen con fotos viejas; (c) sección "Tu ADN" en Qué hacemos usa un dibujo, no una foto; (d) Formaciones.tsx y colecciones.ts siguen usando fotos viejas (taller-alumnas, vesica-lapiz); (e) el build de Vite no corre en la VM: correr `npm run build` desde PowerShell.
   20. Experiencias: flyers usan las mismas fotos que /formaciones/ (FOTO_EVENTO en Formaciones.tsx). Quiénes somos: equipo sin filtro blanco y negro. 5 Mentes: más margen arriba y abajo. Terapias: "También incluye" rediseñado (cajas + regalos en azul).
   21. Fotos pendientes: documento para Nadia "Fotos a buscar para la web nueva" (Claude Docs, con tabla y columna Link por página). PENDIENTE de Pablo: qué formadores van en cada especialización.
+- Cambios del 02/12 (en local, sin subir; `tsc` pasa):
+  22. Equipo de Home/Qué hacemos y fotos de Monique y Pablo en Quiénes somos → retratos nuevos equipo-monique / equipo-pablo.
+  23. Qué hacemos · Tu ADN: foto qh-adn en lugar del dibujo de la hélice (Helice() queda sin usar).
+  24. Foto grupal B/N de formadores reemplazada en TODO el sitio por la caja src/components/FormadoresEquipo.tsx (8 retratos de Drive, nombre + pilar). Usada en Quiénes somos y SecFormadores (Formación profesional, Terapias, Armonización). PILARES PROVISORIOS inventados: Pablo pasa los reales.
 - Cambios del 21/10 a revisar:
   1. Home · Hero: "Geometría Sagrada" en Playfair Display 400 (clase .hero-playfair, cargada en index.html; ÚNICA excepción a Montserrat), alineado a la izquierda, centrado en vertical con la flor de la vida, que queda a la derecha sin pisarse (texto con lg:max-w-[44vw]). Revisar que la "g" de Sagrada no se corte con la máscara de la animación.
   2. Home · Propuestas: título y texto de cada caja a la izquierda, botón centrado con fondo azul #094372.

@@ -17,26 +17,6 @@ const hex = (r: number) => Array.from({ length: 6 }, (_, k) => [r * Math.cos((k 
 
 /* ---------- Trazos propios de la página ---------- */
 
-function Helice() {
-  const pts = (ph: number) => Array.from({ length: 81 }, (_, i) => { const y = i * 0.1 - 4; return `${(Math.sin(y * 1.25 + ph) * 1.1).toFixed(3)},${y.toFixed(2)}`; });
-  return (
-    <svg viewBox="-2.4 -4.3 5.9 8.6" className="h-full w-full" role="img" aria-label="Doble hélice del ADN">
-      <g stroke="var(--pencil)" strokeWidth={0.02}>
-        {Array.from({ length: 21 }, (_, i) => { const y = i * 0.4 - 4; return <line key={i} x1={Math.sin(y * 1.25) * 1.1} y1={y} x2={Math.sin(y * 1.25 + Math.PI) * 1.1} y2={y} />; })}
-      </g>
-      <polyline points={pts(0).join(' ')} fill="none" stroke="var(--ink)" strokeWidth={0.05} strokeLinecap="round" />
-      <polyline points={pts(Math.PI).join(' ')} fill="none" stroke="var(--ink)" strokeWidth={0.05} strokeLinecap="round" />
-      <g stroke="var(--pencil)" strokeWidth={0.015} fill="none">
-        <path d="M1.55 -2.0V0.52" /><path d="M1.45 -2.0H1.65M1.45 0.52H1.65" />
-      </g>
-      <g fill="var(--accent-ink)" style={{ fontFamily: 'var(--font-mono)' }} fontSize={0.2}>
-        <text x={1.72} y={-0.66}>34 : 21</text>
-        <text x={1.72} y={-0.36}>≈ φ</text>
-      </g>
-    </svg>
-  );
-}
-
 function Glifo({ n }: { n: number }) {
   const ink = { fill: 'none', stroke: 'var(--ink)', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   const gd = { fill: 'none', stroke: 'var(--pencil)', strokeWidth: 1 };
@@ -196,8 +176,8 @@ export default function QueHacemos({ page, latest }: { page: PageData; latest?: 
             </p>
             <p className="mt-6 max-w-[56ch] text-body leading-relaxed text-ink-2">Los espacios verdes te hablan en secuencias binarias y fibonacci en un orden poco común y mágico. Todas las formas de la vida como lo sabemos emergen de códigos geométricos. El recordarlo te transforma, recuerdas que eres proporción y que eres parte de una maravillosa creación, la cual se organiza a sí misma. El alma se nutre de la información.</p>
           </div>
-          <div className="col-span-6 col-start-4 h-[min(60svh,520px)] lg:col-span-3 lg:col-start-10">
-            <Helice />
+          <div className="col-span-8 col-start-3 h-[min(60svh,520px)] overflow-hidden rounded-[20px] lg:col-span-4 lg:col-start-9">
+            <Img name="qh-adn" alt="Doble hélice del ADN" sizes="(min-width:1024px) 33vw, 70vw" className="h-full w-full object-cover" />
           </div>
         </div>
 
