@@ -1,4 +1,4 @@
-// /club-de-geometras/ · oferta Black Friday del Club de Geómetras (texto de Pablo, 26/11/2026).
+// /club-de-geometras/ · oferta del Club de Geómetras (texto de Pablo, 26/11/2026; precios y links confirmados por Pablo el 04/12 y 05/12/2026).
 // Fuera del menú. Las fotos marcadas quedan como recuadros hasta que lleguen.
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, Minus, Plus, Mail, Video as VideoIcon, Layers, BookOpen, Clock } from 'lucide-react';
@@ -83,23 +83,23 @@ const ITEMS_ANUAL = [
   <><b className="font-bold underline">Primeras 10 personas:</b> <b className="italic underline">el libro Geometría Sagrada</b> de regalo, con envío gratis a cualquier parte del mundo</>,
 ];
 
-const ITEMS_VIDA = [
-  <><b className="italic">Todo, para siempre,</b> con <b className="italic">La Travesía</b> incluida</>,
-  <><b className="italic">El libro Geometría Sagrada</b> de regalo, con envío gratis a cualquier parte del mundo</>,
-  <><b className="italic">Sesión privada de 30 minutos</b> con <b className="italic">Monique y Pablo</b></>,
-  <><b className="italic">Seminario virtual en vivo "Activando tu Campo de Potencial"</b> de regalo</>,
+const ITEMS_CLASE = [
+  <><b className="italic">Una clase en vivo del Club</b>, un jueves a las 16 hs (Argentina)</>,
+  <>Trazás <b className="italic">paso a paso con Monique</b>, con tu compás y tu papel</>,
+  <>Si te gusta, seguís con el mensual o el anual</>,
 ];
 
+// Links de pago confirmados por Pablo (Brújula, 04/12/2026): ARS → Mercado Pago, USD → Stripe.
 const PRECIOS = {
   ARS: [
-    { n: 'Mensual', p: '$57.000', per: 'por mes', items: ITEMS_MENSUAL, cta: 'Empezar con el mensual' },
-    { n: 'Anual', badge: 'La mejor opción', sub: '15 meses por menos de lo que cuestan 10 · Ahorrás un 36%', p: '$547.000', per: 'hasta 6 cuotas sin interés', items: ITEMS_ANUAL, cta: 'Quiero el año completo' },
-    { n: 'De por vida', p: '$847.000', per: 'hasta 6 cuotas sin interés', items: ITEMS_VIDA, cta: 'Quiero acceso de por vida' },
+    { n: 'Probá una clase', p: '$27.000', per: 'pago único', items: ITEMS_CLASE, cta: 'Quiero probar una clase', href: 'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=255733414-7e2d8362-00e0-4ecb-ae6b-55d333404328' },
+    { n: 'Mensual', p: '$57.000', per: 'por mes', items: ITEMS_MENSUAL, cta: 'Empezar con el mensual', href: 'https://mpago.la/2tVDGxs' },
+    { n: 'Anual', badge: 'La mejor opción', sub: '15 meses de Club · Ahorrás un 30%', p: '$597.000', per: 'hasta 6 cuotas sin interés', items: ITEMS_ANUAL, cta: 'Quiero el año completo', href: 'https://mpago.li/24dUi9k' },
   ],
   USD: [
-    { n: 'Mensual', p: 'USD 57', per: 'por mes', items: ITEMS_MENSUAL, cta: 'Empezar con el mensual' },
-    { n: 'Anual', badge: 'La mejor opción', sub: '15 meses por menos de lo que cuestan 10 · Ahorrás un 36%', p: 'USD 547', per: 'hasta 6 cuotas sin interés', items: ITEMS_ANUAL, cta: 'Quiero el año completo' },
-    { n: 'De por vida', p: 'USD 847', per: 'hasta 6 cuotas sin interés', items: ITEMS_VIDA, cta: 'Quiero acceso de por vida' },
+    { n: 'Probá una clase', p: 'USD 27', per: 'pago único', items: ITEMS_CLASE, cta: 'Quiero probar una clase', href: 'https://buy.stripe.com/4gMcN57Bv2cO5HV3EI0sU2D' },
+    { n: 'Mensual', p: 'USD 57', per: 'por mes', items: ITEMS_MENSUAL, cta: 'Empezar con el mensual', href: 'https://buy.stripe.com/8x28wPdZT2cO4DR5MQ0sU2B' },
+    { n: 'Anual', badge: 'La mejor opción', sub: '15 meses de Club · Ahorrás un 30%', p: 'USD 597', per: 'pago único', items: ITEMS_ANUAL, cta: 'Quiero el año completo', href: 'https://buy.stripe.com/00wfZh5tn9Fg3zN2AE0sU2C' },
   ],
 };
 
@@ -110,10 +110,10 @@ const FAQ = [
   { title: '¿Qué es La Travesía?', text: 'Es el bono de fin de año: 4 encuentros en vivo por Zoom, los miércoles a las 19:30 (hora Argentina), para cerrar el 2026 y empezar el 2027 usando la Geometría Sagrada para proyectar tu año con intención. Quedan grabados. Lo tienen los tres planes.' },
   { title: '¿El Club me certifica?', text: 'No. La certificación está en nuestras Formaciones y Especializaciones.' },
   { title: '¿Puedo empezar directo por Armonización o por Medicina?', text: 'Primero hacés Trazos I y Sólidos y Estrella Madre.' },
-  { title: '¿Cómo se habilitan los cursos?', text: 'En el mensual, cada 2 meses se habilita el siguiente curso de tu camino. En el anual y en el de por vida tenés los 6 desde el primer día.' },
+  { title: '¿Cómo se habilitan los cursos?', text: 'En el mensual, cada 2 meses se habilita el siguiente curso de tu camino. En el anual tenés los 6 desde el primer día.' },
   { title: '¿Cuánto tiempo por semana necesito?', text: 'La clase del jueves y un rato de práctica.' },
   { title: '¿Puedo cancelar?', text: 'Sí, el mensual se cancela cuando quieras. Mientras la membresía está activa, tenés los cursos y las clases; si la cancelás, dejás de tenerlos.' },
-  { title: '¿Cómo pago desde fuera de Argentina?', text: 'Con tarjeta internacional, en dólares. El anual y el de por vida se pueden pagar en hasta 6 cuotas sin interés.' },
+  { title: '¿Cómo pago desde fuera de Argentina?', text: 'Con tarjeta internacional, en dólares. Desde Argentina, en pesos: el anual se puede pagar en hasta 6 cuotas sin interés.' },
 ];
 
 // Código de bandera (flagcdn) según el lugar del testimonio.
@@ -260,8 +260,8 @@ export default function ClubGeometras(_: { page?: PageData }) {
             <p className="kicker">Aprendé Geometría Sagrada, en vivo, por Zoom y con Monique Dumoulin, y el equipo.</p>
             <h1 className="display mt-5" style={{ fontSize: 'var(--fs-article)', lineHeight: 1.02 }}>La <i>Geometría Sagrada</i> te devuelve<br />a tu <i>centro</i>.</h1>
             <p className="mt-4 text-reading italic text-ink-2">Y desde tu centro, todo se ordena.</p>
-            <p className="mt-6 font-bold text-[#094372]">Black Friday: desde $57.000 / USD 57 por mes, con La Travesía de regalo</p>
-            <p className="font-bold text-[#094372]">Hasta el lunes 30/11</p>
+            <p className="mt-6 font-bold text-[#094372]">Desde $57.000 / USD 57 por mes, con La Travesía de regalo</p>
+            <p className="font-bold text-[#094372]">Hasta el domingo 20/12</p>
             <a href={CTA} className="btn btn-primary mt-4 inline-flex">Quiero volver a mi centro <ArrowRight size={18} aria-hidden /></a>
           </div>
           <div className="col-span-12 flex flex-col items-center text-center lg:col-span-5">
@@ -480,11 +480,11 @@ export default function ClubGeometras(_: { page?: PageData }) {
       <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[var(--section-y)]">
         <div className="col-span-12 lg:col-span-5">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Inscribite hoy, comenzá cuando quieras.</h2>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2">Con el anual o el de por vida asegurás hoy el precio de Black Friday y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">La inscripción por miembro fundador cierra el lunes 30/11 a las 23:59.</b> Después, el precio sube y estos bonos ya no están.</p>
+          <p className="mt-6 text-reading leading-relaxed text-ink-2">Con el anual asegurás hoy este precio y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
+          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">La inscripción por miembro fundador cierra el domingo 20/12 a las 23:59.</b> Después, el precio sube y estos bonos ya no están.</p>
         </div>
         <div className="col-span-12 text-reading leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">
-          <p className="font-display font-bold leading-tight text-ink" style={{ fontSize: 'calc(var(--fs-h2) * 0.6)' }}><b className="italic">Además, si entrás antes del 30/11, tenés estos bonos:</b></p>
+          <p className="font-display font-bold leading-tight text-ink" style={{ fontSize: 'calc(var(--fs-h2) * 0.6)' }}><b className="italic">Además, si entrás antes del 20/12, tenés estos bonos:</b></p>
           <ul className="mt-4 grid gap-4">
             <ItemMas><b className="italic">Los 6 cursos de nuestra formación, adentro del Club.</b> Es la única vez que vas a poder acceder a ellos desde el Club.</ItemMas>
             <ItemMas><b className="italic">La Travesía: 4 encuentros en vivo con Pablo por Zoom</b>, los miércoles a las 19:30 (hora Argentina). Son encuentros extra para cerrar el 2026 y empezar el 2027 usando la Geometría Sagrada para proyectar tu año con intención: qué querés dejar atrás, qué querés construir y cómo darle forma. Quedan grabados.</ItemMas>
@@ -514,7 +514,7 @@ export default function ClubGeometras(_: { page?: PageData }) {
                 <p className="mt-1 text-small opacity-75">{pl.per}</p>
                 {'sub' in pl && <p className="mt-3 text-small font-bold">{pl.sub}</p>}
                 <ul className="mt-6 grid gap-3 text-body leading-relaxed">{pl.items.map((x, i) => <li key={i} className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none" /><span>{x}</span></li>)}</ul>
-                <a href={CTA} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#66CC99] px-6 py-3 font-bold text-[#094372]">{pl.cta} <ArrowRight size={18} aria-hidden /></a>
+                <a href={pl.href} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#66CC99] px-6 py-3 font-bold text-[#094372]">{pl.cta} <ArrowRight size={18} aria-hidden /></a>
               </article>
             ))}
           </div>
@@ -542,7 +542,7 @@ export default function ClubGeometras(_: { page?: PageData }) {
           <p className="mt-6 max-w-[60ch] text-reading leading-relaxed text-ink-2">Podés seguir buscando afuera la próxima propuesta. O podés apoyar la punta del compás en el centro del papel y empezar por vos.</p>
           <p className="mt-4 font-display text-reading font-bold text-ink">Los jueves te esperamos con Monique.</p>
           <a href={CTA} className="btn btn-primary mt-8 inline-flex">Quiero volver a mi centro <ArrowRight size={18} aria-hidden /></a>
-          <p className="mt-4 text-small text-ink-3">Inscripción Black Friday hasta el lunes 30/11 a las 23:59.</p>
+          <p className="mt-4 text-small text-ink-3">Inscripción hasta el domingo 20/12 a las 23:59.</p>
         </div>
         <div className="col-span-12 lg:col-span-5">
           <div className="aspect-square w-full"><Torbellino /></div>

@@ -940,8 +940,8 @@ export const clubGeometras = page({
   slug: 'club-de-geometras',
   path: '/club-de-geometras/',
   title: 'Club de Geómetras',
-  source: 'Oferta Black Friday (texto de Pablo, 26/11/2026)',
-  seo: { title: 'Club de Geómetras · Black Friday', description: 'Geometría Sagrada en vivo todos los jueves con Monique Dumoulin, con los 6 cursos de los 4 pilares.' },
+  source: 'Oferta del Club (texto de Pablo, 26/11/2026; precios 04/12/2026)',
+  seo: { title: 'Club de Geómetras', description: 'Geometría Sagrada en vivo todos los jueves con Monique Dumoulin, con los 6 cursos de los 4 pilares.' },
   sections: [],
   noindex: true,
 });

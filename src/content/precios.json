@@ -136,6 +136,61 @@
     ],
     "whatsapp": null
   },
+  "clubGeometras": {
+    "_nota": "Precios y links confirmados por Pablo el 04/12/2026 (Brújula) y 05/12/2026. Valor final. La página /club-de-geometras/ los tiene en src/pages/ClubGeometras.tsx (PRECIOS).",
+    "regiones": [
+      {
+        "id": "argentina",
+        "nombre": "Argentina",
+        "planes": [
+          {
+            "id": "clase",
+            "nombre": "Probá una clase",
+            "precio": "$27.000",
+            "href": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=255733414-7e2d8362-00e0-4ecb-ae6b-55d333404328"
+          },
+          {
+            "id": "mensual",
+            "nombre": "Mensual",
+            "precio": "$57.000 por mes",
+            "href": "https://mpago.la/2tVDGxs"
+          },
+          {
+            "id": "anual",
+            "nombre": "Anual",
+            "precio": "$597.000 (hasta 6 cuotas sin interés)",
+            "href": "https://mpago.li/24dUi9k"
+          }
+        ]
+      },
+      {
+        "id": "mundo",
+        "nombre": "Resto del mundo",
+        "planes": [
+          {
+            "id": "clase",
+            "nombre": "Probá una clase",
+            "precio": "USD 27",
+            "href": "https://buy.stripe.com/4gMcN57Bv2cO5HV3EI0sU2D"
+          },
+          {
+            "id": "mensual",
+            "nombre": "Mensual",
+            "precio": "USD 57 por mes",
+            "href": "https://buy.stripe.com/8x28wPdZT2cO4DR5MQ0sU2B"
+          },
+          {
+            "id": "anual",
+            "nombre": "Anual",
+            "precio": "USD 597",
+            "href": "https://buy.stripe.com/00wfZh5tn9Fg3zN2AE0sU2C"
+          }
+        ]
+      }
+    ],
+    "inscripcionHasta": "domingo 20/12/2026 23:59 (miembro fundador)",
+    "whatsapp": null
+  },
   "experiencias": {
     "buenosAires": {
       "opciones": [

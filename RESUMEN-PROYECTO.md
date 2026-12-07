@@ -24,6 +24,9 @@
   22. Equipo de Home/Qué hacemos y fotos de Monique y Pablo en Quiénes somos → retratos nuevos equipo-monique / equipo-pablo.
   23. Qué hacemos · Tu ADN: foto qh-adn en lugar del dibujo de la hélice (Helice() queda sin usar).
   24. Foto grupal B/N de formadores reemplazada en TODO el sitio por la caja src/components/FormadoresEquipo.tsx (8 retratos de Drive, nombre + pilar). Usada en Quiénes somos y SecFormadores (Formación profesional, Terapias, Armonización). PILARES PROVISORIOS inventados: Pablo pasa los reales.
+- Cambios del 03/12 y 05/12 (en local, sin subir; tsc -b pasa):
+  25. FormadoresEquipo.tsx: pilares confirmados por Pablo (Liliana Colman → Construcciones el 05/12) y segunda fila con Nancy Pujadas, Sandra Oliva Pires, Romina Gayo, Silvia Tasistro y Natividad Ontivero González (recuadro azul con iniciales hasta que manden foto). Quiénes somos: columna de banderas 10% más chica (grid 2fr/3fr).
+  26. Club de Geómetras (ClubGeometras.tsx): planes Probá una clase ($27.000 / USD 27) → Mensual ($57.000 / USD 57) → Anual ($597.000 / USD 597). Sin De por vida. Botones con links: ARS → Mercado Pago, USD → Stripe (Brújula 04/12). Sin "Black Friday"; miembro fundador hasta el domingo 20/12. precios.json: nueva clave clubGeometras (la clave club es del Club Formadores, no tocar).
 - Cambios del 21/10 a revisar:
   1. Home · Hero: "Geometría Sagrada" en Playfair Display 400 (clase .hero-playfair, cargada en index.html; ÚNICA excepción a Montserrat), alineado a la izquierda, centrado en vertical con la flor de la vida, que queda a la derecha sin pisarse (texto con lg:max-w-[44vw]). Revisar que la "g" de Sagrada no se corte con la máscara de la animación.
   2. Home · Propuestas: título y texto de cada caja a la izquierda, botón centrado con fondo azul #094372.
