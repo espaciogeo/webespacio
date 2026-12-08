@@ -15,7 +15,6 @@ export const formadoresEquipo: { nombre: string; rol?: string; img?: string }[] 
   { nombre: 'Nancy Pujadas', rol: 'Armonización de Espacios', img: '/img/formador-nancy-pujadas-800.webp' },
   { nombre: 'Sandra Oliva Pires', rol: 'Medicina de las Formas' },
   { nombre: 'Romina Gayo', rol: 'Construcciones', img: '/img/formador-romina-gayo-800.webp' },
-  { nombre: 'Silvia Tasistro', rol: 'Asistente de programación', img: '/img/formador-silvia-tasistro-800.webp' },
   { nombre: 'Natividad Ontivero González', rol: 'Trazos y Construcciones', img: '/img/formador-natividad-ontivero-gonzalez-800.webp' },
 ];
 
@@ -23,10 +22,10 @@ const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((w
 
 export function FormadoresEquipo({ className = 'mt-10' }: { className?: string }) {
   return (
-    // Filas centradas: con 13 personas quedan 7 arriba y 6 abajo, la de abajo al centro.
+    // Filas centradas: con 12 personas quedan 6 arriba y 6 abajo.
     <ul className={`${className} flex flex-wrap justify-center gap-x-4 gap-y-8`}>
       {formadoresEquipo.map((p, i) => (
-        <li key={p.nombre} data-rv className="rv eq-card group w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-6rem)/7)]" style={{ ['--d' as string]: `${i * 70}ms` }}>
+        <li key={p.nombre} data-rv className="rv eq-card group w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]" style={{ ['--d' as string]: `${i * 70}ms` }}>
           <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eee]">
             {p.img
               ? <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />

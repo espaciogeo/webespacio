@@ -72,17 +72,27 @@ const equipoEgs = [
   { nombre: 'Pato Hurden', rol: 'Departamento administrativo', img: '/img/equipo-pato-800.webp' },
   { nombre: 'Lucas Palarino', rol: 'Atención general al público', img: '/img/equipo-lucas-800.webp' },
   { nombre: 'Graciela Castro', rol: 'Admisión de nuevos estudiantes', img: '/img/equipo-graciela-800.webp' },
+  { nombre: 'Silvia Tasistro', rol: 'Asistente de programación', img: '/img/formador-silvia-tasistro-800.webp' },
 ];
 
 const lnk = 'text-[#fff] underline underline-offset-4 hover:text-[var(--accent)]';
 
 // Sólido platónico en alambre que gira despacio (se pausa fuera de pantalla y con "reducir movimiento").
-export function SolidoGira({ idx, className }: { idx: number; className?: string }) {
+// Estrella doble tetraedro (estrella madre): dos tetraedros cruzados.
+const K = 1 / Math.sqrt(3);
+const TETRA: [number, number, number][] = [[K, K, K], [K, -K, -K], [-K, K, -K], [-K, -K, K]];
+const PARES: [number, number][] = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+export const ESTRELLA = {
+  verts: [...TETRA, ...TETRA.map(([x, y, z]) => [-x, -y, -z] as [number, number, number])],
+  edges: [...PARES, ...PARES.map(([i, j]) => [i + 4, j + 4] as [number, number])],
+};
+
+export function SolidoGira({ idx, className, forma }: { idx: number; className?: string; forma?: { verts: [number, number, number][]; edges: [number, number][] } }) {
   const ref = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = ref.current!;
     const lines = Array.from(svg.querySelectorAll('line'));
-    const { verts, edges } = SOLIDS[idx];
+    const { verts, edges } = forma ?? SOLIDS[idx];
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0, vis = false, t = idx * 1.3;
     const draw = () => {
@@ -104,7 +114,7 @@ export function SolidoGira({ idx, className }: { idx: number; className?: string
   return (
     <svg ref={ref} viewBox="-1.25 -1.25 2.5 2.5" className={className} aria-hidden="true">
       <g fill="none" stroke="var(--accent)" strokeWidth="0.022" strokeLinecap="round">
-        {SOLIDS[idx].edges.map((_, k) => <line key={k} />)}
+        {(forma ?? SOLIDS[idx]).edges.map((_, k) => <line key={k} />)}
       </g>
     </svg>
   );
@@ -145,18 +155,20 @@ export default function QuienesSomos(_props: { page?: PageData }) {
         </div>
       </section>
 
-      {/* 3 · Sobre azul: clases y comunidad a la izquierda, redes a la derecha, cierre centrado */}
+      {/* 3 · Sobre azul: dos columnas a la misma altura (clases y comunidad | redes) y abajo la estrella a la izquierda de "Juntos…" */}
       <section className="sec-azul relative overflow-hidden">
         <div className="wrap py-[14svh]">
-          <div className="flex flex-col gap-12 text-[21px] leading-relaxed [&_strong]:font-medium [&_strong]:text-[#fff]" style={{ color: 'rgb(214 228 240)' }}>
-            <div className="max-w-[60ch] space-y-6 text-left">
-              <p><strong>Cada mes brindamos clases online y gratuitas</strong> que son emitidas desde nuestra web para todo el mundo, con el fin de democratizar el conocimiento y que este llegue a quienes resuenen.</p>
-              <p><strong>Más de 10000 personas de todas partes del mundo son parte de nuestra comunidad de estudiantes</strong>, que acceden regularmente a nuestra plataforma de estudios con el fin de <b className="font-semibold italic text-[#fff]">aprender cómo aplicar esta maravillosa filosofía en sus vidas</b>.</p>
+          <div className="text-[21px] leading-relaxed [&_strong]:font-medium [&_strong]:text-[#fff]" style={{ color: 'rgb(214 228 240)' }}>
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className="space-y-6 text-left">
+                <p><strong>Cada mes brindamos clases online y gratuitas</strong> que son emitidas desde nuestra web para todo el mundo, con el fin de democratizar el conocimiento y que este llegue a quienes resuenen.</p>
+                <p><strong>Más de 10000 personas de todas partes del mundo son parte de nuestra comunidad de estudiantes</strong>, que acceden regularmente a nuestra plataforma de estudios con el fin de <b className="font-semibold italic text-[#fff]">aprender cómo aplicar esta maravillosa filosofía en sus vidas</b>.</p>
+              </div>
+              <p className="text-left">En las redes, el Espacio de Geometría Sagrada cuenta con más de 125000 seguidores en <a className={lnk} href="https://www.facebook.com/EspaciodeGeometriaSagrada" target="_blank" rel="noopener">Facebook</a>, más de 75000 en <a className={lnk} href="https://www.instagram.com/espaciodegeometriasagrada/" target="_blank" rel="noopener">Instagram</a> y decenas de miles de vistas en nuestro Canal de <a className={lnk} href={canalYoutube} target="_blank" rel="noopener">YouTube</a>.</p>
             </div>
-            <p className="max-w-[60ch] self-end text-right">En las redes, el Espacio de Geometría Sagrada cuenta con más de 125000 seguidores en <a className={lnk} href="https://www.facebook.com/EspaciodeGeometriaSagrada" target="_blank" rel="noopener">Facebook</a>, más de 75000 en <a className={lnk} href="https://www.instagram.com/espaciodegeometriasagrada/" target="_blank" rel="noopener">Instagram</a> y decenas de miles de vistas en nuestro Canal de <a className={lnk} href={canalYoutube} target="_blank" rel="noopener">YouTube</a>.</p>
-            <div className="flex flex-col items-center pt-6 text-center">
-              <SolidoGira idx={4} className="h-24 w-24" />
-              <p className="mt-6 max-w-[40ch] font-display text-[clamp(24px,2.4vw,34px)] leading-snug text-[#fff]">Juntos, encabezan un equipo de profesionales interdisciplinario, con pasión por lo que hacen.</p>
+            <div className="mt-[10svh] flex items-center justify-center gap-6 sm:gap-8">
+              <SolidoGira idx={0} forma={ESTRELLA} className="h-24 w-24 flex-none" />
+              <p className="max-w-[40ch] text-left font-display text-[clamp(24px,2.4vw,34px)] leading-snug text-[#fff]">Juntos, encabezan un equipo de profesionales interdisciplinario, con pasión por lo que hacen.</p>
             </div>
           </div>
         </div>
@@ -165,9 +177,10 @@ export default function QuienesSomos(_props: { page?: PageData }) {
       {/* 3 · Nuestro equipo (del bloque "bienvenida" del libro, sin Pablo Spoto ni Küntur Agency) */}
       <section aria-labelledby="equipo-title" className="wrap border-t hairline py-[14svh]">
         <h2 id="equipo-title" className="h-section" style={{ fontSize: 'clamp(31px, calc(6.4vw - 9px), 95px)' }}>Nuestro equipo</h2>
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+        {/* 9 personas: dos filas centradas (5 + 4), Silvia última */}
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-8">
           {equipoEgs.map((p, i) => (
-            <li key={p.nombre} data-rv className="rv eq-card group" style={{ ['--d' as string]: `${i * 70}ms` }}>
+            <li key={p.nombre} data-rv className="rv eq-card group w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-4rem)/5)] xl:w-[calc((100%-4rem)/5)]" style={{ ['--d' as string]: `${i * 70}ms` }}>
               <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eee]">
                 <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />
               </div>
