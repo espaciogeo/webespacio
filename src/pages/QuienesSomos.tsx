@@ -66,12 +66,12 @@ function Formadores() {
 const equipoEgs = [
   { nombre: 'Nadia Presberg', rol: 'Ilustración y diseño gráfico', img: '/img/equipo-nadia-800.webp' },
   { nombre: 'Serena Dradi', rol: 'Secretaría académica', img: '/img/equipo-serena-800.webp' },
-  { nombre: 'Maite Carrizo', rol: 'Filmación y edición de videos', img: '/img/equipo-maite-800.webp' },
-  { nombre: 'Maru Fernandez', rol: 'Asistente de comunicación', img: '/img/equipo-maru-800.webp' },
-  { nombre: 'Ceci Redivo', rol: 'Coordinación de redes', img: '/img/equipo-ceci-800.webp' },
-  { nombre: 'Pato Hurden', rol: 'Departamento administrativo', img: '/img/equipo-pato-800.webp' },
   { nombre: 'Lucas Palarino', rol: 'Atención general al público', img: '/img/equipo-lucas-800.webp' },
+  { nombre: 'Maru Fernandez', rol: 'Asistente de comunicación', img: '/img/equipo-maru-800.webp' },
+  { nombre: 'Pato Hurden', rol: 'Departamento administrativo', img: '/img/equipo-pato-800.webp' },
+  { nombre: 'Maite Carrizo', rol: 'Filmación y edición de videos', img: '/img/equipo-maite-800.webp' },
   { nombre: 'Graciela Castro', rol: 'Admisión de nuevos estudiantes', img: '/img/equipo-graciela-800.webp' },
+  { nombre: 'Ceci Redivo', rol: 'Coordinación de redes', img: '/img/equipo-ceci-800.webp' },
   { nombre: 'Silvia Tasistro', rol: 'Asistente de programación', img: '/img/formador-silvia-tasistro-800.webp' },
 ];
 
@@ -123,7 +123,6 @@ export function SolidoGira({ idx, className, forma }: { idx: number; className?:
 export default function QuienesSomos(_props: { page?: PageData }) {
   return (
     <div className="home-white">
-      <h1 className="sr-only">Quiénes somos</h1>
 
       {/* 1 · Monique y Pablo a la izquierda (juntos, sin espacio a la izquierda) y el texto de la fundación a la derecha */}
       <section className="wrap pt-28 pb-[8svh] lg:pt-32" aria-label="Monique Dumoulin y Pablo Pettinaroli">
@@ -142,6 +141,7 @@ export default function QuienesSomos(_props: { page?: PageData }) {
             ))}
           </div>
           <div className="space-y-6 text-[20px] leading-relaxed text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
+            <h1 className="h-section text-ink" style={{ fontSize: 'clamp(31px, calc(4.4vw - 6px), 68px)' }}>Quiénes somos</h1>
             <p>El <strong>Espacio de Geometría Sagrada</strong> fue fundado en el año 2014 por <strong>Monique Dumoulin</strong>, con la misión de <strong>compartir y multiplicar</strong> este conocimiento ancestral que es la Geometría Sagrada en todo el mundo, a través de Cursos, Talleres y Seminarios, tanto presenciales como por internet.</p>
             <p><strong>Monique Dumoulin</strong> es Arquitecta egresada de la U.B.A. y Formadora Geómetra. Lleva ya más de 20 años difundiendo este conocimiento. Actualmente este Espacio es dirigido por <strong>Pablo Pettinaroli</strong>, Diseñador Multimedial y autor del podcast “Manual para Sobrevivientes”.</p>
           </div>
@@ -176,7 +176,7 @@ export default function QuienesSomos(_props: { page?: PageData }) {
 
       {/* 3 · Nuestro equipo (del bloque "bienvenida" del libro, sin Pablo Spoto ni Küntur Agency) */}
       <section aria-labelledby="equipo-title" className="wrap border-t hairline py-[14svh]">
-        <h2 id="equipo-title" className="h-section" style={{ fontSize: 'clamp(31px, calc(6.4vw - 9px), 95px)' }}>Nuestro equipo</h2>
+        <h2 id="equipo-title" className="h-section" style={{ fontSize: 'clamp(31px, calc(6.4vw - 9px), 95px)' }}>El equipo</h2>
         {/* 9 personas: dos filas centradas (5 + 4), Silvia última */}
         <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-8">
           {equipoEgs.map((p, i) => (
