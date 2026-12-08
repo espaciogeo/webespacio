@@ -23,9 +23,10 @@ const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((w
 
 export function FormadoresEquipo({ className = 'mt-10' }: { className?: string }) {
   return (
-    <ul className={`${className} grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8`}>
+    // Filas centradas: con 13 personas quedan 7 arriba y 6 abajo, la de abajo al centro.
+    <ul className={`${className} flex flex-wrap justify-center gap-x-4 gap-y-8`}>
       {formadoresEquipo.map((p, i) => (
-        <li key={p.nombre} data-rv className="rv eq-card group" style={{ ['--d' as string]: `${i * 70}ms` }}>
+        <li key={p.nombre} data-rv className="rv eq-card group w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-6rem)/7)]" style={{ ['--d' as string]: `${i * 70}ms` }}>
           <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eee]">
             {p.img
               ? <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />

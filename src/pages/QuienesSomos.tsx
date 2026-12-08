@@ -1,11 +1,10 @@
 // "Quiénes somos": página propia. Orden pedido por Pablo:
-// 0) foto grande del equipo · 1) texto en zigzag sobre azul con sólidos girando · 2) fotos de Monique y Pablo · 3) Nuestro equipo (pendiente) · 4) foto de Formadoras y Formadores del equipo
+// 1) Monique y Pablo + texto de la fundación · 2) los 5 sólidos en fila · 3) texto sobre azul (clases y comunidad a la izq., redes a la der.) · 3) Nuestro equipo (pendiente) · 4) foto de Formadoras y Formadores del equipo
 // 5) Formadores certificados · 6) Propuestas (igual a la home) · 7) YouTube (igual al cierre de la home)
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { PageData } from '../types';
 import { Img } from '../lib/Img';
-import { MediaImg } from '../components/site/Bits';
 import { SOLIDS } from '../lib/geometry';
 import { Propuestas } from '../components/Propuestas';
 import { Cierre } from '../components/Cierre';
@@ -111,71 +110,55 @@ export function SolidoGira({ idx, className }: { idx: number; className?: string
   );
 }
 
-// Una fila del zigzag: el texto de un lado y un sólido girando del otro.
-function Fila({ lado, solido, children }: { lado: 'izq' | 'der'; solido: number; children: React.ReactNode }) {
-  return (
-    <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-      <div className={lado === 'der' ? 'lg:order-2' : ''}>{children}</div>
-      <div className={`hidden justify-center lg:flex ${lado === 'der' ? 'lg:order-1' : ''}`}>
-        <SolidoGira idx={solido} className="h-44 w-44 xl:h-52 xl:w-52" />
-      </div>
-    </div>
-  );
-}
-
 export default function QuienesSomos(_props: { page?: PageData }) {
   return (
     <div className="home-white">
       <h1 className="sr-only">Quiénes somos</h1>
 
-      {/* 0 · Foto grande del equipo */}
-      <section className="wrap pt-28 lg:pt-32" aria-label="El equipo del Espacio de Geometría Sagrada">
-        <div className="aspect-[3/2] overflow-hidden rounded-[28px] lg:aspect-[21/10]">
-          <MediaImg m={{ name: '2024-01-grupales-egs', w: 1024, h: 683 }} eager alt="Monique, Pablo y el equipo del Espacio de Geometría Sagrada" sizes="100vw" className="h-full w-full object-cover object-[50%_35%]" />
-        </div>
-      </section>
-
-      {/* 1 · Texto en zigzag sobre azul, con sólidos girando en los espacios vacíos */}
-      <section className="sec-azul relative mt-[10svh] overflow-hidden">
-        <div className="wrap py-[14svh]">
-          <div className="flex flex-col gap-10 text-[21px] leading-relaxed lg:gap-4 [&_strong]:font-medium [&_strong]:text-[#fff]" style={{ color: 'rgb(214 228 240)' }}>
-            <Fila lado="izq" solido={0}>
-              <p>El <strong>Espacio de Geometría Sagrada</strong> fue fundado en el año 2014 por <strong>Monique Dumoulin</strong>, con la misión de <strong>compartir y multiplicar</strong> este conocimiento ancestral que es la Geometría Sagrada en todo el mundo, a través de Cursos, Talleres y Seminarios, tanto presenciales como por internet.</p>
-            </Fila>
-            <Fila lado="der" solido={1}>
-              <p><strong>Cada mes brindamos clases online y gratuitas</strong> que son emitidas desde nuestra web para todo el mundo, con el fin de democratizar el conocimiento y que este llegue a quienes resuenen.</p>
-            </Fila>
-            <Fila lado="izq" solido={2}>
-              <p><strong>Más de 10000 personas de todas partes del mundo son parte de nuestra comunidad de estudiantes</strong>, que acceden regularmente a nuestra plataforma de estudios con el fin de aprender cómo aplicar esta maravillosa filosofía en sus vidas.</p>
-            </Fila>
-            <Fila lado="der" solido={3}>
-              <div className="space-y-6">
-                <p>En las redes, el Espacio de Geometría Sagrada cuenta con más de 125000 seguidores en <a className={lnk} href="https://www.facebook.com/EspaciodeGeometriaSagrada" target="_blank" rel="noopener">Facebook</a>, más de 75000 en <a className={lnk} href="https://www.instagram.com/espaciodegeometriasagrada/" target="_blank" rel="noopener">Instagram</a> y decenas de miles de vistas en nuestro Canal de <a className={lnk} href={canalYoutube} target="_blank" rel="noopener">YouTube</a>.</p>
-                <p><strong>Monique Dumoulin</strong> es Arquitecta egresada de la U.B.A. y Formadora Geómetra. Lleva ya más de 20 años difundiendo este conocimiento. Actualmente este Espacio es dirigido por <strong>Pablo Pettinaroli</strong>, Diseñador Multimedial y autor del podcast “Manual para Sobrevivientes”.</p>
-              </div>
-            </Fila>
-            <div className="flex flex-col items-center pt-10 text-center">
-              <SolidoGira idx={4} className="h-24 w-24" />
-              <p className="mt-6 max-w-[40ch] font-display text-[clamp(24px,2.4vw,34px)] leading-snug text-[#fff]">Juntos, encabezan un equipo de profesionales interdisciplinario, con pasión por lo que hacen.</p>
-            </div>
+      {/* 1 · Monique y Pablo a la izquierda (juntos, sin espacio a la izquierda) y el texto de la fundación a la derecha */}
+      <section className="wrap pt-28 pb-[8svh] lg:pt-32" aria-label="Monique Dumoulin y Pablo Pettinaroli">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="grid grid-cols-2 gap-4">
+            {personas.map((p) => (
+              <a key={p.nombre} href={p.href} className="group block">
+                <div className="aspect-[4/5] overflow-hidden rounded-[20px]">
+                  <Img name={p.img} alt={p.nombre} eager sizes="(min-width:1024px) 25vw, 50vw"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <p className="mono mt-4 text-[13px] text-ink-3">{p.rol}</p>
+                <h2 className="mt-1 font-display text-[clamp(22px,2.2vw,32px)] font-semibold leading-none tracking-[-0.03em]">{p.nombre}</h2>
+                <span className="link-arrow mt-3 text-[16px]">Ver más <ArrowRight size={18} aria-hidden /></span>
+              </a>
+            ))}
+          </div>
+          <div className="space-y-6 text-[20px] leading-relaxed text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
+            <p>El <strong>Espacio de Geometría Sagrada</strong> fue fundado en el año 2014 por <strong>Monique Dumoulin</strong>, con la misión de <strong>compartir y multiplicar</strong> este conocimiento ancestral que es la Geometría Sagrada en todo el mundo, a través de Cursos, Talleres y Seminarios, tanto presenciales como por internet.</p>
+            <p><strong>Monique Dumoulin</strong> es Arquitecta egresada de la U.B.A. y Formadora Geómetra. Lleva ya más de 20 años difundiendo este conocimiento. Actualmente este Espacio es dirigido por <strong>Pablo Pettinaroli</strong>, Diseñador Multimedial y autor del podcast “Manual para Sobrevivientes”.</p>
           </div>
         </div>
       </section>
 
-      {/* 2 · Monique y Pablo, fotos grandes a la misma altura */}
-      <section className="wrap py-[12svh]" aria-label="Monique Dumoulin y Pablo Pettinaroli">
-        <div className="mx-auto grid max-w-[760px] gap-6 sm:grid-cols-2">
-          {personas.map((p) => (
-            <a key={p.nombre} href={p.href} className="group block">
-              <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
-                <Img name={p.img} alt={p.nombre} eager sizes="(min-width:640px) 380px, 100vw"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              </div>
-              <p className="mono mt-5 text-[14px] text-ink-3">{p.rol}</p>
-              <h2 className="mt-1 font-display text-[clamp(28px,3vw,44px)] font-semibold leading-none tracking-[-0.03em]">{p.nombre}</h2>
-              <span className="link-arrow mt-3 text-[17px]">Ver más <ArrowRight size={18} aria-hidden /></span>
-            </a>
-          ))}
+      {/* 2 · Los 5 sólidos en fila, todos del mismo tamaño */}
+      <section className="wrap pb-[8svh]" aria-hidden="true">
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:justify-between">
+          {[0, 1, 2, 3, 4].map((i) => <SolidoGira key={i} idx={i} className="h-24 w-24" />)}
+        </div>
+      </section>
+
+      {/* 3 · Sobre azul: clases y comunidad a la izquierda, redes a la derecha, cierre centrado */}
+      <section className="sec-azul relative overflow-hidden">
+        <div className="wrap py-[14svh]">
+          <div className="flex flex-col gap-12 text-[21px] leading-relaxed [&_strong]:font-medium [&_strong]:text-[#fff]" style={{ color: 'rgb(214 228 240)' }}>
+            <div className="max-w-[60ch] space-y-6 text-left">
+              <p><strong>Cada mes brindamos clases online y gratuitas</strong> que son emitidas desde nuestra web para todo el mundo, con el fin de democratizar el conocimiento y que este llegue a quienes resuenen.</p>
+              <p><strong>Más de 10000 personas de todas partes del mundo son parte de nuestra comunidad de estudiantes</strong>, que acceden regularmente a nuestra plataforma de estudios con el fin de <b className="font-semibold italic text-[#fff]">aprender cómo aplicar esta maravillosa filosofía en sus vidas</b>.</p>
+            </div>
+            <p className="max-w-[60ch] self-end text-right">En las redes, el Espacio de Geometría Sagrada cuenta con más de 125000 seguidores en <a className={lnk} href="https://www.facebook.com/EspaciodeGeometriaSagrada" target="_blank" rel="noopener">Facebook</a>, más de 75000 en <a className={lnk} href="https://www.instagram.com/espaciodegeometriasagrada/" target="_blank" rel="noopener">Instagram</a> y decenas de miles de vistas en nuestro Canal de <a className={lnk} href={canalYoutube} target="_blank" rel="noopener">YouTube</a>.</p>
+            <div className="flex flex-col items-center pt-6 text-center">
+              <SolidoGira idx={4} className="h-24 w-24" />
+              <p className="mt-6 max-w-[40ch] font-display text-[clamp(24px,2.4vw,34px)] leading-snug text-[#fff]">Juntos, encabezan un equipo de profesionales interdisciplinario, con pasión por lo que hacen.</p>
+            </div>
+          </div>
         </div>
       </section>
 

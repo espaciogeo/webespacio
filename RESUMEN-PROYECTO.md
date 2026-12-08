@@ -27,6 +27,9 @@
 - Cambios del 03/12 y 05/12 (en local, sin subir; tsc -b pasa):
   25. FormadoresEquipo.tsx: pilares confirmados por Pablo (Liliana Colman → Construcciones el 05/12) y segunda fila con Nancy Pujadas, Sandra Oliva Pires, Romina Gayo, Silvia Tasistro y Natividad Ontivero González (recuadro azul con iniciales hasta que manden foto). Quiénes somos: columna de banderas 10% más chica (grid 2fr/3fr).
   26. Club de Geómetras (ClubGeometras.tsx): planes Probá una clase ($27.000 / USD 27) → Mensual ($57.000 / USD 57) → Anual ($597.000 / USD 597). Sin De por vida. Botones con links: ARS → Mercado Pago, USD → Stripe (Brújula 04/12). Sin "Black Friday"; miembro fundador hasta el domingo 20/12. precios.json: nueva clave clubGeometras (la clave club es del Club Formadores, no tocar).
+- Cambios del 07/12 (en local, sin subir; tsc -b pasa):
+  27. Fotos de Nancy Pujadas, Romina Gayo, Natividad Ontivero González y Silvia Tasistro en FormadoresEquipo.tsx. Falta Sandra Oliva Pires (no está en la carpeta de Drive).
+  28. Quiénes somos reordenada: sin la foto grande; arriba Monique y Pablo (más chicos, a la izquierda) con el texto de la fundación a la derecha; los 5 sólidos en fila del mismo tamaño (h-24); bloque azul con clases y comunidad a la izquierda (con "aprender cómo aplicar esta maravillosa filosofía en sus vidas" en negrita cursiva), redes a la derecha y "Juntos, encabezan…" centrado. Caja de formadores: filas centradas (7 + 6).
 - Cambios del 21/10 a revisar:
   1. Home · Hero: "Geometría Sagrada" en Playfair Display 400 (clase .hero-playfair, cargada en index.html; ÚNICA excepción a Montserrat), alineado a la izquierda, centrado en vertical con la flor de la vida, que queda a la derecha sin pisarse (texto con lg:max-w-[44vw]). Revisar que la "g" de Sagrada no se corte con la máscara de la animación.
   2. Home · Propuestas: título y texto de cada caja a la izquierda, botón centrado con fondo azul #094372.
