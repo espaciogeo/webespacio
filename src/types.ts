@@ -64,5 +64,5 @@ export type RouteData = { head: Head } & (
   | { type: 'page'; page: PageData; latest?: PostCard[] }
   | { type: 'collection'; collection: CollectionData }
   | { type: 'archive'; kicker: string; title: string; description: string; page: number; pages: number; basePath: string; posts: PostCard[]; categories: { slug: string; name: string; count: number }[]; active?: string; author?: string }
-  | { type: 'post'; post: PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string }; related: PostCard[]; prev?: PostCard | null; next?: PostCard | null }
+  | { type: 'post'; post: PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean }; related: PostCard[]; prev?: PostCard | null; next?: PostCard | null }
 );

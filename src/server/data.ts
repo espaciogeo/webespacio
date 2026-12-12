@@ -238,7 +238,7 @@ export function routes(): R[] {
         const i = p.kind === 'news' ? news.indexOf(p) : -1;
         return {
           type: 'post',
-          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl },
+          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl, imageTint: p.kind === 'news' ? Boolean(p.raw.imageTint) : undefined },
           related: [...related, ...fill].map(card),
           prev: i > 0 ? card(news[i - 1]) : null,
           next: i >= 0 && i < news.length - 1 ? card(news[i + 1]) : null,

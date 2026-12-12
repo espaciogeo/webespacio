@@ -12,6 +12,8 @@ Y antes de contarte más, quiero detenerme en **algo que venimos repitiendo hace
 
 Una tejedora no aprende el punto mirándolo una vez. **Repite el mismo nudo cientos de veces hasta que las manos ya no necesitan mirar la lana para saber si está bien**.
 
+{{figure:substack:news-19-1|}}
+
 Un artesano *tampoco nace con las manos sabias*. **Talla la misma pieza una y otra vez**, cientos de veces, antes de que sus manos memoricen el gesto y ya no necesiten pensarlo. Recién ahí, **lo que hace con las manos empieza a tener esa precisión que parece innata pero no lo es. Nada se aprende de una vez**. Y como me gusta repetir, en estos tiempos donde hay espiritualidad “rápida”: **nada se integra en un fin de semana.**
 
 Todo lo que hoy se ve fácil, **en algún momento fue repetición. Por qué te cuento esto hoy.**

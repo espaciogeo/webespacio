@@ -9,7 +9,7 @@ import { clase, links } from '../content';
 
 const fecha = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 
-type Full = PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string };
+type Full = PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean };
 const nn = (n?: number) => String(n ?? 0).padStart(2, '0');
 
 export default function Article({ post, related, prev, next }: { post: Full; related: PostCard[]; prev?: PostCard | null; next?: PostCard | null }) {
@@ -69,6 +69,8 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
           <div className="relative mx-auto aspect-[4/3] sm:aspect-[21/9] overflow-hidden rounded-[24px] border hairline bg-[var(--ux-surface)] lg:w-10/12">
             {post.image ? <MediaImg m={post.image} eager sizes="(min-width:1024px) 80vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
               : <Figura tipo="metatron" className="absolute inset-y-[8%] left-1/2 aspect-square -translate-x-1/2" />}
+            {/* Velo de color sobre la portada (news con imageTint en news-index.json), como en Retiro Uruguay */}
+            {post.image && post.imageTint && <div className="absolute inset-0 bg-gradient-to-r from-[#094372]/45 via-[#094372]/15 to-[#66CC99]/30" aria-hidden="true" />}
           </div>
         </div>
 
