@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import type { PageData } from '../types';
 import { MaskTitle, Video } from '../components/site/Bits';
 import { experienciasEventos, IMG } from '../content/formaciones';
-import { FlorFondo, h2 } from './FormacionProfesional';
+import { h2 } from './FormacionProfesional';
 import { FOTO_EVENTO } from './Formaciones';
 import { PanelesFotos, ChecklistAntes } from '../components/site/ExperienciasUx';
 
@@ -18,11 +18,9 @@ const FOTOS = [
   { src: IMG.talleres[4], titulo: 'Meditar', texto: 'Con las formas, más allá de los 5 sentidos.' },
   { src: IMG.talleres[5], titulo: 'Celebrar', texto: '12 años escribiendo una historia juntos.' },
 ];
-const REPORTES = [
-  { v: '+ Foco', x: 'Una dirección clara de los pasos a seguir en sus desafíos.' },
-  { v: '+ Confianza', x: 'Más conexión con su intuición, incluso meses después del evento.' },
-  { v: '+ Plenitud', x: 'Una sensación de confianza en relación con el entorno.' },
-];
+// 11/12/2026: el Workshop Laberinto de Chartres (Vol. 3) ya no va; en esta página se muestra solo el retiro.
+const EVENTOS = experienciasEventos.filter((e) => !e.path.includes('buenos-aires-28-de-noviembre'));
+
 const ANTES = [
   { t: 'Ganas de aprender y vivir una experiencia única', tag: 'Sin experiencia previa' },
   { t: 'Venir solo, sola o con quien quieras', tag: 'Comunidad' },
@@ -31,29 +29,27 @@ const ANTES = [
   { t: 'Si no podés ir, cambiás tu entrada por un ebook o curso', tag: 'Tranquilidad' },
 ];
 
-function Flyer({ e }: { e: (typeof experienciasEventos)[number] }) {
+// Bloque del evento: foto cuadrada a la izquierda, información y botón a la derecha
+function EventoBloque({ e }: { e: (typeof experienciasEventos)[number] }) {
+  const foto = e.flyer || FOTO_EVENTO[e.path];
   return (
-    <a href={e.path} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[#094372] text-white shadow-[0_24px_50px_-34px_rgb(9_67_114/0.7)]">
-        {(e.flyer || FOTO_EVENTO[e.path])
-          ? <img src={e.flyer || FOTO_EVENTO[e.path]} alt={`Flyer: ${e.nombre}, ${e.fecha}, ${e.lugar}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-          : (
-            // PENDIENTE: flyer del evento (cargar la imagen en experienciasEventos[].flyer)
-            <div className="flex h-full flex-col justify-between p-7">
-              <FlorFondo />
-              <p className="relative text-[12px] uppercase tracking-[0.2em] text-white/70">Experiencias Geométricas</p>
-              <div className="relative">
-                <p className="font-display text-[clamp(26px,2.4vw,34px)] font-medium leading-tight">{e.fecha}</p>
-                <p className="mt-2 text-[17px] text-white/80">{e.lugar}</p>
-                <p className="mt-6 inline-block rounded-full bg-[#66cc99] px-3 py-1 text-[13px] text-[#094372]">{e.nombre}</p>
-              </div>
-            </div>
-          )}
+    <div className="grid grid-cols-12 items-center gap-x-10 gap-y-8 overflow-hidden rounded-[28px] bg-paper p-5 shadow-[0_24px_50px_-34px_rgb(9_67_114/0.55)] sm:p-8">
+      <a href={e.path} className="group col-span-12 block md:col-span-5">
+        <div className="aspect-square overflow-hidden rounded-[20px] bg-[#094372]">
+          {foto && <img src={foto} alt={`${e.nombre}, ${e.fecha}, ${e.lugar}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />}
+        </div>
+      </a>
+      <div className="col-span-12 min-w-0 md:col-span-7">
+        <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">{e.sub}</span></p>
+        <h3 className="mt-6 font-display text-[clamp(28px,3vw,42px)] font-medium leading-tight tracking-[-0.02em] text-ink">{e.nombre}</h3>
+        <dl className="mt-6 grid gap-3 text-[18px]">
+          <div className="flex gap-3"><dt className="w-[70px] flex-none text-ink-2">Fecha</dt><dd className="font-medium text-ink">{e.fecha}</dd></div>
+          <div className="flex gap-3"><dt className="w-[70px] flex-none text-ink-2">Lugar</dt><dd className="font-medium text-ink">{e.lugar}</dd></div>
+        </dl>
+        <p className="mt-6 max-w-[48ch] text-reading leading-relaxed text-ink-2">Una propuesta intensiva en el medio de la naturaleza: 2 noches y dos días con Monique, Pablo y equipo.</p>
+        <a href={e.path} className="btn btn-primary mt-8 inline-flex">Ver detalles y entradas <ArrowRight size={18} aria-hidden /></a>
       </div>
-      <h3 className="mt-4 font-display text-[20px] font-medium leading-tight text-ink">{e.nombre}</h3>
-      <p className="mt-1 text-[16px] text-ink-2">{e.fecha} · {e.lugar}</p>
-      <span className="mt-3 inline-flex items-center gap-1 text-[16px] font-medium text-[#094372] underline underline-offset-4">Ver detalles y entradas <ArrowRight size={16} aria-hidden /></span>
-    </a>
+    </div>
   );
 }
 
@@ -84,11 +80,9 @@ export default function Experiencias(_: { page: PageData }) {
             <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Próximas fechas</h2>
             <p className="col-span-12 text-reading text-ink-2 lg:col-span-5 lg:col-start-8 lg:self-end">Hacé clic en la fecha que te interesa para conocer todos los detalles. Muy pronto, nuevas fechas.</p>
           </div>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {experienciasEventos.map((e, i) => (
-              <li key={e.path} data-rv className="rv" style={{ ['--d' as string]: `${i * 110}ms` }}><Flyer e={e} /></li>
-            ))}
-          </ul>
+          <div className="mt-12 grid gap-8">
+            {EVENTOS.map((e) => <div key={e.path} data-rv className="rv"><EventoBloque e={e} /></div>)}
+          </div>
         </div>
       </section>
 
@@ -101,55 +95,28 @@ export default function Experiencias(_: { page: PageData }) {
         <div className="mt-10"><PanelesFotos fotos={FOTOS} /></div>
       </section>
 
-      {/* + Foco · + Confianza · + Plenitud, destacado en azul */}
-      <section aria-labelledby="exp-reportes" className="bg-[#094372] py-[var(--section-y)] text-white">
-        <div className="wrap" data-rv>
-          <h2 id="exp-reportes" className="max-w-[28ch] font-display font-medium tracking-[-0.03em]" style={h2}>En experiencias anteriores, las y los participantes reportaron</h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
-            {REPORTES.map((r, i) => (
-              <li key={r.v} data-rv className="rv border-t border-white/25 pt-6" style={{ ['--d' as string]: `${i * 120}ms` }}>
-                <p className="font-display text-[clamp(44px,5vw,72px)] font-medium leading-none tracking-[-0.03em] text-[#66cc99]">{r.v}</p>
-                <p className="mt-4 text-[18px] leading-relaxed text-white/85">{r.x}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Monique y Pablo */}
-      <section className="sec-azul py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10" data-rv>
-          <div className="col-span-12 min-w-0 lg:col-span-6">
-            <img src={IMG.duoSolidos} alt="Monique Dumoulin y Pablo Pettinaroli con sólidos platónicos" loading="lazy" className="mx-auto w-full max-w-[560px]" />
-          </div>
-          <div className="col-span-12 min-w-0 lg:col-span-5 lg:col-start-8">
-            <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Monique y Pablo</h2>
-            <p className="mt-5 text-reading leading-relaxed text-ink-2">Desde hace más de 12 años tienen la misión de compartir y multiplicar este conocimiento ancestral. Acompañaron a miles de personas en más de 30 países con las propuestas presenciales y la Formación online.</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">Monique es arquitecta y fundadora del Espacio de Geometría Sagrada; Pablo es Diseñador Multimedial.</p>
-          </div>
-        </div>
-      </section>
-
       {/* Antes de venir: checklist con anillo (Lucian #014) */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-8 py-[var(--section-y)]" data-rv>
+      <section className="bg-[#094372] py-[var(--section-y)] text-white">
+        <div className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-8" data-rv>
         <div className="col-span-12 lg:col-span-5">
-          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Antes de venir</h2>
-          <p className="mt-5 text-reading leading-relaxed text-ink-2">Repasá tu lista y marcá lo que ya tenés. Si te queda alguna duda, escribinos y te ayudamos.</p>
+          <h2 className="font-display font-medium tracking-[-0.03em] text-white" style={h2}>Antes de venir</h2>
+          <p className="mt-5 text-reading leading-relaxed text-white/80">Repasá tu lista y marcá lo que ya tenés. Si te queda alguna duda, escribinos y te ayudamos.</p>
         </div>
         <div className="col-span-12 lg:col-span-6 lg:col-start-7">
           <ChecklistAntes titulo="Tu lista" sub="Marcá lo que ya tenés" listo="¡Ya estás para vivirla!" items={ANTES} />
         </div>
+        </div>
       </section>
 
       {/* Propuestas vigentes para anotarse */}
-      <section id="anotate" className="wrap scroll-mt-24 pb-[var(--section-y)]" data-rv>
+      <section id="anotate" className="wrap scroll-mt-24 py-[var(--section-y)]" data-rv>
         <div className="text-center">
           <a href="#vigentes" className="btn btn-primary inline-flex">Anotate en la próxima o volvé a repetir <ArrowRight size={18} aria-hidden /></a>
         </div>
         <div id="vigentes" className="mt-10 scroll-mt-28 rounded-[28px] bg-[var(--paper-2)] p-6 sm:p-10">
           <p className="kicker">Propuestas vigentes</p>
           <ul className="mt-6 grid gap-4">
-            {experienciasEventos.map((e) => (
+            {EVENTOS.map((e) => (
               <li key={e.path}>
                 <a href={e.path} className="group flex flex-col gap-3 rounded-[20px] bg-paper p-6 shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)] sm:flex-row sm:items-center sm:justify-between">
                   <span>

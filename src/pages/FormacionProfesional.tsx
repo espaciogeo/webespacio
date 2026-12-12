@@ -236,14 +236,14 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
 
 /* ---------- Secciones compartidas con Especialización en Terapias ---------- */
 // F · Testimonios reales: fondo azul, citas en cajas blancas intercaladas con 6 videos
-export function SecTestimonios({ entrevista = ENTREVISTA }: { entrevista?: string }) {
+export function SecTestimonios({ entrevista = ENTREVISTA, cta = 'Solicitá tu entrevista de admisión', max, claro }: { entrevista?: string; cta?: string; max?: number; claro?: boolean }) {
   // Columnas de testimonios: cita y video intercalados; la columna del medio arranca más abajo.
   const piezas = TESTIMONIOS.flatMap((t, i) => {
     const c = { k: 'c' as const, t, i }, v = { k: 'v' as const, id: VIDEOS[i], i };
     return Math.floor(i / 2) % 2 === 0 ? [c, v] : [v, c];
-  });
+  }).slice(0, max);
   return (
-  <section className="sec-azul overflow-hidden border-t border-white/10 py-[var(--section-y)]" aria-labelledby="fp-testimonios">
+  <section className={`${claro ? 'border-t hairline' : 'sec-azul border-t border-white/10'} overflow-hidden py-[var(--section-y)]`} aria-labelledby="fp-testimonios">
     <div className="wrap">
       <div className="mx-auto max-w-[860px] text-center" data-rv>
         <p className="kicker">¿Qué dicen nuestros estudiantes?</p>
@@ -256,7 +256,7 @@ export function SecTestimonios({ entrevista = ENTREVISTA }: { entrevista?: strin
       <div className="mt-16 grid items-center gap-6 lg:grid-cols-12" data-rv>
         <p className="font-display text-[clamp(22px,2.2vw,32px)] leading-snug lg:col-span-7">Podríamos poner cientos y cientos de testimonios…<br />pero el que más nos importa es el próximo: <b className="font-semibold">el tuyo</b>.</p>
         <div className="lg:col-span-4 lg:col-start-9 lg:text-right">
-          <a href={entrevista} className="btn btn-primary inline-flex">Solicitá tu entrevista de admisión <ArrowRight size={18} aria-hidden /></a>
+          <a href={entrevista} className="btn btn-primary inline-flex">{cta} <ArrowRight size={18} aria-hidden /></a>
         </div>
       </div>
     </div>

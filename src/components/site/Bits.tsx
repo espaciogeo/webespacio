@@ -17,12 +17,13 @@ export function MediaImg({ m, alt = '', sizes = '(min-width: 1024px) 50vw, 100vw
 
 // Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237
 // Título que sube línea por línea desde una máscara. Las líneas se arman por largo aproximado.
-export function MaskTitle({ text, className = '', style }: { text: string; className?: string; style?: React.CSSProperties }) {
+export function MaskTitle({ text, className = '', style, lineas }: { text: string; className?: string; style?: React.CSSProperties; lineas?: string[] }) {
   const [on, setOn] = useState(false);
   useEffect(() => { const t = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(t); }, []);
   const words = text.split(/\s+/);
-  const lines: string[] = [];
-  for (const w of words) {
+  // `lineas`: cortes de renglón fijos (opcional). Si no se pasan, corta cada ~16 letras como siempre.
+  const lines: string[] = lineas ? [...lineas] : [];
+  if (!lineas) for (const w of words) {
     const last = lines[lines.length - 1];
     if (last && (last + ' ' + w).length <= 16) lines[lines.length - 1] = last + ' ' + w;
     else lines.push(w);

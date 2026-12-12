@@ -30,12 +30,14 @@ export const nav: NavItem[] = [
   {
     label: 'Formaciones', href: links.formacion,
     children: [
+      // Orden pedido por Pablo, 11/12/2026
+      { label: 'Clase gratuita mensual', href: links.claseGratuita, text: 'Un sábado al mes, en vivo' },
+      { label: 'Club de Geómetras', href: '/club-de-geometras/', text: 'Geometría Sagrada en vivo todos los jueves' },
+      { label: 'Experiencias y retiros', href: '/formaciones/experiencias/', text: 'Eventos presenciales en tu ciudad' },
       { label: 'Formación Profesional', href: '/formaciones/formacion-profesional/', text: 'Geómetra Iniciado: 9 meses · Geómetra Avanzado: 12 meses · Formador Geómetra: 24 meses' },
       { label: 'Especialización en Terapias', href: '/formaciones/especializacion-en-terapias/', text: 'Protocolos de Geometría Sagrada para tus terapias' },
       { label: 'Armonización de Espacios', href: '/formaciones/armonizacion-de-espacios/', text: 'Tres caminos de 9 meses' },
-      { label: 'Experiencias y retiros', href: '/formaciones/experiencias/', text: 'Eventos presenciales en tu ciudad' },
       // Cursos online: off por ahora (pedido de Pablo, 23/10)
-      { label: 'Clase gratuita mensual', href: links.claseGratuita, text: 'Un sábado al mes, en vivo' },
     ],
   },
   { label: 'Libro', href: links.libro },

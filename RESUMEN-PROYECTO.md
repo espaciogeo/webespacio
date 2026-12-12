@@ -1,5 +1,31 @@
 # Contexto: rediseño + academia — Espacio de Geometría Sagrada
 
+## Cambio 11/12/2026 — Retiro de Uruguay (/formaciones/experiencias/retiro-maldonado-uruguay/) · página propia
+- Ahora usa `src/pages/RetiroUruguay.tsx` (diseño propio, aprobado por Pablo; la página de prueba -test se borró). Textos y fotos siguen en `eventoUruguay` (formaciones.ts).
+- Portada con la foto del retiro de fondo en toda la caja + video. Precio de "Hoy", etapas, "Tu inversión hoy" y "Ahorrás" se leen EN VIVO de la planilla "Presupuesto Evento Geometria Sagrada Uruguay", pestaña Web (Apps Script). Respaldo en `ETAPAS_RESPALDO`.
+- Reserva (`src/components/site/ReservaRetiro.tsx`): personas + país. Uruguay = Prex de Alicia Zuliani; Argentina = Prex de Pablo (ESPACIOGEO.ARG.PREX); otros países = links de pago de GHL (1 pago / cuotas). Después, formulario de GHL (funnelup).
+- Dibujos estilo Club en `src/components/site/Dibujo.tsx`. Sello 12 años: `public/img/sello-12-anios.webp`.
+- precios.json → experiencias.uruguay.hoy pasó a U$D 530 (tarjeta del listado; es fijo, hay que actualizarlo cuando cambie la etapa).
+- PENDIENTE: testimonio real del retiro (el 3.º es de Gema, de la Formación); FAQ de medios de pago todavía nombran la tabla de países; Preventa 4 en la planilla dice "2 pago".
+
+## Cambio 11/12/2026 — /ebooks/ (venta de "7 Trazos", `src/pages/Ebooks.tsx`)
+- Hero: tapa nueva sacada del PDF de Drive → `public/img/ebook-7-trazos-tapa.webp`.
+- "Este ebook es para vos si…" y "Al terminar el ebook vas a poder" (ahora 6 logros, 2 filas de 3): íconos estilo retiro test (`Dibujo`, se sumaron motivos semilla, mandala, nueve, cubo, colores).
+- Mandala impreso: foto más grande y corrida al centro; "Este ebook te enseña a hacerlo y a leerlo" en tamaño título.
+- Foto de Monique (equipo-monique). Temario: checks / números / +.
+- Regalos con imágenes de Drive (`regalo-*.webp`); el 4º ahora es "Pase gratuito al Club de Geómetras" (USD 67).
+- Testimonios = `SecTestimonios` (se le agregó prop `cta`, por defecto igual que antes). "Todo lo que te llevás" en azul. FAQ sin cambios.
+- 2ª vuelta (11/12/2026, 22:52): hero con título en 3 renglones fijos (`MaskTitle` ahora acepta `lineas`), texto nuevo, línea de datos estilo retiro (Descarga / Regalos / Invitación / Garantía) y tapa en mockup de libro hecho en CSS (`Libro` en Ebooks.tsx). Se SACARON los íconos (no gustaron): PENDIENTE pedirle a Nadia fotos o íconos para "Para vos" y "Vas a poder". Mandala impreso con negritas/cursivas y "hacer consciente tu inconsciente". Monique y Regalos en azul; regalos con mockups sobre tarjeta blanca (libros CSS con tapas de PDF, tablet CSS con la pantalla de audios). Testimonios: solo 4 (`SecTestimonios` prop `max`). Línea blanca antes de "Todo lo que te llevás".
+- 3ª vuelta (11/12/2026, 23:14): "No necesitás experiencia…" en un renglón, negrita cursiva. "Vas a poder" con íconos SVG propios (yin-yang, tatetí, pineal, semilla de la vida) + laberinto cretense coloreado sacado del ebook (`public/img/icono-laberinto.webp`) + dibujo-energia. Foto del Club recortada a la altura de la tablet (PENDIENTE: foto nueva del Club, pedir a Nadia). Testimonios en blanco (`SecTestimonios` prop `claro`); se sacó la línea separadora. PENDIENTE pagos: los botones de compra todavía apuntan a /finalizar-compra/ (WooCommerce viejo) → reemplazar por Mercado Pago (AR) y Stripe (resto).
+
+## Cambio 11/12/2026 — Experiencias (/formaciones/experiencias/)
+- Sacado el Workshop Laberinto de Chartres (no va más) de "Próximas fechas" y de "Propuestas vigentes" (filtro `EVENTOS` en `src/pages/Experiencias.tsx`; el dato sigue en `experienciasEventos`).
+- "Próximas fechas" ahora es un bloque solo del Retiro: foto cuadrada a la izquierda, info + botón "Ver detalles y entradas" a la derecha.
+- Sacados los bloques "En experiencias anteriores… reportaron" y "Monique y Pablo".
+- "Antes de venir" con fondo azul #094372.
+- PENDIENTE preguntar a Pablo: el workshop sigue apareciendo en /formaciones/ (Formaciones.tsx usa la misma lista).
+- Menú Formaciones (`src/content.ts` → `nav`): agregado Club de Geómetras y nuevo orden: Clase gratuita, Club, Experiencias, Formación Profesional, Esp. Terapias, Armonización. La página del Club sigue con `noindex: true`.
+
 ## ⚠️ ESTADO AL 23/10/2026 — LEER PRIMERO
 - Último deploy: commit ffb5002 (20/10). En Vercel: https://webespacio.vercel.app
 - Hay cambios del 21/10 HECHOS EN LOCAL, SIN REVISAR EN EL NAVEGADOR Y SIN SUBIR (ver lista abajo). `npx tsc` pasa sin errores.
