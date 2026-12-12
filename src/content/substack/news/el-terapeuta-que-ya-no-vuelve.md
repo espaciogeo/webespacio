@@ -26,7 +26,7 @@ Que absorber lo del otro, cargar un poco de su dolor, era el precio de ayudar. Y
 
 **Hoy quiero decirte que no lo es**. Y que la razón tiene que ver con la **Geometría Sagrada. El personaje y el observador**
 
-{{figure:substack:news-15-1|}}
+{{figure:substack:news-15-gravitacional|}}
 
 En el Espacio hablamos mucho de dos maneras de estar frente a la vida: **la del personaje y la del observador.** (Hemos hablado en profundidad sobre esto en los News [1](/news-geometrico/hoy-empieza-algo-nuevo/), [2](/news-geometrico/aprendiendo-a-reconocer-el-cuerpo/), [3](/news-geometrico/por-que-tu-ansiedad-regresa/))
 
@@ -67,3 +67,5 @@ Te espero del otro lado.
 Con mi abrazo in-phi-nito expansivo,
 
 **Monique**
+
+{{caja:terapias}}

@@ -1,8 +1,10 @@
 // Lucian UX/UI Prompt #210 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#210
 // Adaptado: la "multitud" son glifos geométricos (no se inventan nombres ni cantidades de inscriptos);
-// el contador muestra la cifra real de la comunidad. El formulario postea al form real de Elementor.
+// el contador muestra la cifra real de la comunidad. El formulario va al sistema propio (12/12/2026).
 import { useEffect, useRef, useState } from 'react';
-import { clase, claseForm } from '../content';
+import { clase } from '../content';
+import { armarOrigen, enviarFormulario, useAntiSpam } from './site/FormContacto';
+import { GRACIAS_CLASE } from '../content/formularios';
 
 const GLYPHS = [
   '<circle cx="11" cy="11" r="6.5"/>',
@@ -77,24 +79,21 @@ export function ClaseCard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Inscripción: formulario propio (REGLA DE FORMULARIOS, content/formularios.ts) → Supabase, planilla, Kit y aviso a info@.
+  const anti = useAntiSpam(true);
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (state === 'busy' || state === 'done') return;
     const fd = new FormData(e.currentTarget);
-    const body = new FormData();
-    Object.entries(claseForm.fields).forEach(([k2, v]) => body.append(k2, v));
-    body.append('form_fields[name]', String(fd.get('name') ?? ''));
-    body.append('form_fields[email]', String(fd.get('email') ?? ''));
     setState('busy');
-    try {
-      const sameOrigin = new URL(claseForm.endpoint, window.location.href).origin === window.location.origin;
-      const res = await fetch(claseForm.endpoint, { method: 'POST', body, mode: sameOrigin ? 'same-origin' : 'no-cors' });
-      if (sameOrigin && !res.ok) throw new Error(String(res.status));
-      setState('done');
-      push(av(0, true));
-    } catch {
-      setState('error');
-    }
+    const r = await enviarFormulario({
+      tipo: 'clase', formulario: 'Clase gratuita', origen: armarOrigen('clase'),
+      nombre: String(fd.get('name') ?? '').trim(), email: String(fd.get('email') ?? '').trim(),
+      sitio_web: String(fd.get('sitio_web') ?? ''), t: Date.now() - anti.inicio.current, token: anti.token.current,
+    });
+    if (r === 'ok') { setState('done'); push(av(0, true)); location.href = GRACIAS_CLASE; return; }
+    setState('error');
+    anti.reiniciar();
   };
 
   return (
@@ -119,6 +118,8 @@ export function ClaseCard() {
           <i aria-hidden="true" />
           {state === 'busy' ? 'Enviando…' : state === 'done' ? clase.ok : clase.boton}
         </button>
+        <anti.Trampa />
+        <div ref={anti.caja} className="sm:col-span-3 empty:hidden" />
         {state === 'error' && <p className="text-[15px] text-paper sm:col-span-3" role="alert">No pudimos enviar el formulario. Probá de nuevo en un momento.</p>}
       </form>
     </div>

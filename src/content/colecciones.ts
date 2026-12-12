@@ -8,7 +8,6 @@ const P = precios as any;
 // Páginas de WordPress que son formaciones: su ruta nueva. El prerender genera las 301.
 export const MOVES: Record<string, string> = {
   '/formacion-profesional/': '/formaciones/formacion-profesional/',
-  '/formacion-profesional/dossier-y-programa/': '/formaciones/formacion-profesional/dossier-y-programa/',
   '/formacion-profesional/entrevista-confirrmada/': '/formaciones/formacion-profesional/entrevista-confirrmada/',
   '/cursos/': '/formaciones/cursos/',
   '/cursos/los-solidos-platonicos-y-la-estrella-madre/': '/formaciones/cursos/los-solidos-platonicos-y-la-estrella-madre/',
@@ -22,12 +21,17 @@ export const MOVES: Record<string, string> = {
 // Páginas que se reemplazan por otra (duplicadas o absorbidas): no se prerenderizan, solo 301.
 export const REPLACED: Record<string, string> = {
   '/formacion_profesional/': '/formaciones/formacion-profesional/',
+  // Sacadas del sitio el 12/12/2026 (Pablo): el Dossier y el Programa ya están en la página de la Formación; la presentación del libro ya pasó.
+  '/formacion-profesional/dossier-y-programa/': '/formaciones/formacion-profesional/',
+  '/formaciones/formacion-profesional/dossier-y-programa/': '/formaciones/formacion-profesional/',
+  '/formaciones/experiencias/presentacion-del-libro/': '/formaciones/experiencias/',
+  '/clase-gratuita/nueva/': '/clase-gratuita/',
   '/ebook-7-trazos-de-geometria-sagrada/': '/ebooks/7-trazos-de-geometria-sagrada/',
 };
 // Subdominios y URLs externas → ruta nueva (se activan con el cambio de dominio; ver _contenido/redirecciones-subdominios.md)
 export const SUBDOMAIN_REDIRECTS: { host: string; from: string; to: string }[] = [
   { host: 'experiencias.espaciodegeometriasagrada.com', from: '/', to: '/formaciones/experiencias/' },
-  { host: 'experiencias.espaciodegeometriasagrada.com', from: '/presentacionlibro', to: '/formaciones/experiencias/presentacion-del-libro/' },
+  { host: 'experiencias.espaciodegeometriasagrada.com', from: '/presentacionlibro', to: '/formaciones/experiencias/' },
   { host: 'experiencias.espaciodegeometriasagrada.com', from: '/bsas-2811', to: '/formaciones/experiencias/buenos-aires-28-de-noviembre/' },
   { host: 'experiencias.espaciodegeometriasagrada.com', from: '/uruguay-0327-321941', to: '/formaciones/experiencias/retiro-maldonado-uruguay/' },
   { host: 'experiencias.espaciodegeometriasagrada.com', from: '/postula-espacio', to: '/formaciones/experiencias/postula-tu-espacio/' },

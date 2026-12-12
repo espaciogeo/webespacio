@@ -4,6 +4,7 @@ import site from '../content/wp/site.json';
 import postsIndex from '../content/wp/posts-index.json';
 import mediaManifest from '../content/media-manifest.json';
 import newsManifest from '../content/news-manifest.json';
+import { formadoresEquipo } from '../components/FormadoresEquipo';
 import newsIndex from '../content/substack/news-index.json';
 import newsRedirects from '../content/substack/news-redirects.json';
 import externasManifest from '../content/externas-manifest.json';
@@ -19,7 +20,7 @@ const newsMd = import.meta.glob('../content/substack/news/*.md', { eager: true, 
 const manifest = { ...mediaManifest, ...newsManifest, ...externasManifest } as Record<string, { name: string; w: number; h: number }>;
 const local = localManifest as Record<string, MediaRef>;
 
-export const PER_PAGE = 12;
+export const PER_PAGE = 13; // 1 destacado + filas de 3 (una grande y dos chicas)
 const posts = postsIndex as any[];
 
 /* ---------- media ---------- */
@@ -64,13 +65,66 @@ const figureHtml = (key: string, caption: string, alt: string) => {
   if (!m) return '';
   return `<figure class="fig">${pictureHtml(m, caption || alt)}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 };
+// {{caja:clave}} en un artículo: caja de producto para vender en el medio o al final del texto.
+const CAJAS: Record<string, { kicker: string; titulo: string; texto: string; precio?: string; cta: string; href: string; img: string; pos?: string; blanco?: boolean }> = {
+  club: {
+    kicker: 'Club de Geómetras · en vivo con Monique',
+    titulo: 'La Geometría Sagrada te devuelve a tu centro',
+    texto: 'Todos los jueves a las 16 h (Argentina) trazás en vivo con Monique, paso a paso, con tu compás. Y desde tu centro, todo se ordena.',
+    precio: 'Desde $57.000 / USD 57 por mes',
+    cta: 'Quiero conocer el Club',
+    href: '/club-de-geometras/',
+    img: '/img/trazo-toro-800.webp',
+  },
+  terapias: {
+    kicker: 'Especialización · Formación en terapias',
+    titulo: 'Especialización en Terapias con Geometría Sagrada',
+    texto: 'Para médicos, psicólogos y terapeutas que quieren sumar la Geometría Sagrada a su práctica: protocolos de trabajo pasados primero por tu propio cuerpo, en nueve meses, online y con acompañamiento.',
+    cta: 'Quiero conocer la Especialización',
+    href: '/formaciones/especializacion-en-terapias/',
+    img: '/img/fp-terapista-800.webp',
+  },
+  libro: {
+    kicker: 'El libro · Monique Dumoulin con Pablo Pettinaroli',
+    titulo: 'Geometría Sagrada: un camino de re-descubrimiento personal',
+    texto: '12 años de enseñanza condensados en 228 páginas, con los cuatro pilares para practicar en tus manos. No necesitás conocimientos previos, ni saber dibujar.',
+    cta: 'Quiero mi ejemplar',
+    href: '/libro/',
+    img: '/img/libro-800.webp',
+    blanco: true,
+  },
+};
+// {{formadores:Nombre|Nombre}} en un artículo: tarjetas con foto e info de cada formador, en una fila.
+const IG: Record<string, string> = { 'Marcela Corti': 'https://www.instagram.com/marcelacuario/', 'Patricia Altamir': 'https://www.instagram.com/patrilunaviajera/' };
+// Qué hace cada formador: va dentro de su tarjeta, así el artículo cuenta solo la historia.
+const FORM_TXT: Record<string, string> = {
+  'Marcela Corti': 'Fue estudiante de la Formación y hoy es Formadora auxiliar en las clases de acompañamiento. Trabaja con una terapia que mueve la energía estancada en el cuerpo por emociones que nos condicionan, para liberar nuestras propias posibilidades.',
+  'Patricia Altamir': 'Acompaña al Espacio desde sus comienzos y está a cargo de la Especialización en Terapias con Geometría Sagrada. Es Guía de Transformación Consciente: trabaja con terapias florales los procesos de evolución interna, en emoción, cuerpo y espíritu, en sesiones online y presenciales.',
+};
+const formadoresHtml = (lista: string) => `<div class="form-fila">${lista.split('|').map((n) => n.trim()).filter(Boolean).map((n) => {
+  const f = formadoresEquipo.find((x) => x.nombre === n);
+  const ini = n.split(' ').slice(0, 2).map((w) => w[0]).join('');
+  return `<div class="form-card">${f?.img ? `<img src="${f.img}" alt="${n}" loading="lazy" width="800" height="1000">` : `<span class="form-ini">${ini}</span>`}<div class="form-txt"><p class="form-nombre">${n}</p>${f?.rol ? `<p class="form-rol">Formadora · ${f.rol}</p>` : ''}${FORM_TXT[n] ? `<p class="form-desc">${FORM_TXT[n]}</p>` : ''}${IG[n] ? `<a class="form-ig" href="${IG[n]}" target="_blank" rel="noopener">Instagram</a>` : ''}</div></div>`;
+}).join('')}</div>`;
+const cajaHtml = (k: string) => {
+  const c = CAJAS[k.trim()];
+  if (!c) return '';
+  return `<aside class="caja-prod"><a href="${c.href}" class="caja-prod-img${c.blanco ? ' caja-prod-img--blanco' : ''}" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" loading="lazy" width="800" height="800"${c.pos ? ` style="object-position:${c.pos}"` : ''}></a><div class="caja-prod-txt"><p class="caja-prod-kicker">${c.kicker}</p><p class="caja-prod-titulo">${c.titulo}</p><p class="caja-prod-texto">${c.texto}</p>${c.precio ? `<p class="caja-prod-precio">${c.precio}</p>` : ''}<a href="${c.href}" class="btn btn-primary">${c.cta}</a></div></aside>`;
+};
+
 function entryHtml(e: Entry): { html: string; toc: TocItem[] } {
   const md = e.kind === 'news' ? newsMd[`../content/substack/news/${e.slug}.md`] ?? '' : postMd[`../content/wp/posts/${e.slug}.md`] ?? '';
   const pre = md
     .replace(/\{\{youtube:([\w-]{11})\}\}/g, (_m, id) => `\n\n<!--YT:${id}-->\n\n`)
+    .replace(/\{\{caja:([\w-]+)\}\}/g, (_m, k) => `\n\n<!--CAJA:${k}-->\n\n`)
+    .replace(/\{\{formadores:([^}]+)\}\}/g, (_m, l) => `\n\n<!--FORM:${l}-->\n\n`)
     .replace(/\{\{figure:([^|}]+)\|([^}]*)\}\}/g, (_m, k, cap) => `\n\n<!--FIG:${k}|${cap.trim()}-->\n\n`);
   let html = marked.parse(pre, { async: false }) as string;
   html = html.replace(/<!--YT:([\w-]{11})-->/g, (_m, id) => ytLite(id));
+  html = html.replace(/<p>\s*<!--CAJA:([\w-]+)-->\s*<\/p>|<!--CAJA:([\w-]+)-->/g, (_m, a, b) => cajaHtml(a || b));
+  html = html.replace(/<!--FORM:([^>]*?)-->/g, (_m, l) => formadoresHtml(l));
+  // Siempre un producto relacionado: si el texto no trae su caja, va la del libro (news sobre el libro) o la del Club.
+  if (e.kind === 'news' && !html.includes('class="caja-prod"')) html += cajaHtml(e.aboutBook ? 'libro' : 'club');
   html = html.replace(/<!--FIG:([^|]+)\|([^>]*?)-->/g, (_m, k, cap) => figureHtml(k, cap, e.number ? `Imagen del News Geométrico #${String(e.number).padStart(2, '0')}` : ''));
   html = html.replace(/<img src="media:([^"]+)" alt="([^"]*)"\s*\/?>/g, (_m, k, alt) => { const m = media(k); return m ? pictureHtml(m, alt) : ''; });
   // un solo estilo de énfasis: sin negrita y cursiva apiladas
@@ -172,6 +226,20 @@ const ogImg = (m: MediaRef | null) => (m ? `/${m.dir || 'media'}/${m.name}-1600.
 
 /* ---------- rutas ---------- */
 type R = { path: string; data: () => RouteData };
+// Texto corrido del comienzo del artículo para las tarjetas del blog (sin saludos ni firma).
+function intro(e: Entry, max: number): string {
+  const md = e.kind === 'news' ? newsMd[`../content/substack/news/${e.slug}.md`] ?? '' : postMd[`../content/wp/posts/${e.slug}.md`] ?? '';
+  const paras = md.split(/\n\s*\n/).map((t) => t
+    .replace(/\{\{[^}]*\}\}/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '').replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim())
+    .filter((t) => t.length >= 60 && !/^(Por |Te escribe|Hola )/i.test(t));
+  let out = '';
+  for (const t of paras) { out = out ? `${out} ${t}` : t; if (out.length >= max) break; }
+  if (!out) return e.excerpt;
+  if (out.length <= max) return out;
+  const cut = out.slice(0, max); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]$/, '') + '…';
+}
+
 function archiveRoutes(base: string, list: Entry[], meta: { kicker: string; title: string; description: string; active?: string; author?: string }): R[] {
   const pagesN = Math.max(1, Math.ceil(list.length / PER_PAGE));
   return Array.from({ length: pagesN }, (_, i) => {
@@ -181,7 +249,7 @@ function archiveRoutes(base: string, list: Entry[], meta: { kicker: string; titl
       path,
       data: (): RouteData => ({
         type: 'archive', ...meta, page: n, pages: pagesN, basePath: base,
-        posts: list.slice(i * PER_PAGE, n * PER_PAGE).map(card),
+        posts: list.slice(i * PER_PAGE, n * PER_PAGE).map((e, k) => ({ ...card(e), intro: intro(e, k === 0 ? 460 : 200) })),
         categories: allCategories.map((c) => ({ slug: c.slug, name: c.name, count: c.count })),
         head: head({ path, title: n > 1 ? `${meta.title} — página ${n}` : meta.title, description: meta.description }),
       }),
@@ -218,7 +286,7 @@ export function routes(): R[] {
   r.push({ path: '/formaciones/', data: () => ({ type: 'collection', collection: fi, head: head({ path: '/formaciones/', title: 'Formaciones', description: fi.lede, jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: fi.groups.flatMap((g) => g.items).map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGIN + it.path, name: it.title })) } }) }) });
   const ei = collection(ebooksIndex);
   r.push({ path: '/ebooks/', data: () => ({ type: 'collection', collection: ei, head: head({ path: '/ebooks/', title: 'eBooks', description: ei.lede, image: ogImg(ei.groups[0].items[0].image ?? null) }) }) });
-  r.push(...archiveRoutes('/blog/', entries, { kicker: 'Blog', title: 'Artículos', description: 'News Geométricos, trazos, sólidos platónicos, armonización de espacios, medicina de la forma y reflexiones del Espacio de Geometría Sagrada.' }));
+  r.push(...archiveRoutes('/blog/', entries, { kicker: 'Blog', title: 'Artículos', description: 'Un espacio donde reflexionamos en comunidad y aprendemos a trazar, el origen de las formas, cómo armonizar nuestras casas, aplicarlo en terapias complementarias y reflexionamos sobre lo que sucede en el camino.' }));
   for (const c of allCategories) {
     const list = c.slug === NEWS_CAT.slug ? [...news].reverse() : entries.filter((p) => p.categories.includes(c.slug));
     r.push(...archiveRoutes(`/category/${c.slug}/`, list, { kicker: 'Categoría', title: c.name, description: c.description || `Artículos sobre ${c.name}.`, active: c.slug }));
@@ -233,15 +301,16 @@ export function routes(): R[] {
         const { html, toc } = entryHtml(p);
         const c = card(p);
         const pool = entries.filter((x) => x.slug !== p.slug);
-        const related = pool.filter((x) => x.categories.some((k) => p.categories.includes(k)) && x.kind === p.kind).slice(0, 3);
-        const fill = pool.filter((x) => !related.includes(x)).slice(0, 3 - related.length);
+        const related = pool.filter((x) => x.categories.some((k) => p.categories.includes(k)) && x.kind === p.kind).slice(0, 4);
+        const fill = pool.filter((x) => !related.includes(x)).slice(0, 4 - related.length);
+        const withIntro = (x: Entry) => ({ ...card(x), intro: intro(x, 170) });
         const i = p.kind === 'news' ? news.indexOf(p) : -1;
         return {
           type: 'post',
-          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl, imageTint: p.kind === 'news' ? Boolean(p.raw.imageTint) : undefined },
-          related: [...related, ...fill].map(card),
-          prev: i > 0 ? card(news[i - 1]) : null,
-          next: i >= 0 && i < news.length - 1 ? card(news[i + 1]) : null,
+          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl, imageTint: p.kind === 'news' ? Boolean(p.raw.imageTint) : undefined, trazo: p.kind === 'news' ? p.raw.trazo : undefined, tema: p.kind === 'news' ? p.raw.tema : undefined, creditosTitulo: p.kind === 'news' ? p.raw.creditosTitulo : undefined, fotos: ((p.raw.fotos as string[] | undefined) ?? []).map((f) => relinkHtml(marked.parseInline(f, { async: false }) as string)) },
+          related: [...related, ...fill].map(withIntro),
+          prev: i > 0 ? withIntro(news[i - 1]) : null,
+          next: i >= 0 && i < news.length - 1 ? withIntro(news[i + 1]) : null,
           head: head({
             path: p.path, title: p.seo.title || (p.number ? `News Geométrico #${String(p.number).padStart(2, '0')}: ${p.title}` : p.title), description: p.seo.description || p.excerpt, image: ogImg(c.image), type: 'article',
             jsonld: {

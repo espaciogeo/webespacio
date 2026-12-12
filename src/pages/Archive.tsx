@@ -1,9 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { PostCard, RouteData } from '../types';
 import { MaskTitle, MediaImg } from '../components/site/Bits';
-import { ChipBar } from '../components/site/ChipBar';
 import { Figura } from '../components/Blog';
-import { Trazo, trazoFor } from '../components/site/Trazo';
 import { links } from '../content';
 
 type Data = Extract<RouteData, { type: 'archive' }>;
@@ -30,55 +28,79 @@ function Meta({ p }: { p: PostCard }) {
   );
 }
 
-// Archivo del blog, categorías y autores: composición editorial asimétrica, no grilla de iguales.
+// Archivo del blog, categorías y autores. Arriba: título y texto a la izquierda; etiquetas y newsletter a la derecha.
+// Abajo: el destacado y después filas de una tarjeta grande y dos chicas que alternan de lado, todas a la misma altura.
 export default function Archive({ data }: { data: Data }) {
   const [lead, ...rest] = data.posts;
-  const chips = [{ key: 'todos', href: '/blog/', label: 'Todos' }, ...data.categories.map((c) => ({ key: c.slug, href: `/category/${c.slug}/`, label: c.name, count: c.count }))];
+  const chips: { key: string; href: string; label: string; count?: number }[] = [{ key: 'todos', href: '/blog/', label: 'Todos' }, ...data.categories.map((c) => ({ key: c.slug, href: `/category/${c.slug}/`, label: c.name, count: c.count }))];
+  const active = data.active ?? 'todos';
   const pageHref = (n: number) => (n === 1 ? data.basePath : `${data.basePath}page/${n}/`);
+  const rows: PostCard[][] = [];
+  for (let i = 0; i < rest.length; i += 3) rows.push(rest.slice(i, i + 3));
   return (
     <>
-      <section className="wrap grid grid-cols-12 items-end gap-x-4 gap-y-6 pb-10 pt-32 lg:pt-40">
-        <div className="col-span-12 lg:col-span-8">
+      <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-8 pb-10 pt-32 lg:pt-40">
+        <div className="col-span-12 lg:col-span-7">
           <p className="kicker">{data.kicker}{data.page > 1 && ` · página ${data.page} de ${data.pages}`}</p>
           <MaskTitle text={data.title} className="display mt-4" style={{ fontSize: 'var(--fs-hero)', lineHeight: 0.95 }} />
           <p className="mt-6 max-w-[54ch] text-reading text-ink-2">{data.description}</p>
         </div>
-        <div className="col-span-12 flex flex-col items-start gap-6 lg:col-span-3 lg:col-start-10 lg:items-end">
-          <Trazo tipo={trazoFor(data.basePath)} className="hidden w-48 lg:block" />
+        <div className="col-span-12 flex flex-col items-start gap-6 lg:col-span-5 lg:items-end lg:pt-10">
+          {!data.author && (
+            <nav aria-label="Categorías del blog" className="flex flex-wrap gap-2 lg:justify-end">
+              {chips.map((c) => (
+                <a key={c.key} href={c.href} aria-current={c.key === active ? 'page' : undefined}
+                  className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-small font-medium transition-colors ${c.key === active ? 'bg-ink text-paper' : 'text-ink-2 shadow-[inset_0_0_0_1px_var(--hair)] hover:text-ink'}`}>
+                  {c.label}{c.count != null && <span className="mono text-mono opacity-60">{c.count}</span>}
+                </a>
+              ))}
+            </nav>
+          )}
           <a href={links.blog} className="btn btn-ghost">Suscribite al newsletter <ArrowUpRight size={18} aria-hidden /></a>
         </div>
       </section>
 
-      {!data.author && <ChipBar items={chips} active={data.active ?? 'todos'} />}
-
-      <section className="wrap py-12">
+      <section className="wrap border-t hairline py-12">
         {lead && (
-          <a href={lead.path} className="group grid grid-cols-12 gap-x-4 gap-y-6">
-            <Thumb p={lead} className="col-span-12 aspect-[16/10] lg:col-span-7" sizes="(min-width:1024px) 56vw, 100vw" />
-            <div className="col-span-12 flex flex-col justify-end lg:col-span-5">
+          <article className="grid grid-cols-12 items-start gap-x-4 gap-y-6">
+            <a href={lead.path} className="group col-span-12 lg:col-span-7">
+              <Thumb p={lead} className="aspect-[16/10]" sizes="(min-width:1024px) 56vw, 100vw" />
+            </a>
+            <div className="col-span-12 flex flex-col items-start lg:col-span-5">
               <Meta p={lead} />
-              <h2 className="mt-3 font-display font-bold tracking-[-0.03em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-8" style={{ fontSize: 'var(--fs-h2)', lineHeight: 1.02 }}>{lead.title}</h2>
-              <p className="mt-4 text-body leading-relaxed text-ink-2">{lead.excerpt}</p>
-              <span className="link-arrow mt-4">Leer artículo <ArrowRight size={18} aria-hidden /></span>
+              <h2 className="mt-3 font-display font-bold tracking-[-0.03em]" style={{ fontSize: 'var(--fs-h2)', lineHeight: 1.02 }}>
+                <a href={lead.path} className="hover:underline hover:decoration-2 hover:underline-offset-8">{lead.title}</a>
+              </h2>
+              <p className="mt-4 text-body leading-relaxed text-ink-2">{lead.intro || lead.excerpt}</p>
+              <a href={lead.path} className="btn btn-primary mt-6">Leer artículo <ArrowRight size={18} aria-hidden /></a>
             </div>
-          </a>
+          </article>
         )}
 
-        <ol className="mt-16 grid grid-cols-12 gap-x-4 gap-y-14">
-          {rest.map((p, i) => {
-            const wide = i % 5 === 0;
+        <div className="mt-16 space-y-14">
+          {rows.map((row, r) => {
+            const bigRight = r % 2 === 1;
             return (
-              <li key={p.slug} data-rv className={'rv ' + (wide ? 'col-span-12 lg:col-span-6' : `col-span-12 sm:col-span-6 lg:col-span-3 ${i % 5 === 2 ? 'lg:mt-24' : ''}`)}>
-                <a href={p.path} className="group block">
-                  <Thumb p={p} className={wide ? 'aspect-[16/10]' : 'aspect-[4/5]'} sizes={wide ? '(min-width:1024px) 46vw, 100vw' : '(min-width:1024px) 23vw, 50vw'} />
-                  <div className="mt-4"><Meta p={p} /></div>
-                  <h3 className={`mt-2 font-display font-bold leading-tight tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4 ${wide ? 'text-h3' : 'text-lead'}`}>{p.title}</h3>
-                  {wide && <p className="mt-2 text-body text-ink-2">{p.excerpt}</p>}
-                </a>
-              </li>
+              <ol key={r} className="grid grid-cols-12 items-start gap-x-4 gap-y-14">
+                {row.map((p, k) => {
+                  const big = k === 0;
+                  const order = bigRight ? (big ? 'lg:order-3' : k === 1 ? 'lg:order-1' : 'lg:order-2') : '';
+                  return (
+                    <li key={p.slug} data-rv className={`rv ${order} ${big ? 'col-span-12 lg:col-span-6' : 'col-span-12 sm:col-span-6 lg:col-span-3'}`}>
+                      <a href={p.path} className="group block">
+                        <Thumb p={p} className={big ? 'aspect-[16/10]' : 'aspect-[4/5]'} sizes={big ? '(min-width:1024px) 46vw, 100vw' : '(min-width:1024px) 23vw, 50vw'} />
+                        <div className="mt-4"><Meta p={p} /></div>
+                        <h3 className={`mt-2 font-display font-bold leading-tight tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4 ${big ? 'text-h3' : 'text-lead'}`}>{p.title}</h3>
+                        <p className={`mt-2 text-body text-ink-2 ${big ? 'line-clamp-3' : 'line-clamp-4'}`}>{p.intro || p.excerpt}</p>
+                        <span className="link-arrow mt-3">Leer más <ArrowRight size={18} aria-hidden /></span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
             );
           })}
-        </ol>
+        </div>
 
         {data.pages > 1 && (
           <nav aria-label="Paginación" className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-8">

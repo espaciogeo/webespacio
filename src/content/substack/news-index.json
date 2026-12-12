@@ -21,7 +21,8 @@
   "excerpt": "Una nueva etapa en Espacio de Geometría Sagrada",
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/hoy-empieza-algo-nuevo",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "semilla"
  },
  {
   "kind": "news",
@@ -45,7 +46,8 @@
   "excerpt": "¿Creías que eras solamente eso que ves en el espejo?",
   "readingMinutes": 10,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/02-aprendiendo-a-reconocer-el-cuerpo",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "toro"
  },
  {
   "kind": "news",
@@ -69,7 +71,8 @@
   "excerpt": "Una mirada \"Geómetrica\" de nuestros patrones de comportamiento.",
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/por-que-tu-ansiedad-regresa",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "ondas"
  },
  {
   "kind": "news",
@@ -93,7 +96,8 @@
   "excerpt": "Te cuento una historia sobre Espacio de Geometría Sagrada",
   "readingMinutes": 9,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/04-el-dia-que-todo-cambio",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "vesica"
  },
  {
   "kind": "news",
@@ -117,7 +121,8 @@
   "excerpt": "Las infancias también nos enseñan",
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/05-lo-que-mi-nieta-me-enseno-sobre",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "casa"
  },
  {
   "kind": "news",
@@ -141,7 +146,8 @@
   "excerpt": "La Geometría Sagrada es más antigua de lo que crees.",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/06-lo-que-platon-sabia-y-que-puedes",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "estrella"
  },
  {
   "kind": "news",
@@ -165,7 +171,8 @@
   "excerpt": "Descubre porque la Geometría Sagrada es un conocimiento ancestral",
   "readingMinutes": 2,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/07-lo-que-movia-agua-en-el-desierto",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "espiral"
  },
  {
   "kind": "news",
@@ -189,7 +196,8 @@
   "excerpt": "Todos podemos ser alquimistas y no darnos cuenta.",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/08-los-alquimistas-del-pasado-y-del",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "triangulo"
  },
  {
   "kind": "news",
@@ -213,7 +221,8 @@
   "excerpt": "¿Y si una figura geométrica cambiara tu forma de ver la vida?",
   "readingMinutes": 2,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/09-lo-que-paso-una-noche-con-el-cubo",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "metatron"
  },
  {
   "kind": "news",
@@ -237,7 +246,8 @@
   "excerpt": "El espacio que habitas y la importancia de armonizarlo.",
   "readingMinutes": 6,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/10-tu-espacio-te-habla-lo-estas-escuchando",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "casa"
  },
  {
   "kind": "news",
@@ -261,7 +271,8 @@
   "excerpt": "Vas a disfrutar la música de otra forma.",
   "readingMinutes": 5,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/11-lo-que-las-catedrales-sabian-sobre",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "ondas"
  },
  {
   "kind": "news",
@@ -285,7 +296,8 @@
   "excerpt": "La Geometría Sagrada en las construcciones de los siglos pasados.",
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/12-la-capilla-que-guarda-una-partitura",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "ondas"
  },
  {
   "kind": "news",
@@ -309,7 +321,8 @@
   "excerpt": "Terapias complementarias aplicadas con Geometría Sagrada",
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/13-cuando-la-forma-es-medicina",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "toro"
  },
  {
   "kind": "news",
@@ -333,7 +346,8 @@
   "excerpt": "Mientras recibes estas líneas, estoy disfrutando de un descanso en Cabalango, Córdoba, en la casa de una querida…",
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/14-el-hilo-invisible-que-conecta",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "laberinto"
  },
  {
   "kind": "news",
@@ -350,14 +364,19 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": "substack:news-15-portada",
+  "image": "substack:news-15-terapeuta",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "Hace unos días, en la clase de cierre de la Especialización en Terapias, una estudiante me dijo una frase que no me puedo sacar de la…",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/15-el-terapeuta-que-ya-no-vuelve",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "vitruvio",
+  "fotos": [
+   "Portada: ***Sesión de terapia***, foto de ***Vitaly Gariev***, en Unsplash.",
+   "***El cuerpo y su campo gravitacional***: ilustración del libro [***Geometría Sagrada, un camino de re-descubrimiento personal***](/libro/)."
+  ]
  },
  {
   "kind": "news",
@@ -378,14 +397,24 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": "substack:news-16-portada",
+  "image": "substack:news-16-tocadiscos",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "Esta semana le pedí a Monique que me dejara escribirte, ya que hay algo que quiero contarte de esta manera. Por acá, en este lugar de encuentro. Con calma. Como cuando compartís algo importante con…",
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/16-la-fuerza-de-creer-que-es-por",
-  "aboutBook": true
+  "aboutBook": true,
+  "trazo": "punto",
+  "fotos": [
+   "Portada: ***Tocadiscos***, foto de ***Andrea Cipriani***, en Unsplash.",
+   "***Manos plantando un brote***: foto de ***Ana Jovanovski***, en Unsplash."
+  ],
+  "tema": {
+   "titulo": "Es por ahí",
+   "artista": "El Plan de la Mariposa",
+   "youtube": "V0LMfqSF0gY"
+  }
  },
  {
   "kind": "news",
@@ -402,14 +431,22 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": "substack:news-17-portada",
+  "image": "substack:news-17-libro",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "En ese momento, con todos mis ahorros invertidos en una nueva web y una nueva etapa, no sabía bien adónde iba. Solo sabía que había que seguir…",
   "readingMinutes": 2,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/17-el-libro-que-tardo-casi-12-anos",
-  "aboutBook": true
+  "aboutBook": true,
+  "trazo": "hexagono",
+  "fotos": [
+   "Portada: tapa del libro [***Geometría Sagrada, un camino de re-descubrimiento personal***](/libro/), de Monique Dumoulin con la colaboración de Pablo Pettinaroli, diseñada por ***Nadia Presberg***.",
+   "Colaboraciones en el libro, todo el equipo del Espacio: ***Nadia Presberg***, ilustración y diseño gráfico; ***Serena Dradi***, secretaría académica; ***Mariana Fernández***, asistente de comunicación; ***Maitena Carrizo***, filmación y edición de videos; ***Cecilia Redivo***, coordinación de redes; ***Lucas Palarino***, atención general al público; ***Pato Hurden***, departamento administrativo; ***Graciela Castro***, admisión de nuevos estudiantes; ***Silvia Tasistro***, asistente de programación.",
+   "Formadores del Espacio: ***Patricia Altamir***, Medicina de las Formas; ***Javier Stocco***, Construcciones y Medicina de las Formas; ***Silvia Glagliessi***, Armonización de Espacios; ***Liliana Colman***, Construcciones; ***Marisa Balducci***, Trazos; ***Zunilda Brussa***, Construcciones; ***Marcela Corti***, Trazos; ***Graciela Castro***, Trazos; ***Nancy Pujadas***, Armonización de Espacios; ***Sandra Oliva Pires***, Medicina de las Formas; ***Romina Gayo***, Construcciones; ***Natividad Ontivero González***, Trazos y Construcciones.",
+   "Gracias a todo el equipo y a cada Formador por hacer posible este libro."
+  ],
+  "creditosTitulo": "Créditos de este artículo"
  },
  {
   "kind": "news",
@@ -426,14 +463,19 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": "substack:news-18-portada",
+  "image": "substack:news-18-camilla",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "La semana, en el medio del lanzamiento de nuestro libro, pasada cerramos el…",
   "readingMinutes": 6,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/18-lo-que-no-se-aprende-en-un-fin",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "cubo",
+  "fotos": [
+   "Portada: ***Monique Dumoulin*** trabajando con ***Medicina de las Formas*** en una sesión, en el Espacio.",
+   "***Trazado con compás***: estudiante del Espacio trazando en clase."
+  ]
  },
  {
   "kind": "news",
@@ -457,7 +499,12 @@
   "excerpt": "Hoy te escribe Pablo. Quiero contarte algo que todavía me cuesta creer del…",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/19-el-fruto-de-la-constancia",
-  "aboutBook": true
+  "aboutBook": true,
+  "fotos": [
+   "Portada: tapa del libro [***Geometría Sagrada, un camino de re-descubrimiento personal***](/libro/), de Monique Dumoulin con la colaboración de Pablo Pettinaroli.",
+   "***Manos tejiendo***: foto de ***Erwin Bosman***, en Unsplash."
+  ],
+  "trazo": "espiral"
  },
  {
   "kind": "news",
@@ -481,7 +528,8 @@
   "excerpt": "Es domingo por la tarde en Argentina, y mientras escribo estas líneas me recupero lentamente de una gripe fuerte que me agarró…",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/20-conectar-los-puntos-hacia-atras",
-  "aboutBook": true
+  "aboutBook": true,
+  "trazo": "fruto"
  },
  {
   "kind": "news",
@@ -505,7 +553,8 @@
   "excerpt": "Hace unas semanas dejamos de escribirte con la frecuencia de siempre. No hubo news un domingo. Después faltó…",
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/21-esta-fue-la-causa-de-nuestro-silencio",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "casa"
  },
  {
   "kind": "news",
@@ -522,14 +571,20 @@
     "name": "Pablo Pettinaroli"
    }
   ],
-  "image": null,
+  "image": "substack:news-22-portada",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "Monique nos habla siempre de aprender a convertirse en el observador de la propia obra de…",
   "readingMinutes": 5,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/22-la-herramienta-que-te-ayuda-a",
-  "aboutBook": true
+  "aboutBook": true,
+  "imageTint": true,
+  "fotos": [
+   "Portada: ***Plano con líneas geopatógenas*** de ***Graciela Duret***, estudiante, entregado el 29/10/2025 en su trabajo práctico de Armonización de Espacios de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Plano del sótano*** de ***Nancy Beatriz Domínguez***, estudiante, entregado el 29/10/2025 en su trabajo práctico de Armonización de Espacios de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+  ],
+  "trazo": "espiral"
  },
  {
   "kind": "news",
@@ -546,14 +601,19 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": null,
+  "image": "substack:news-23-portada",
   "categories": [
    "news-geometrico"
   ],
   "excerpt": "Aquí Monique, retomando esta hermoso momento de poder…",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/23-lo-que-pasa-debajo-de-una-geometria",
-  "aboutBook": false
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***Vector Equilibrio*** de ***Belén Bueno Robles***, estudiante, entregado el 03/02/2023 en su trabajo práctico del Vector Equilibrio de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Tetraedros del Vector Equilibrio en construcción*** de ***Cinthia Sofía Fusario***, hoy Formadora Certificada, entregados el 30/10/2023 en su trabajo práctico del Vector Equilibrio de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/), cuando era estudiante."
+  ],
+  "trazo": "vector"
  },
  {
   "kind": "news",
@@ -577,7 +637,8 @@
   "excerpt": "Casi siempre te escribo sobre lo que damos. Sobre los pilares, las prácticas, lo que enseñamos. Hoy quiero contarte lo otro: lo que recibimos en el camino, y lo que aprendí sobre tener que aprender a…",
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/24-lo-que-otros-pueden-hacer-por",
-  "aboutBook": false
+  "aboutBook": false,
+  "trazo": "semilla"
  },
  {
   "kind": "news",
@@ -601,7 +662,8 @@
   "excerpt": "Te escribe Monique, y dejo preparado este correo antes de tomarme unos días de descanso en el…",
   "readingMinutes": 7,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/25-el-paso-de-la-2d-a-la-3d",
-  "aboutBook": true
+  "aboutBook": true,
+  "trazo": "pentagono"
  },
  {
   "kind": "news",
@@ -625,6 +687,11 @@
   "excerpt": "Hay un dibujo de más de quinientos años que estuvo colgado en la pared durante toda mi formación. Lo veía todos los días. Y no tenía la menor idea de que me estaba marcando el…",
   "readingMinutes": 7,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/26-el-dibujo-que-me-guio-durante",
-  "aboutBook": false
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***Hombre de Vitruvio***, de ***Leonardo da Vinci*** (dominio público).",
+   "***Sólido para “De divina proportione”***, dibujado por ***Leonardo da Vinci*** para el libro de Luca Pacioli (dominio público)."
+  ],
+  "trazo": "vitruvio"
  }
 ]

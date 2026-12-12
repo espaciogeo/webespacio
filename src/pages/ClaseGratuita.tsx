@@ -2,6 +2,7 @@ import { ClaseCard } from '../components/ClaseCard';
 import { Accordion, PageHero } from '../components/site/Bits';
 import { MediaImgLocal } from './shared';
 import { clase, faq } from '../content';
+import { ProximaClase } from '../components/site/ProximaClase';
 
 // /clase-gratuita/ no existe en el sitio actual (devuelve 404 aunque los botones apuntan ahí):
 // se arma con los textos reales de la clase y el formulario real de la home.
@@ -9,6 +10,7 @@ export default function ClaseGratuita() {
   return (
     <>
       <PageHero kicker="Propuesta · gratuita" title="Clase gratuita mensual" lede={clase.texto} trazo="vesica" />
+      <section className="wrap pb-8"><ProximaClase /></section>
       <section className="wrap pb-[8svh]">
         <div className="grid overflow-hidden rounded-[28px] bg-ink lg:grid-cols-12">
           <div className="p-6 sm:p-9 lg:col-span-8 lg:p-12"><ClaseCard /></div>

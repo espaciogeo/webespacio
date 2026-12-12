@@ -1,0 +1,140 @@
+// Catálogo de productos del checkout propio (/checkout/?p=ID). 12/12/2026.
+// La función /api/pagar lee ESTA lista para crear el pago: el precio nunca sale del navegador.
+// Cada producto tiene uno o más PRECIOS (ofertas). `base` es el precio normal.
+//   Cambiar un precio = cambiar el número. Oferta nueva = otra línea en `precios`. Producto nuevo = copiar un bloque.
+// Order bump = { producto, precio, texto } dentro de `bumps` del producto principal.
+// Precio con `cada` = suscripción (se cobra todos los meses/años).
+//   · Stripe (dólares/euros): se cobra todo junto en una sola pantalla (pago único + suscripción).
+//   · Mercado Pago (pesos): Checkout Pro NO mezcla pago único con suscripción → en pesos el bump con suscripción
+//     se cobra como PRIMER MES (pago único, junto con el producto). Después se lo invita a seguir con la suscripción
+//     (PENDIENTE: automatización / mail para que continúe). Decisión de Pablo, 12/12/2026.
+// Resaltados en `incluye` y en el `texto` de los bumps:
+//   **texto** = negrita · __texto__ = negrita cursiva (negro) · [[texto]] = negrita cursiva azul (nombres de productos)
+// Regiones: ar → pesos/Mercado Pago · usd → dólares/Stripe · eur → euros/Stripe (si hay precio en EUR).
+
+export type Region = 'ar' | 'usd' | 'eur';
+export type Moneda = 'ARS' | 'USD' | 'EUR';
+export type Precio = { ARS?: number; USD?: number; EUR?: number; cada?: 'mes' | 'año' };
+export type Bump = { producto: string; precio: string; texto?: string };
+export type Producto = {
+  id: string;
+  nombre: string;           // así aparece en el checkout y en el comprobante
+  img: string;
+  incluye: string[];
+  precios: { base: Precio } & Record<string, Precio>;
+  vuelta: string;           // página a la que vuelve después de pagar (aprobado). Puede ser un link externo (formulario).
+  bumps?: Bump[];
+  imgs?: string[];          // varias fotitos (ej.: pack de ebooks en un order bump)
+  cuotas?: number;          // Mercado Pago: cuotas máximas (las "sin interés" dependen de la configuración de la cuenta)
+  detalle?: string;         // línea corta debajo del precio (ej.: "15 meses de Club · hasta 6 cuotas sin interés")
+  linkAR?: string;          // link fijo de Mercado Pago para pesos (suscripciones o cuotas sin interés ya configuradas en MP)
+};
+
+const CLUB_FORM = 'https://forms.gle/x19HywzRGmkutog79';        // ingreso al Club (clase y mensual), el mismo de los links actuales
+const CLUB_FORM_ANUAL = 'https://forms.gle/TojNJ3nZrr9gEzQu6';  // ingreso al Club anual
+// El plan se elige ANTES, en la página de venta del Club: el checkout llega con el plan fijo (sin selector).
+const BUMP_EBOOKS: Bump = { producto: 'pack-3-ebooks', precio: 'base', texto: 'Llevate también los **3 ebooks**: [[7 Trazos de Geometría Sagrada]], [[Los secretos de los Sólidos Platónicos]] y [[Trazos de Círculos de Cosecha]].' };
+
+// Datos para transferencia bancaria (vacío = no se muestra la opción). PENDIENTE: cargar cuando Pablo lo pida.
+export const TRANSFERENCIA: Partial<Record<'ar' | 'eur', { titular: string; banco: string; cuenta: string; alias?: string; comprobante: string }>> = {};
+
+export const PRODUCTOS: Record<string, Producto> = {
+  'ebook-7-trazos': {
+    id: 'ebook-7-trazos',
+    nombre: 'Ebook 7 Trazos de Geometría Sagrada + 4 regalos',
+    img: '/img/ebook-7-trazos-tapa.webp',
+    incluye: [
+      '**Ebook** [[7 Trazos de Geometría Sagrada]] (PDF, 45 páginas)',
+      '**Ebook** [[Los secretos de los Sólidos Platónicos]]',
+      '**Ebook** [[Trazos de Círculos de Cosecha]]',
+      '**6 audios** [[Meditando con los Sólidos Platónicos]]',
+      'Invitación a una __clase en vivo__ del [[Club de Geómetras]]',
+    ],
+    precios: { base: { ARS: 27000, USD: 27 } },
+    vuelta: '/descarga/7-trazos-gs27/',
+    bumps: [
+      { producto: 'club-geometras', precio: 'oferta-ebook', texto: '**Clases en vivo** __todos los jueves con Monique__, __los 6 cursos de los 4 pilares__ y __la comunidad__. Precio especial solo por ahora, con tu ebook.' },
+    ],
+  },
+
+  // ---------- Club de Geómetras: 3 planes (mismos precios y links que la página del Club, 04/12/2026) ----------
+  'club-clase': {
+    id: 'club-clase',
+    nombre: 'Club de Geómetras · una clase en vivo',
+    img: '/img/regalo-club.webp',
+    incluye: ['Una __clase en vivo__ del [[Club de Geómetras]], **un jueves a las 16 h** (Argentina)', 'Trazás __paso a paso con Monique__, con tu compás y tu papel', 'Si te gusta, seguís con el **mensual** o el **anual**'],
+    precios: { base: { ARS: 27000, USD: 27 } },
+    detalle: 'Pago único',
+    vuelta: CLUB_FORM,
+    bumps: [BUMP_EBOOKS],
+  },
+  'club-geometras': {
+    id: 'club-geometras',
+    nombre: 'Club de Geómetras · mensual',
+    img: '/img/regalo-club.webp',
+    incluye: ['Trazás __en vivo con Monique__ **todos los jueves**, con grabación', 'Arrancás con [[Trazos I]] y **cada 2 meses** se habilita el siguiente curso de tu camino', '[[La Travesía]] de regalo el primer mes', '__Comunidad de geómetras__, grupo privado de WhatsApp', '**Cancelás cuando quieras**'],
+    precios: {
+      base: { ARS: 57000, USD: 57, cada: 'mes' },
+      'oferta-ebook': { ARS: 47000, USD: 47, cada: 'mes' }, // order bump del ebook 7 Trazos (12/12/2026)
+    },
+    vuelta: CLUB_FORM,
+    linkAR: 'https://mpago.la/2tVDGxs', // suscripción mensual en pesos ya creada en Mercado Pago (con link fijo no se pueden sumar bumps)
+    bumps: [BUMP_EBOOKS],
+  },
+  'club-anual': {
+    id: 'club-anual',
+    nombre: 'Club de Geómetras · anual (15 meses)',
+    img: '/img/regalo-club.webp',
+    incluye: ['__Todo lo del plan mensual__, con [[La Travesía]] incluida', '__Los 6 cursos habilitados desde el primer día__', 'Seminario virtual en vivo [[Activando tu Campo de Potencial]] **de regalo**', '**3 meses extra sin costo**: 15 meses de Club, sin aumentos', '**Primeras 10 personas:** el libro [[Geometría Sagrada]] de regalo, con envío gratis'],
+    precios: { base: { ARS: 597000, USD: 597 } },
+    detalle: '15 meses de Club · Ahorrás un 30% · en Argentina, hasta 6 cuotas sin interés',
+    vuelta: CLUB_FORM_ANUAL,
+    cuotas: 6, // pasa por el checkout (para poder sumar el bump); antes: link fijo mpago.li/24dUi9k
+    bumps: [{ producto: 'mentoria-emprendimientos', precio: 'oferta-anual', texto: 'Para llevar __la Geometría Sagrada a tu trabajo o tu emprendimiento__. **Solo por hoy**, con tu plan anual.' }],
+  },
+
+  // ---------- Productos que hoy se ofrecen solo como order bump ----------
+  'pack-3-ebooks': {
+    id: 'pack-3-ebooks',
+    nombre: 'Pack de 3 ebooks',
+    img: '/img/ebook-7-trazos-tapa.webp',
+    imgs: ['/img/ebook-7-trazos-tapa.webp', '/img/ebook-solidos-tapa.webp', '/img/ebook-cosecha-tapa.webp'],
+    incluye: ['**Ebook** [[7 Trazos de Geometría Sagrada]]', '**Ebook** [[Los secretos de los Sólidos Platónicos]]', '**Ebook** [[Trazos de Círculos de Cosecha]]'],
+    precios: { base: { ARS: 27000, USD: 27 } },
+    vuelta: '/descarga/7-trazos-gs27/', // la descarga del 7 Trazos ya tiene los 3 ebooks
+  },
+  'mentoria-emprendimientos': {
+    id: 'mentoria-emprendimientos',
+    nombre: 'Mentoría "Geometría Sagrada para potenciar tu emprendimiento"',
+    img: '/img/regalo-club.webp',
+    incluye: ['__Mentoría con Pablo__'],
+    // Confirmado por Pablo (12/12/2026): normal USD 197 → oferta USD 107; pesos con la regla de siempre (USD 1 = $1.000).
+    precios: { base: { ARS: 197000, USD: 197 }, 'oferta-anual': { ARS: 107000, USD: 107 } },
+    vuelta: '/formaciones/mentoria-emprendimientos/',
+  },
+};
+
+export const MONEDA: Record<Region, Moneda> = { ar: 'ARS', usd: 'USD', eur: 'EUR' };
+
+export function regiones(p: Producto): Region[] {
+  return (['ar', 'usd', 'eur'] as Region[]).filter((r) => p.precios.base[MONEDA[r]] != null);
+}
+
+// Bumps que se ofrecen en esa región. En pesos, una suscripción se ofrece como "primer mes" (pago único).
+export function bumpsDe(p: Producto, region: Region) {
+  return (p.bumps ?? []).flatMap((b) => {
+    const prod = PRODUCTOS[b.producto];
+    const precio = prod?.precios[b.precio];
+    const monto = precio?.[MONEDA[region]];
+    if (!prod || !precio || monto == null) return [];
+    if (region === 'ar' && p.linkAR) return []; // pesos con link fijo de Mercado Pago: no se pueden sumar bumps
+    const primerMes = region === 'ar' && !!precio.cada;
+    const nombre = primerMes ? `${prod.nombre.split(' · ')[0]} · primer ${precio.cada}` : prod.nombre;
+    return [{ ...b, prod, nombre, monto, cada: primerMes ? undefined : precio.cada, primerMes, normal: prod.precios.base[MONEDA[region]] }];
+  });
+}
+
+export function formatoPrecio(monto: number, moneda: Moneda, cada?: 'mes' | 'año') {
+  const m = moneda === 'ARS' ? `$${monto.toLocaleString('es-AR')}` : `${moneda} ${monto.toLocaleString('es-AR')}`;
+  return cada ? `${m} por ${cada}` : m;
+}

@@ -11,9 +11,11 @@ Rediseño del sitio espaciodegeometriasagrada.com. Hablá siempre en español (r
 - Al terminar, decí en pocas líneas qué cambió y en qué URL verlo (http://localhost:5173/...).
 - No toques `.env.local` ni muestres claves.
 - Antes de subir, corré `npm run build` y asegurate de que termine sin errores.
-- "Subí los cambios" = `git add .` + commit con mensaje claro en español + `git push`. Vercel publica solo desde `main`.
+- Subir: lo hace Pablo con `..\..\SUBIR-WEB.bat` (doble clic, queda abierto; escribe SUBI → arma la web, muestra los cambios, pregunta S/N y hace commit + push). Las sesiones de Claude NO suben por su cuenta: dejan los cambios listos, corren `npx tsc -p tsconfig.app.json --noEmit` y le avisan a Pablo qué entra. Vercel publica solo desde `main`.
 - Se trabaja en localhost; NO subir nada hasta que Pablo lo pida.
 - WEB = lo que vende, muestra y publicita. PLATAFORMA = /ingresar/, /academia/ y lo que pasa adentro.
+- REGLA DE FORMULARIOS (12/12/2026): todo formulario usa `FormContacto` y sigue `src/content/formularios.ts` (anti-spam, origen oculto, UTM, Supabase + planilla, aviso a info@, nada de GetResponse).
+- Cada página nueva o cambiada: pasarle a Pablo el link de localhost para verla.
 - Si pide "lo mismo" o "igual a X", copiar esa estructura tal cual. Si pide ver algo, mostrarlo (no solo listarlo).
 
 ## Diseño (decisiones ya tomadas)

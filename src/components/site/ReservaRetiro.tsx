@@ -1,11 +1,13 @@
 // Reserva del retiro de Uruguay: precio de hoy y etapas (desde la planilla), cantidad de personas,
 // país y forma de pago. Uruguay y Argentina: datos para transferir y después el formulario de GHL.
 // Otros países: link de pago de GHL (un pago o cuotas) y después el formulario. Pasado del bloque de GHL (10/12/2026).
+import { FormContacto } from './FormContacto';
+import { FORM_RETIRO } from '../../content/formularios';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, Copy, Minus, Plus } from 'lucide-react';
 
 export const SHEET_API = 'https://script.google.com/macros/s/AKfycbw8r3EKFhAD99Y2ETFrwEmCcclQ-vVhsVv05K8wHCecod3T-1ZZsG_8DXVlwnmq7KPn/exec';
-const FORMULARIO = 'https://api.funnelup.io/widget/survey/Otcelj4tlmRRNkd0B0Ry';
+// Inscripción después de pagar: formulario propio desde el 12/12/2026 (antes encuesta de FunnelUp Otcelj4tlmRRNkd0B0Ry).
 const PAGO_1 = 'https://api.funnelup.io/payment-link/6b1b1f9da7530328f08358be';
 const PAGO_CUOTAS = 'https://api.funnelup.io/payment-link/6b1b2012a7530328f08358c0';
 const MAIL = 'info@espaciodegeometriasagrada.com';
@@ -79,7 +81,7 @@ function Formulario({ titulo }: { titulo: string }) {
   return (
     <>
       <button type="button" onClick={() => setAbierto(true)} className="btn mx-auto mt-6 flex w-full max-w-[380px] justify-center bg-[#66CC99] text-[#094372] hover:bg-white">{titulo}</button>
-      {abierto && <div className="mt-6 overflow-hidden rounded-[16px] bg-white"><iframe src={FORMULARIO} title="Formulario de inscripción" className="block min-h-[900px] w-full border-0" /></div>}
+      {abierto && <div className="mt-6 rounded-[16px] bg-white p-6 text-left sm:p-8"><FormContacto name="Inscripción al retiro" fields={FORM_RETIRO} submit="Enviar inscripción" tipo="inscripcion-retiro" /></div>}
     </>
   );
 }

@@ -18,7 +18,7 @@ Pero **acompañar a otra persona, poner las manos sobre su campo, sostenerla en 
 
 Y los oficios se aprenden distinto: **con tiempo, con práctica, con alguien que te corrige, con la experiencia pasada por tu propio cuerpo antes de pasarla por el de nadie más. Por qué primero hay que pasarlo por uno mismo**
 
-{{figure:substack:news-18-1|}}
+{{figure:substack:news-18-trazo|}}
 
 Hay una pregunta que repito siempre: **¿Cómo puedes aplicarle una terapia a otro si no la experimentaste en tu propio campo primero?**
 

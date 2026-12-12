@@ -1,5 +1,7 @@
 // Piezas chicas reutilizadas por las plantillas internas.
 import { useEffect, useId, useRef, useState } from 'react';
+import { FormContacto } from './FormContacto';
+import type { TipoFormulario } from '../../content/formularios';
 import type { MediaRef } from '../../types';
 import { Trazo, type TrazoTipo } from './Trazo';
 
@@ -156,12 +158,15 @@ export function Accordion({ items }: { items: { title: string; html?: string; te
   );
 }
 
-// Formulario conectado al mismo Elementor Form del sitio actual (conserva GetResponse, email y redirecciones).
+// Formularios de inscripción (solo nombre y email) siguen conectados al Elementor Form del sitio actual (conserva GetResponse, email y redirecciones).
 const ENDPOINT = (import.meta.env.VITE_FORMS_ENDPOINT as string | undefined) || '/wp-admin/admin-ajax.php';
 type Field = { label: string; type: string; required: boolean; id: string; options: string[] };
-export function WpForm({ name, fields, submit, formId, postId, redirect, dark = false }: { name: string; fields: Field[]; submit: string; formId: string; postId: string; redirect?: string; dark?: boolean }) {
+function WpFormViejo({ name, fields, submit, formId, postId, redirect, dark = false }: { name: string; fields: Field[]; submit: string; formId: string; postId: string; redirect?: string; dark?: boolean }) {
   const [state, setState] = useState<'idle' | 'busy' | 'ok' | 'error'>('idle');
   const uid = useId();
+  // ?asunto=... en la URL precarga el mensaje (el formulario de WordPress no tiene campo de asunto). Ej.: /contacto/?asunto=Problema%20con%20ebooks
+  const [asunto, setAsunto] = useState('');
+  useEffect(() => { setAsunto(new URLSearchParams(location.search).get('asunto') ?? ''); }, []);
   const input = `w-full rounded-[16px] border-0 px-5 text-body outline-none ring-1 focus:ring-2 focus:ring-[var(--ochre)] ${dark ? 'bg-paper/10 text-paper ring-paper/25 placeholder:text-paper/50' : 'bg-[var(--paper-2)] text-ink ring-[var(--hair)] placeholder:text-ink-3'}`;
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -190,7 +195,7 @@ export function WpForm({ name, fields, submit, formId, postId, redirect, dark = 
         return (
           <label key={f.id} htmlFor={id} className={`grid gap-2 ${full ? 'sm:col-span-2' : ''}`}>
             <span className={`text-small font-medium ${dark ? 'text-paper/80' : 'text-ink-2'}`}>{f.label}{f.required && ' *'}</span>
-            {f.type === 'textarea' ? <textarea id={id} name={f.id} required={f.required} rows={5} className={`${input} py-4`} />
+            {f.type === 'textarea' ? <textarea key={asunto} id={id} name={f.id} required={f.required} rows={5} defaultValue={asunto ? `Asunto: ${asunto}\n\n` : undefined} className={`${input} py-4`} />
               : f.type === 'select' ? <select id={id} name={f.id} required={f.required} className={`${input} h-14`}>{f.options.map((o) => <option key={o} value={o.split('|').pop()}>{o.split('|')[0]}</option>)}</select>
               : <input id={id} name={f.id} required={f.required} type={['email', 'tel', 'number', 'date', 'url'].includes(f.type) ? f.type : 'text'} autoComplete={f.type === 'email' ? 'email' : f.id === 'name' ? 'name' : undefined} className={`${input} h-14`} />}
           </label>
@@ -202,6 +207,17 @@ export function WpForm({ name, fields, submit, formId, postId, redirect, dark = 
       </div>
     </form>
   );
+}
+
+
+// Formularios con mensaje (consultas) → formulario propio con anti-spam y origen oculto (FormContacto, 12/12/2026).
+// Formularios de solo nombre y email (inscripciones a la clase gratuita, dossier) siguen con el de WordPress por ahora.
+// REGLA DE FORMULARIOS: ver src/content/formularios.ts. Todos van al formulario propio; el de WordPress queda solo de respaldo.
+export function WpForm(props: { name: string; fields: Field[]; submit: string; formId?: string; postId?: string; redirect?: string; dark?: boolean; tipo?: TipoFormulario }) {
+  if (props.tipo) return <FormContacto name={props.name} fields={props.fields} submit={props.submit} dark={props.dark} tipo={props.tipo} />;
+  if (/clase_gratuita/i.test(props.name)) return <FormContacto name="Clase gratuita" fields={props.fields} submit={props.submit} dark={props.dark} tipo="clase" />;
+  const consulta = props.fields.some((f) => f.type === 'textarea' || f.id === 'message');
+  return consulta ? <FormContacto name={props.name} fields={props.fields} submit={props.submit} dark={props.dark} /> : <WpFormViejo {...props} formId={props.formId ?? ''} postId={props.postId ?? ''} />;
 }
 
 export function TrazoInline({ tipo, className }: { tipo: TrazoTipo; className?: string }) {

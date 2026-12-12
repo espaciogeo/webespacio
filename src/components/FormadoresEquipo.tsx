@@ -13,7 +13,7 @@ export const formadoresEquipo: { nombre: string; rol?: string; img?: string }[] 
   { nombre: 'Graciela Castro', rol: 'Trazos', img: '/img/formador-graciela-castro-800.webp' },
   // Sin foto todavía (pedidas a Nadia el 03/12). Pilares confirmados por Pablo el 03/12.
   { nombre: 'Nancy Pujadas', rol: 'Armonización de Espacios', img: '/img/formador-nancy-pujadas-800.webp' },
-  { nombre: 'Sandra Oliva Pires', rol: 'Medicina de las Formas' },
+  { nombre: 'Sandra Oliva Pires', rol: 'Medicina de las Formas', img: '/img/formador-sandra-oliva-pires-800.webp' },
   { nombre: 'Romina Gayo', rol: 'Construcciones', img: '/img/formador-romina-gayo-800.webp' },
   { nombre: 'Natividad Ontivero González', rol: 'Trazos y Construcciones', img: '/img/formador-natividad-ontivero-gonzalez-800.webp' },
 ];

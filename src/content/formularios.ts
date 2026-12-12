@@ -1,0 +1,140 @@
+// REGLA DE FORMULARIOS (12/12/2026, aprobada por Pablo). Todos los formularios de la web:
+// anti-spam (Turnstile + campo trampa + 3 s + máx. 2 por hora), origen oculto, UTM, se guardan en Supabase y en la
+// planilla "Consultas web" (una pestaña por grupo), avisan a info@ y NO van a GetResponse.
+// Acá se decide, por tipo, a qué página va la persona después de enviar. El mail que recibe lo manda el Apps Script
+// (scripts/apps-script-consultas.gs) o Kit (clase gratuita). Los textos finales de los mails los escribe Top Of One.
+
+export type TipoFormulario =
+  | 'consulta'              // Contacto general
+  | 'consulta-programa'     // "¿Dudas o consultas?" de Formación profesional, Terapias, Armonización
+  | 'pago'                  // Pago confirmado (datos después de pagar)
+  | 'clase'                 // Inscripción a la clase gratuita (también va a Kit)
+  | 'clase-perfil'          // Paso 2 de la landing nueva: preguntas + WhatsApp (solo Supabase)
+  | 'postulacion-espacio'   // Postulá tu espacio
+  | 'postulacion-productor' // Productores
+  | 'inscripcion-retiro'    // Retiro de Uruguay, después de pagar
+  | 'club';                 // Alta al Club de Geómetras, después de comprar
+
+export type Programa = 'formacion-profesional' | 'especializacion-en-terapias' | 'armonizacion-de-espacios';
+
+// Página de cada programa → su programa (para la agenda de entrevistas después de la consulta).
+export const PROGRAMA_POR_PAGINA: Record<string, Programa> = {
+  '/formaciones/formacion-profesional/': 'formacion-profesional',
+  '/formaciones/especializacion-en-terapias/': 'especializacion-en-terapias',
+  '/formaciones/armonizacion-de-espacios/': 'armonizacion-de-espacios',
+};
+
+// Calendarios de entrevistas de admisión (GoHighLevel / FunnelUp). Se siguen usando hasta tener agenda propia.
+export const AGENDA: Record<Programa, { nombre: string; calendario: string }> = {
+  'formacion-profesional': { nombre: 'Formación Profesional', calendario: 'https://api.funnelup.io/widget/booking/6wlej1Q1EM4ZdUji7igb' },
+  'especializacion-en-terapias': { nombre: 'Especialización en Terapias', calendario: 'https://api.funnelup.io/widget/booking/vKrYFwznvlz2uC9PqPAZ' },
+  'armonizacion-de-espacios': { nombre: 'Especialización en Armonización de Espacios', calendario: 'https://api.funnelup.io/widget/booking/C0WqQeVDKhLOlLNVtxxj' },
+};
+
+export const GRACIAS = '/consulta-recibida/';
+export const GRACIAS_CLASE = '/clase-gratuita/gracias/';
+
+// Adónde va la persona después de enviar.
+export function paginaDespues(tipo: TipoFormulario, programa?: Programa | null): string | null {
+  switch (tipo) {
+    case 'consulta': return GRACIAS;
+    case 'consulta-programa': return programa ? `${GRACIAS}?programa=${programa}` : GRACIAS;
+    case 'clase': case 'clase-perfil': return GRACIAS_CLASE;
+    case 'postulacion-espacio': case 'postulacion-productor': return `${GRACIAS}?tipo=postulacion`;
+    case 'inscripcion-retiro': return `${GRACIAS}?tipo=retiro`;
+    case 'club': return `${GRACIAS}?tipo=club`;
+    case 'pago': return null; // se queda en la página con el mensaje
+  }
+}
+
+// Mensaje que queda en la misma página cuando no hay redirección.
+export const MENSAJE_EN_PAGINA: Partial<Record<TipoFormulario, { titulo: string; texto: string }>> = {
+  pago: {
+    titulo: 'Tu notificación de pago fue recibida',
+    texto: 'Hemos recibido tu notificación de pago, haremos unas verificaciones técnicas y te escribimos con el acceso a la brevedad.',
+  },
+};
+
+// Próxima clase gratuita: se completa cada mes y se ve en /clase-gratuita/ y en /clase-gratuita/gracias/.
+// fecha: AAAA-MM-DD · hora: hora de Argentina (ej. '11:00') · titulo: el tema de la clase.
+// Si fecha está vacía se muestra "Muy pronto te avisamos la fecha".
+export const PROXIMA_CLASE_GRATUITA = {
+  fecha: '2026-12-19',
+  hora: '12:00',
+  titulo: 'Todo empieza en el centro',
+  subtitulo: 'Trazá tu primera Flor de la Vida',
+  // Foto de la portada de la landing (nombre en public/img, ver img-manifest). Se cambia cada mes.
+  foto: 'home-clase-gratuita',
+  // "Qué vas a aprender": de 3 a 5 cajitas. PROVISORIO: lo confirma Top Of One con la presentación de la clase.
+  aprende: [
+    { t: 'Encontrar el centro', d: 'El punto de partida de toda forma, en el papel y en tu vida.' },
+    { t: 'Trazar paso a paso', d: 'Tu primera Flor de la Vida con compás, regla y lápiz.' },
+    { t: 'Leer la forma', d: 'Qué significa cada círculo y por qué aparece en tantas culturas.' },
+    { t: 'Llevarla a tu día', d: 'Cómo usar lo que trazaste en tu casa y en tu rutina.' },
+    { t: 'Trazar en comunidad', d: 'En vivo, con personas de todo el mundo trazando al mismo tiempo.' },
+  ],
+};
+
+// Lista de YouTube con las grabaciones de las clases gratuitas.
+export const LISTA_CLASES_GRATUITAS = 'PLuzKGq9hd5JbHClSSt1AFJC6VmHh1BMFO';
+// Grabación que se muestra en /clase-gratuita/gracias/. Después de cada clase: poner acá el id del video (lo que va
+// después de "v="). Si se deja vacío, se busca el más reciente de la lista (api/ultima-clase.ts; YouTube a veces no responde).
+export const ULTIMA_CLASE_GRATUITA = { id: '333N0tfqL0Y', titulo: 'Cómo usar la Geometría Sagrada en tu práctica terapéutica' }; // la más reciente de la lista (junio 2026)
+
+// Formularios propios que reemplazan a los de FunnelUp y Google Forms (preguntas copiadas de los originales).
+type Campo = { label: string; type: string; required: boolean; id: string; options: string[] };
+const c = (id: string, label: string, type = 'text', required = true, options: string[] = []): Campo => ({ id, label, type, required, options });
+
+export const FORM_POSTULA_ESPACIO: Campo[] = [
+  c('name', 'Nombre y apellido'),
+  c('whatsapp', 'Tu WhatsApp (con código de país)', 'tel'),
+  c('email', 'Tu email', 'email'),
+  c('direccion', 'Dirección del lugar'),
+  c('pais', 'País'),
+  c('ciudad', 'Ciudad o pueblo'),
+  c('provincia', 'Provincia (región / estado)'),
+  c('web', 'Sitio web', 'url', false),
+  c('instagram', '¿Tenés Instagram? Pasanos el usuario', 'text', false),
+  c('capacidad_sin_mesa', 'Capacidad máxima: personas sentadas sin mesa', 'number'),
+  c('capacidad_con_mesa', 'Capacidad máxima: personas sentadas con mesa de trabajo', 'number'),
+  c('medidas', 'Medidas del salón'),
+  c('servicios', '¿Qué servicios incluye el salón?', 'checkbox', true, ['WiFi', 'WiFi diferenciado para producción', 'Sonido', 'Proyector / pantalla', 'Escenario o tarima', 'Iluminación de escenario', 'Estacionamiento', 'Salón para producción', 'Café / agua continuo', 'Servicio de comidas', 'Personal de atención técnica', 'Personal de atención al público', 'Baños únicos', 'Baños diferenciados por género', 'Seguro para asistentes', 'Emergencias médicas', 'Otro']),
+  c('servicios_extra', '¿Qué servicios adicionales brindás o podés tercerizar?', 'checkbox', true, ['Traslados desde/hacia aeropuerto o terminal', 'Recepción y entrega de encomiendas', 'Hospedaje', 'Asistencia de producción', 'Fotografía o filmación', 'Difusión, venta y cobro de entradas', 'Otro']),
+  c('aclaraciones', 'Usá este espacio para aclarar', 'textarea', false),
+  c('message', 'Contanos, ¿cómo trabajás?', 'textarea'),
+  c('fotos', 'Link con fotos del lugar (Google Drive, Google Fotos o Instagram)', 'url', false),
+];
+
+export const FORM_PRODUCTORES: Campo[] = [
+  c('name', 'Nombre y apellido'),
+  c('whatsapp', 'Teléfono / WhatsApp (con código de país)', 'tel'),
+  c('email', 'Email', 'email'),
+  c('ciudad', 'Ciudad'),
+  c('pais', 'País'),
+  c('message', 'Contanos con qué contás: espacio, alumnos o comunidad, eventos que hayas hecho', 'textarea'),
+  c('inversion', 'La producción total ronda los USD 4.500 a 5.000. ¿Podés asumir esa inversión?', 'radio', true, ['Sí', 'Lo quiero conversar', 'No por ahora']),
+];
+
+export const FORM_RETIRO: Campo[] = [
+  c('name', 'Nombre y apellido'),
+  c('email', 'Tu email', 'email'),
+  c('whatsapp', 'Tu WhatsApp (con código de país)', 'tel'),
+  c('personas', '¿A cuántas personas querés inscribir?', 'radio', true, ['Yo sola/o', 'Yo + 1', 'Yo + 2', 'Grupo de 4', 'Más de 4 personas']),
+  c('desde', '¿Desde qué lugar hacés tu inscripción?', 'radio', true, ['Uruguay', 'Argentina', 'Otros países']),
+  c('plan', 'Plan de pagos', 'radio', true, ['Único pago por el total de las entradas elegidas', 'Plan de 3 pagos mensuales (10% de recargo)']),
+  c('message', 'Si inscribís a otras personas, escribí sus nombres y emails. Si pagaste por transferencia, el número de operación', 'textarea', false),
+];
+
+export const FORM_CLUB: Campo[] = [
+  c('name', 'Nombre'),
+  c('email', 'Mail con el que te inscribiste', 'email'),
+  c('whatsapp', 'WhatsApp, con el código de país (para sumarte al grupo y mandarte los recordatorios)', 'tel'),
+  c('pais_ciudad', 'País y ciudad'),
+  c('motivo', '¿Qué te trajo al Club? (podés elegir más de una)', 'checkbox', true, ['Darme un rato para mí', 'Volver a crear, hacer algo con las manos', 'Armonizar mi casa', 'Sumarlo a mi trabajo', 'Aprender Geometría Sagrada desde cero', 'Otro']),
+  c('experiencia', '¿Cuánta experiencia tenés trazando?', 'radio', true, ['Ninguna', 'Alguna vez, por mi cuenta', 'Hice cursos o clases del Espacio', 'Soy estudiante o egresada/o de la Formación']),
+  c('en_vivo', '¿Vas a poder estar en vivo los jueves a las 16 h (Argentina)?', 'radio', true, ['Sí, casi siempre', 'A veces', 'No, veo las grabaciones']),
+  c('message', '¿Qué te gustaría trazar o aprender en el Club?', 'textarea', false),
+  c('a_fondo', '¿Te interesa ir más a fondo más adelante? (podés elegir más de una)', 'checkbox', true, ['Formación en Geometría Sagrada', 'Especialización en Terapias', 'Especialización en Armonización de Espacios', 'Por ahora, solo el Club']),
+  c('como_conociste', '¿Cómo nos conociste?', 'radio', true, ['Instagram', 'YouTube', 'El libro', 'Una clase gratuita', 'Me lo recomendó alguien', 'Otro']),
+  c('materiales', 'Para las clases necesitás compás, regla, lápiz y hojas blancas', 'checkbox', false, ['Ya lo tengo']),
+];

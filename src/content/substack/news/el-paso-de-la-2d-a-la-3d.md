@@ -90,22 +90,15 @@ Así lo sentimos. **Koh**.
 
 **Lo que hace un formador por vos**
 
-Marce fue estudiante de nuestra Formación, y hoy es parte del equipo de Formadores auxiliares en las clases de acompañamiento.
+{{formadores:Marcela Corti|Patricia Altamir}}
 
 Hace un tiempo, en medio de una situación complicada que yo estaba atravesando, **Marcela Corti** se ofreció a ayudarme con algo puntual. Y la ayuda que me dio fue **increíble**.
 
-**Marce trabaja con una terapia que consiste en mover la energía que se estancó en el cuerpo por emociones que nos condicionan: emociones que nos limitaron antes, o que nos limitan cuando pensamos en el futuro. Al mover esa emoción, liberamos nuestras propias posibilidades**.
-
-Si querés conocer más de su trabajo, la encontrás en su **Instagram**:
-[https://www.instagram.com/marcelacuario/](https://www.instagram.com/marcelacuario/)
-
 Gracias, Marce, por tu tiempo y trabajo.
 
-**Patricia Altamir** acompaña al **Espacio de Geometría Sagrada** desde antes de que este proyecto fuera lo que es hoy. Además de estar a cargo de la **Especialización en Terapias con Geometría Sagrada**, hay algo de ella que quiero contarte, porque lo viví en carne propia.
+**Patricia Altamir** acompaña al **Espacio de Geometría Sagrada** desde antes de que este proyecto fuera lo que es hoy, y hay algo de ella que quiero contarte, porque lo viví en carne propia.
 
-En un momento en que mi familia lo necesitaba, Patri nos ayudó con sus terapias florales y su acompañamiento como Guía de Transformación Consciente. Trabaja los procesos de evolución interna, en emoción, cuerpo y espíritu, con sesiones online y presenciales.
-
-Si sentís el llamado de conocer su trabajo, la encontrás acá: **[instagram.com/patrilunaviajera](http://instagram.com/patrilunaviajera)**
+En un momento en que mi familia lo necesitaba, Patri nos ayudó con sus terapias florales y su acompañamiento. Gracias, Patri.
 
 La semana que viene, hay más. Cada persona con su forma de **compartir y multiplicar.**
 

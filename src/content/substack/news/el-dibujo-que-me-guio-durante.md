@@ -114,14 +114,6 @@ Con mi abrazo in-phi-nito,
 
 **Pablo**
 
-*PD: Esta historia la conté completa en el vivo “Cómo Da Vinci marcó mi camino”, con una parte que acá no entró: lo que me pasó en Roma buscando un chip de celular. Si querés verla, está grabada acá: **[click vivo geométrico](https://www.youtube.com/watch?v=_lJsZ88zPyI)* MasterClass Crecimiento Geométrico Sábado 7 de noviembre, 12:30 (ARG)**
+*PD: Esta historia la conté completa en el vivo “Cómo Da Vinci marcó mi camino”, con una parte que acá no entró: lo que me pasó en Roma buscando un chip de celular. Si querés verla, está grabada acá:* **[click vivo geométrico](https://www.youtube.com/watch?v=_lJsZ88zPyI)**
 
-{{figure:substack:news-26-3|}}
-
-Llena tu agenda sin sentir que te vendes. Una MasterClass en vivo de unas tres horas para terapeutas, coaches y profesionales holísticos que ya atienden clientes.
-
-Te llevas tu Mapa Geométrico del Negocio, claridad sobre tu oferta y tu precio, y un plan de 90 días. Queda grabada por seis meses.
-
-Inscribiéndote antes del 7 de noviembre sumas bonos por más de USD 351, incluidos tres meses en el Club de Geómetras.
-
-→ **[QUIERO MI LUGAR](http://emprendimientos.espaciodegeometriasagrada.com/info)**
+{{caja:club}}

@@ -2,6 +2,7 @@
 // Armonización de Espacios, los eBooks y el libro. Los textos son los de cada fuente (ver `source`);
 // precios, cupos y links de pago viven aparte, en _contenido/precios.json.
 // Las imágenes se referencian por su URL original (manifest) o como `local:<nombre>` (public/img).
+import { FORM_POSTULA_ESPACIO, FORM_PRODUCTORES } from './formularios';
 import precios from './precios.json';
 
 const GHL = 'https://assets.cdn.filesafe.space/WGytKrOBaLvxQONqxC4s/media/';
@@ -353,7 +354,7 @@ export const club = page({
 const E = P.experiencias;
 // flyer: ruta de la imagen del flyer de cada evento (ej. '/img/flyers/bsas-2811.webp'). Si está vacío, se muestra un flyer armado con los datos.
 export const experienciasEventos: { path: string; title: string; sub: string; fecha: string; lugar: string; nombre: string; flyer?: string }[] = [
-  { path: '/formaciones/experiencias/buenos-aires-28-de-noviembre/', title: '28 de Noviembre - Buenos Aires', sub: 'Fecha confirmada - Etapa Preventa 1', fecha: 'Sábado 28 de noviembre', lugar: 'Belgrano, Buenos Aires', nombre: 'Workshop · Laberinto de Chartres' },
+  // 12/12/2026: se sacó el Workshop Laberinto de Chartres (28/11, Buenos Aires): no va más (Pablo).
   { path: '/formaciones/experiencias/retiro-maldonado-uruguay/', title: '19 al 21 de Marzo - Maldonado (Uruguay)', sub: 'Fecha confirmada - Etapa Preventa Abierta', fecha: '19 al 21 de marzo', lugar: 'Maldonado, Uruguay', nombre: 'Retiro · Activando tu Campo de Potencial' },
 ];
 export const experiencias = page({
@@ -451,6 +452,7 @@ export const eventoBsAs = page({
   ]),
 });
 
+// FUERA DEL SITIO desde el 12/12/2026 (evento pasado). Se guarda como base para la encuesta de próximos eventos.
 export const eventoPresentacion = page({
   slug: 'presentacion-del-libro',
   path: '/formaciones/experiencias/presentacion-del-libro/',
@@ -659,7 +661,7 @@ export const postulaEspacio = page({
     ] },
     { kicker: 'Formulario', id: 'formulario-postulacion', blocks: [
       { t: 'heading', level: 2, text: 'Contános de tu espacio.' },
-      { t: 'embed', title: 'Formulario: Postula tu lugar', src: E.postulaEspacio.formulario, height: 1100 },
+      { t: 'form', name: 'Postulá tu espacio', tipo: 'postulacion-espacio', fields: FORM_POSTULA_ESPACIO, submit: 'Enviar postulación' },
     ] },
   ],
 });
@@ -720,7 +722,7 @@ export const productores = page({
     { kicker: 'Postulá tu ciudad', id: 'postula', blocks: [
       { t: 'heading', level: 2, text: 'Postulá tu ciudad' },
       { t: 'text', html: ps('Completá el formulario y te respondemos por WhatsApp. Las condiciones completas las compartimos en privado con cada productor.') },
-      { t: 'embed', title: 'Formulario de postulación para productores', src: E.productores.formulario, height: 1100 },
+      { t: 'form', name: 'Productores', tipo: 'postulacion-productor', fields: FORM_PRODUCTORES, submit: 'Enviar postulación' },
       { t: 'text', html: `<h3>Tu ciudad puede ser la próxima</h3>${ps('Cada año elegimos pocas ciudades para poder acompañar bien cada edición. Si sentís que Experiencias Geométricas tiene que llegar a tu gente, postulate.')}` },
     ] },
   ],
@@ -946,4 +948,27 @@ export const clubGeometras = page({
   noindex: true,
 });
 
-export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoPresentacion, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, ...ebooks];
+// Página de descarga del ebook 7 Trazos (11/12/2026): adonde vuelven Stripe y Mercado Pago después de pagar. Sin indexar.
+export const descarga7Trazos = page({
+  slug: 'descarga-7-trazos',
+  path: '/descarga/7-trazos-gs27/',
+  title: 'Descargá tu ebook 7 Trazos',
+  source: 'Página de descarga (modelo, 11/12/2026)',
+  seo: { title: 'Descargá tu ebook', description: 'Descarga del ebook 7 Trazos de Geometría Sagrada y sus regalos.' },
+  sections: [],
+  noindex: true,
+});
+
+// Checkout propio (12/12/2026): /checkout/?p=ID. Sin indexar.
+export const checkout = page({ slug: 'checkout', path: '/checkout/', title: 'Finalizar compra', source: 'Checkout propio', seo: { title: 'Finalizar compra', description: '' }, sections: [], noindex: true });
+// Vuelta de Mercado Pago cuando el pago queda pendiente (efectivo, revisión).
+export const pagoPendiente = page({ slug: 'pago-pendiente', path: '/pago-pendiente/', title: 'Tu pago está en proceso', source: 'Checkout propio', seo: { title: 'Pago en proceso', description: '' }, noindex: true,
+  hero: { kicker: 'Pago en proceso', lede: 'Mercado Pago todavía está confirmando tu pago. En cuanto esté acreditado, te mandaremos un correo con todo lo que compraste. Si pagaste en efectivo, puede tardar hasta 2 días hábiles.', trazo: 'espiral' },
+  sections: [{ kicker: 'Ayuda', blocks: [{ t: 'text', html: ps(`¿Tenés dudas? Escribinos a <a href="${mail('Pago en proceso')}">${INFO}</a> y te ayudamos.`) }] }],
+});
+
+// Página de gracias de los formularios de consulta (12/12/2026). Sin indexar. Diseño propio en src/pages/ConsultaRecibida.tsx.
+export const consultaRecibida = page({ slug: 'consulta-recibida', path: '/consulta-recibida/', title: 'Consulta recibida', source: 'Formulario propio', seo: { title: 'Consulta recibida', description: '' }, sections: [], noindex: true });
+export const claseGracias = page({ slug: 'clase-gratuita-gracias', path: '/clase-gratuita/gracias/', title: 'Ya estás anotada/o a la clase gratuita', source: 'Formulario propio', seo: { title: 'Clase gratuita · Ya estás anotada/o', description: '' }, sections: [], noindex: true });
+export const clubBienvenida = page({ slug: 'club-bienvenida', path: '/club-de-geometras/bienvenida/', title: 'Te damos la bienvenida al Club de Geómetras', source: 'Formulario propio (reemplaza Google Forms)', seo: { title: 'Bienvenida al Club de Geómetras', description: '' }, sections: [], noindex: true });
+export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

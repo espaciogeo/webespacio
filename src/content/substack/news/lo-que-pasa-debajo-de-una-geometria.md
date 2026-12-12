@@ -16,6 +16,8 @@ Me senté debajo. Y sentí, por dentro, que había algo mío que también se est
 
 **Lo que pasa cuando construís con tus manos...**
 
+{{figure:substack:news-23-1|}}
+
 Esto es algo que quiero que te lleves de hoy: **no es lo mismo mirar una figura ya hecha que trazarla o construirla vos.**
 
 Cuando trazás o construís, entrás en un estado que podríamos llamar una **meditación activa.** Vas siguiendo un paso a paso, te tranquilizás, **dejás de pensar en la lista de cosas pendientes, y en algún momento te encontrás en otro estado, sin haberlo buscado directamente.**

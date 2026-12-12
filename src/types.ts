@@ -6,7 +6,7 @@ export type Block =
   | { t: 'button'; text: string; href: string }
   | { t: 'image'; src: MediaRef; alt?: string; href?: string }
   | { t: 'video'; provider: 'youtube' | 'vimeo' | 'file'; id: string }
-  | { t: 'form'; name: string; fields: { label: string; type: string; required: boolean; id: string; options: string[] }[]; submit: string; actions: string[]; formId: string; postId: string; redirect: string }
+  | { t: 'form'; name: string; fields: { label: string; type: string; required: boolean; id: string; options: string[] }[]; submit: string; actions?: string[]; formId?: string; postId?: string; redirect?: string; tipo?: import('./content/formularios').TipoFormulario }
   | { t: 'testimonial'; text: string; name: string; role?: string; img?: MediaRef | null }
   | { t: 'accordion'; items: { title: string; html: string }[] }
   | { t: 'list'; items: { text: string; href?: string }[] }
@@ -51,6 +51,7 @@ export type PostCard = {
   kind: 'wp' | 'news'; number?: number;
   slug: string; path: string; title: string; date: string; excerpt: string;
   authors: Author[]; categories: { slug: string; name: string }[]; image: MediaRef | null; readingMinutes: number;
+  intro?: string;
 };
 export type TocItem = { id: string; text: string; level: number };
 
@@ -64,5 +65,5 @@ export type RouteData = { head: Head } & (
   | { type: 'page'; page: PageData; latest?: PostCard[] }
   | { type: 'collection'; collection: CollectionData }
   | { type: 'archive'; kicker: string; title: string; description: string; page: number; pages: number; basePath: string; posts: PostCard[]; categories: { slug: string; name: string; count: number }[]; active?: string; author?: string }
-  | { type: 'post'; post: PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean }; related: PostCard[]; prev?: PostCard | null; next?: PostCard | null }
+  | { type: 'post'; post: PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean; fotos?: string[]; trazo?: string; creditosTitulo?: string; tema?: { titulo: string; artista: string; youtube: string } }; related: PostCard[]; prev?: PostCard | null; next?: PostCard | null }
 );

@@ -44,6 +44,8 @@ Nacieron de un **proceso**. De una idea que fue madurando en silencio, que la ru
 
 Y depués, alguién la tomo, **la sembró, la rego y espero pacientemente hasta que puedieramos verla florecer.**
 
+{{figure:substack:news-16-brote|}}
+
 A fines de **2023**, le propuse a **Monique** un nuevo proyecto. *Era una idea que tenia, que venia rondando en mi cabeza. Y sabía que en la de ella también.*
 
 Como no podía ser de otra manera y fiel a su estilo, mi socia, **valiente**, la llevo adelante. **Estuvimos trabajando dos largos años en ella. Y lo que vamos a anunciar el martes es eso.**

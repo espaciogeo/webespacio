@@ -21,7 +21,7 @@
           "value": "experiencias.espaciodegeometriasagrada.com"
         }
       ],
-      "destination": "https://espaciodegeometriasagrada.com/formaciones/experiencias/presentacion-del-libro/",
+      "destination": "https://espaciodegeometriasagrada.com/formaciones/experiencias/",
       "permanent": true
     },
     {
@@ -368,11 +368,6 @@
       "permanent": true
     },
     {
-      "source": "/formacion-profesional/dossier-y-programa/",
-      "destination": "/formaciones/formacion-profesional/dossier-y-programa/",
-      "permanent": true
-    },
-    {
       "source": "/formacion-profesional/entrevista-confirrmada/",
       "destination": "/formaciones/formacion-profesional/entrevista-confirrmada/",
       "permanent": true
@@ -420,6 +415,26 @@
     {
       "source": "/formacion_profesional/",
       "destination": "/formaciones/formacion-profesional/",
+      "permanent": true
+    },
+    {
+      "source": "/formacion-profesional/dossier-y-programa/",
+      "destination": "/formaciones/formacion-profesional/",
+      "permanent": true
+    },
+    {
+      "source": "/formaciones/formacion-profesional/dossier-y-programa/",
+      "destination": "/formaciones/formacion-profesional/",
+      "permanent": true
+    },
+    {
+      "source": "/formaciones/experiencias/presentacion-del-libro/",
+      "destination": "/formaciones/experiencias/",
+      "permanent": true
+    },
+    {
+      "source": "/clase-gratuita/nueva/",
+      "destination": "/clase-gratuita/",
       "permanent": true
     },
     {

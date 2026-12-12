@@ -28,6 +28,8 @@ Meses atrás, mientras yo iba **considerando** la posibilidad de abrir las inscr
 - Una persona que no me conocía me dijo, **sin que yo le preguntara nada**, que **su casa vivía desordenada, “como yo”**.
 - Y para rematar: **por distintas razones, en un solo día, me crucé con tres arquitectos.**
 
+{{figure:substack:news-22-1|}}
+
 Tres personas. Sin conexión entre ellas. Confirmando lo mismo: **Había que hacer el esfuerzo como equipo y abrir las inscripciones. El espiral que se repite**
 
 Hay algo más que quiero contarte, porque me parece que cierra el círculo **(o mejor dicho, el espiral).**

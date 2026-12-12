@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Base de datos (SQL de Supabase): no se sube a GitHub (pedido de Pablo, 12/12/2026)
+supabase/

@@ -6,7 +6,9 @@ import { Img } from '../lib/Img';
 import { SecTestimonios } from './FormacionProfesional';
 import type { ReactNode } from 'react';
 
-const CHECKOUT = '/finalizar-compra/?add-to-cart=34989';
+// Compra: checkout propio (12/12/2026). Precios y formas de pago en src/content/productos.ts.
+const CHECKOUT = '/checkout/?p=ebook-7-trazos';
+const COMPRAR = '#comprar';
 // Tapa del ebook (sacada del PDF original de Drive, 11/12/2026).
 const FOTO_LIBRO = '/img/ebook-7-trazos-tapa.webp';
 
@@ -122,7 +124,7 @@ export default function Ebooks() {
             <p className="kicker">EBOOK · PARA EMPEZAR DESDE CERO</p>
             <MaskTitle text="Tu primer mandala, trazado por vos. Paso a paso, sin saber dibujar." lineas={['Tu primer mandala,', 'trazado por vos.', 'Paso a paso, sin saber dibujar.']} className="display mt-5 [&_.u237-in]:whitespace-nowrap" style={{ fontSize: 'clamp(26px, 3.55vw, 58px)', lineHeight: 1.04 }} />
             <p className="mt-7 w-0 min-w-full text-reading leading-relaxed text-ink-2">Con un compás, un lápiz y 45 páginas que te guían trazo a trazo. En una tarde hacés tu primer mandala y símbolo sagrado, y además aprendés a leer lo que tu trazo dice de ti misma.</p>
-            <a href={CHECKOUT} className="btn btn-primary mt-8 inline-flex">Adquirí ahora desde solo USD 27 <ArrowRight size={18} aria-hidden /></a>
+            <a href={COMPRAR} className="btn btn-primary mt-8 inline-flex">Adquirí ahora desde solo USD 27 <ArrowRight size={18} aria-hidden /></a>
             {/* Línea de datos con el mismo estilo que el retiro de Maldonado */}
             <dl className="mt-8 grid w-0 min-w-full grid-cols-2 gap-x-6 gap-y-4 border-t hairline pt-5 sm:grid-cols-4">
               {[['Descarga', 'Inmediata en PDF'], ['Regalos', '4 incluidos'], ['Invitación', 'A una clase en vivo'], ['Garantía', '15 días']].map(([l, v]) => (
@@ -240,7 +242,7 @@ export default function Ebooks() {
       <SecTestimonios entrevista={CHECKOUT} cta="Quiero mi ebook" max={4} claro />
 
       {/* 9 · Precio (fondo azul) */}
-      <section className="sec-azul py-[var(--section-y)]">
+      <section id="comprar" className="sec-azul scroll-mt-24 py-[var(--section-y)]">
       <div className="wrap grid grid-cols-12 gap-x-4 gap-y-8">
         <div className="col-span-12 lg:col-span-6">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Todo lo que te llevás</h2>
@@ -254,8 +256,7 @@ export default function Ebooks() {
           <p className="mt-2 font-display text-stat font-bold leading-none tracking-[-0.04em]">Abonás solo USD 27</p>
           <p className="mt-3 text-body text-ink-2">(en Argentina, 27 mil pesos)</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={CHECKOUT} className="btn btn-primary inline-flex">Comprar en Argentina <ArrowRight size={18} aria-hidden /></a>
-            <a href={CHECKOUT} className="btn btn-primary inline-flex">Comprar en resto del mundo <ArrowRight size={18} aria-hidden /></a>
+            <a href={CHECKOUT} className="btn btn-primary inline-flex">Quiero mi ebook <ArrowRight size={18} aria-hidden /></a>
           </div>
           <p className="mt-4 text-small text-ink-3">Pago con tarjeta o en efectivo, según tu país. Te llega todo por correo apenas confirmás.</p>
         </div>
