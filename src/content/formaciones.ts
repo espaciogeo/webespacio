@@ -948,6 +948,17 @@ export const clubGeometras = page({
   noindex: true,
 });
 
+// Misma página del Club pero SIN menú ni pie, como carta de venta (18/12/2026, Pablo): link aparte para mandar. Sin indexar y fuera del menú.
+export const clubGeometrasCarta = page({
+  slug: 'club-de-geometras-carta',
+  path: '/club-de-geometras/carta/',
+  title: 'Club de Geómetras',
+  source: 'Copia sin menú de /club-de-geometras/ (18/12/2026)',
+  seo: { title: 'Club de Geómetras', description: 'Geometría Sagrada en vivo todos los jueves con Monique Dumoulin, con los 6 cursos de los 4 pilares.' },
+  sections: [],
+  noindex: true,
+});
+
 // Página de descarga del ebook 7 Trazos (11/12/2026): adonde vuelven Stripe y Mercado Pago después de pagar. Sin indexar.
 export const descarga7Trazos = page({
   slug: 'descarga-7-trazos',
@@ -971,4 +982,4 @@ export const pagoPendiente = page({ slug: 'pago-pendiente', path: '/pago-pendien
 export const consultaRecibida = page({ slug: 'consulta-recibida', path: '/consulta-recibida/', title: 'Consulta recibida', source: 'Formulario propio', seo: { title: 'Consulta recibida', description: '' }, sections: [], noindex: true });
 export const claseGracias = page({ slug: 'clase-gratuita-gracias', path: '/clase-gratuita/gracias/', title: 'Ya estás anotada/o a la clase gratuita', source: 'Formulario propio', seo: { title: 'Clase gratuita · Ya estás anotada/o', description: '' }, sections: [], noindex: true });
 export const clubBienvenida = page({ slug: 'club-bienvenida', path: '/club-de-geometras/bienvenida/', title: 'Te damos la bienvenida al Club de Geómetras', source: 'Formulario propio (reemplaza Google Forms)', seo: { title: 'Bienvenida al Club de Geómetras', description: '' }, sections: [], noindex: true });
-export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];
+export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

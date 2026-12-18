@@ -6,6 +6,10 @@
 - Las sesiones de Claude no hacen push: dejan los cambios listos, revisan con tsc y le dicen a Pablo qué entra. Un SUBI sube TODO lo que cambió en la carpeta, también lo de otras sesiones.
 - (Igual quedó instalada la Claude GitHub App en espaciogeo/webespacio el 11/12, por si hace falta subir desde la nube.)
 
+## Cambio 18/12/2026 — Club de Geómetras como carta de venta · EN LOCAL, NO SUBIDO
+- Link nuevo `/club-de-geometras/carta/`: el mismo componente `ClubGeometras` (contenido idéntico) pero SIN navbar ni footer (`SiteLayout` prop `sinMenu`). Sin indexar y fuera del sitemap y del menú. `/club-de-geometras/` queda igual que antes.
+- Página en `src/content/formaciones.ts` (`clubGeometrasCarta`, sumada a `externas`). Cualquier cambio a la página del Club se ve en las dos.
+
 ## Cambio 11/12/2026 — Retiro de Uruguay (/formaciones/experiencias/retiro-maldonado-uruguay/) · página propia · SUBIDO (commit e5b69d2)
 - Ahora usa `src/pages/RetiroUruguay.tsx` (diseño propio, aprobado por Pablo; la página de prueba -test se borró). Textos y fotos siguen en `eventoUruguay` (formaciones.ts); el FAQ también sale de ahí.
 - Orden: portada (foto del retiro de fondo en toda la caja, video a la derecha, datos: Fechas / Lugar La Federica Eventos, Maldonado / Cupos "Últimos disponibles" / Hoy en vivo) → Un seminario intensivo (texto + foto) → ¿Qué aprenderás? (2 filas de 3 con dibujos) + galería de 5 fotos → Experiencias anteriores (azul) → Monique y Pablo (fotos del equipo a la izquierda) → Cronograma (azul, tarjetas blancas; horarios en negrita, comidas libres en negrita cursiva) → ¿Qué incluye? (cuaderno, cama, plato; camas estilo marinera, habitaciones de hasta 8) → Bonos de regalo (azul: 6 tarjetas 2x3 + "Todo lo que recibís" con inversión y ahorro) → La Federica (azul, info + mapa) → Antes de reservar (8 tarjetas con íconos) → Garantía con sello 12 años → Reservá tu lugar (azul) → Testimonios (azul, video a la izquierda) → Cierre → Preguntas frecuentes. Sin líneas divisorias.
@@ -197,3 +201,10 @@ Orden definido por Pablo: Hero (texto izq + video der, "Inscripciones abiertas")
 ## Próximos pasos pensados
 - Emails (Resend + Edge Function), checkout y cobros, panel de admin (crear alumnos, inscribir, cohortes), formadores y TP, certificados.
 - Pablo debe definir: tabla de equivalencias (qué copias de cursos por cohorte —ETGS, ESPARM, CLUB, NOV25, A26— se unifican), precios y cohortes activas.
+
+## Actualización 12/12 · 04:05 — Formularios en producción
+- Pablo cargó en Vercel (Production) las 5 claves: APPS_SCRIPT_URL, APPS_SCRIPT_SECRET, KIT_API_KEY, TURNSTILE_SECRET_KEY, SUPABASE_SERVICE_ROLE_KEY. VITE_SUPABASE_URL ya estaba.
+- Apps Script "Consultas web" actualizado a v3 y publicado como nueva versión.
+- Pablo subió la web con SUBIR-WEB.bat (incluye la landing nueva en /clase-gratuita/).
+- FALTA: prueba en producción en https://webespacio.vercel.app/clase-gratuita/ (fila en pestaña "Clase gratuita", aviso a info@, mail "Ya estás anotada/o…", alta en Kit).
+- Pendientes que siguen: ver secciones PENDIENTES GENERALES y PENDIENTES PARA VER CON NADIA.

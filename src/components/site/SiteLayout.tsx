@@ -7,7 +7,8 @@ import { setReady } from '../../lib/ready';
 
 // Estructura común a TODAS las rutas: navbar fija, contenido y footer revelado por debajo (Lucian #236).
 // Se monta una sola vez como ruta de layout del router. La única pieza propia de la home es su loader.
-export function SiteLayout({ isHome }: { isHome: boolean }) {
+// sinMenu: páginas tipo carta de venta (sin navbar ni footer, no se puede navegar al resto del sitio).
+export function SiteLayout({ isHome, sinMenu = false }: { isHome: boolean; sinMenu?: boolean }) {
   const footer = useRef<HTMLElement>(null);
   const [fh, setFh] = useState(0);
   const [reveal, setReveal] = useState(false);
@@ -25,7 +26,8 @@ export function SiteLayout({ isHome }: { isHome: boolean }) {
   useEffect(() => { if (!isHome) setReady(); }, [isHome]);
 
   useEffect(() => {
-    const el = footer.current!;
+    const el = footer.current;
+    if (!el) return;
     const measure = () => { const h = el.offsetHeight; setFh(h); setReveal(h < window.innerHeight * 0.92); };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -42,9 +44,9 @@ export function SiteLayout({ isHome }: { isHome: boolean }) {
   return (
     <>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">Saltar al contenido</a>
-      <Navbar />
-      <main id="contenido" className="relative z-10 bg-paper" style={{ marginBottom: reveal ? fh : 0 }}><Outlet /></main>
-      <Footer ref={footer} reveal={reveal} />
+      {!sinMenu && <Navbar />}
+      <main id="contenido" className="relative z-10 bg-paper" style={{ marginBottom: !sinMenu && reveal ? fh : 0 }}><Outlet /></main>
+      {!sinMenu && <Footer ref={footer} reveal={reveal} />}
       <div className="paper-grain" aria-hidden="true" />
     </>
   );
