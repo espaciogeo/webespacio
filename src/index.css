@@ -140,6 +140,7 @@ em, i:not([aria-hidden]) { font-style: normal; }
 
 /* YouTube liviano dentro de artículos */
 .yt-lite { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: var(--ink); cursor: pointer; }
+.prose-egs .yt-lite { margin: 1.6em 0; }
 .yt-lite img { width: 100%; height: 100%; object-fit: cover; opacity: .82; border-radius: 0; }
 .yt-lite button { position: absolute; inset: 0; display: grid; place-items: center; background: none; border: 0; }
 .yt-lite button span { width: 80px; height: 80px; border-radius: 50%; background: var(--ochre); display: grid; place-items: center; }

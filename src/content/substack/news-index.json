@@ -380,6 +380,33 @@
  },
  {
   "kind": "news",
+  "slug": "el-santo-grial-de-la-fisica-tiene-forma-de-corazon",
+  "path": "/news-geometrico/el-santo-grial-de-la-fisica-tiene-forma-de-corazon/",
+  "title": "El Santo Grial de la física tiene forma de corazón",
+  "subtitle": "",
+  "date": "2026-06-14",
+  "modified": "2026-06-14",
+  "authors": [
+   {
+    "slug": "monique-dumoulin",
+    "name": "Monique Dumoulin"
+   }
+  ],
+  "image": "substack:news-grial-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "La semana pasada te dejé una pregunta dando vueltas: ¿cómo se acompaña a otro sin cargarse con su energía?",
+  "readingMinutes": 4,
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***los cinco Sólidos Platónicos***, construidos por ***Francisco Navas Barranco***, estudiante, entregados en 2022 en su trabajo práctico de Sólidos y Estrella (TP2) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+  ],
+  "trazo": "pentagono",
+  "imageEntera": true
+ },
+ {
+  "kind": "news",
   "number": 16,
   "slug": "la-fuerza-de-creer-que-es-por",
   "path": "/news-geometrico/la-fuerza-de-creer-que-es-por/",
@@ -415,6 +442,33 @@
    "artista": "El Plan de la Mariposa",
    "youtube": "V0LMfqSF0gY"
   }
+ },
+ {
+  "kind": "news",
+  "slug": "el-100-que-en-realidad-es-la-mitad",
+  "path": "/news-geometrico/el-100-que-en-realidad-es-la-mitad/",
+  "title": "El 100% que en realidad es la mitad",
+  "subtitle": "",
+  "date": "2026-06-21",
+  "modified": "2026-06-21",
+  "authors": [
+   {
+    "slug": "monique-dumoulin",
+    "name": "Monique Dumoulin"
+   }
+  ],
+  "image": "substack:news-100-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "Ayer dimos cierre al Workshop de Terapias con Geometría Sagrada. Estoy agradecida por tanto cariño recibido y feliz por las más de 120 personas que pudieron llevarse el…",
+  "readingMinutes": 4,
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***Medicina de las Formas***, imagen de la [***Especialización en Terapias***](/formaciones/especializacion-en-terapias/)."
+  ],
+  "trazo": "vesica",
+  "imageEntera": true
  },
  {
   "kind": "news",
@@ -554,7 +608,10 @@
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/21-esta-fue-la-causa-de-nuestro-silencio",
   "aboutBook": false,
-  "trazo": "casa"
+  "trazo": "casa",
+  "fotos": [
+   "***Vivos Geométricos***: imagen de las transmisiones en [***YouTube***](https://www.youtube.com/playlist?list=PLE3GOMetu_2E)."
+  ]
  },
  {
   "kind": "news",
@@ -582,7 +639,8 @@
   "imageTint": true,
   "fotos": [
    "Portada: ***Plano con líneas geopatógenas*** de ***Graciela Duret***, estudiante, entregado el 29/10/2025 en su trabajo práctico de Armonización de Espacios de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
-   "***Plano del sótano*** de ***Nancy Beatriz Domínguez***, estudiante, entregado el 29/10/2025 en su trabajo práctico de Armonización de Espacios de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+   "***Plano del sótano*** de ***Nancy Beatriz Domínguez***, estudiante, entregado el 29/10/2025 en su trabajo práctico de Armonización de Espacios de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Nautilus cortado al medio***: imagen enviada por ***Serena Dradi***."
   ],
   "trazo": "espiral"
  },
@@ -630,7 +688,7 @@
     "name": "Pablo Pettinaroli"
    }
   ],
-  "image": null,
+  "image": "substack:news-24-portada",
   "categories": [
    "news-geometrico"
   ],
@@ -638,7 +696,12 @@
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/24-lo-que-otros-pueden-hacer-por",
   "aboutBook": false,
-  "trazo": "semilla"
+  "trazo": "semilla",
+  "imageEntera": true,
+  "fotos": [
+   "Portada: las Formadoras y Formadores del equipo. Arriba: ***Patricia Altamir***, ***Javier Stocco***, ***Silvia Gagliesi Lund***, ***Liliana Colman***, ***Marisa Balducci*** y ***Zunilda Brussa***. Abajo: ***Marcela Corti***, ***Graciela Castro***, ***Nancy Pujadas***, ***Sandra Oliva Pires***, ***Romina Gayo Streinzer*** y ***Natividad Ontivero González***.",
+   "***Armonización de Espacios***: imagen del [***programa***](/formaciones/armonizacion-de-espacios/)."
+  ]
  },
  {
   "kind": "news",
@@ -655,7 +718,7 @@
     "name": "Monique Dumoulin"
    }
   ],
-  "image": null,
+  "image": "substack:news-25-portada",
   "categories": [
    "news-geometrico"
   ],
@@ -663,7 +726,13 @@
   "readingMinutes": 7,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/25-el-paso-de-la-2d-a-la-3d",
   "aboutBook": true,
-  "trazo": "pentagono"
+  "trazo": "pentagono",
+  "fotos": [
+   "Portada: ***Estrella Madre*** de ***Nancy Bohorquez***, estudiante, entregada en 2020 en su trabajo práctico de Sólidos y Estrella (TP2) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Pentágono y estrella de cinco puntas*** de ***Carla Mariani***, estudiante, entregado en 2025 en su trabajo práctico de Trazos (TP1) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Estrella Madre*** de ***Cinthia Sofía Fusario***, hoy Formadora certificada, entregada en 2023 en su trabajo práctico de Sólidos y Estrella (TP2) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+  ],
+  "imageEntera": true
  },
  {
   "kind": "news",
@@ -693,5 +762,147 @@
    "***Sólido para “De divina proportione”***, dibujado por ***Leonardo da Vinci*** para el libro de Luca Pacioli (dominio público)."
   ],
   "trazo": "vitruvio"
+ },
+ {
+  "kind": "news",
+  "number": 27,
+  "slug": "no-era-decorativo-estaba-vivo",
+  "path": "/news-geometrico/no-era-decorativo-estaba-vivo/",
+  "title": "No era decorativo: estaba vivo",
+  "subtitle": "",
+  "date": "2026-10-18",
+  "modified": "2026-10-18",
+  "authors": [
+   {
+    "slug": "monique-dumoulin",
+    "name": "Monique Dumoulin"
+   }
+  ],
+  "image": "substack:news-27-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "El miércoles me dispuse a escuchar el Vivo Geométrico 09, \"Una luz en el mapa\", y disfrutarlo como un espectador más.",
+  "readingMinutes": 6,
+  "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/27-no-era-decorativo-estaba-vivo",
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***Laberinto de Chartres*** de ***Gisela Machado***, estudiante, entregado en 2026 en su trabajo práctico de Trazos (TP3) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Laberinto cretense*** de ***Nancy Beatriz Domínguez***, estudiante, entregado en 2026 en su profundización de Medicina de las Formas de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+  ],
+  "trazo": "laberinto",
+  "imageEntera": true
+ },
+ {
+  "kind": "news",
+  "slug": "volvimos-y-te-debo-una-explicacion",
+  "path": "/news-geometrico/volvimos-y-te-debo-una-explicacion/",
+  "title": "Volvimos (y te debo una explicación)",
+  "subtitle": "",
+  "date": "2026-11-29",
+  "modified": "2026-11-29",
+  "authors": [
+   {
+    "slug": "pablo-pettinaroli",
+    "name": "Pablo Pettinaroli"
+   }
+  ],
+  "image": "substack:news-volvimos-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "El último News que te llegó fue el 18 de octubre. Lo escribió Monique, hablaba de laberintos y terminaba con una pregunta: cómo te gustaría encender tu luz en el mapa.",
+  "readingMinutes": 5,
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***la punta del compás en el centro***, en una de nuestras experiencias presenciales."
+  ],
+  "trazo": "punto",
+  "imageEntera": true
+ },
+ {
+  "kind": "news",
+  "number": 28,
+  "slug": "todo-empieza-en-el-centro",
+  "path": "/news-geometrico/todo-empieza-en-el-centro/",
+  "title": "Todo empieza en el centro",
+  "subtitle": "",
+  "date": "2026-12-13",
+  "modified": "2026-12-13",
+  "authors": [
+   {
+    "slug": "monique-dumoulin",
+    "name": "Monique Dumoulin"
+   }
+  ],
+  "image": "substack:news-28-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "Antes de trazar cualquier figura hago siempre lo mismo: apoyo la punta del compás en la hoja.",
+  "readingMinutes": 2,
+  "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/28-todo-empieza-en-el-centro",
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***Flor de la Vida*** de ***Sandra Gabriela Petersen***, estudiante, entregada en 2023 en su trabajo práctico de Sólidos y Estrella (TP2) de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/)."
+  ],
+  "trazo": "semilla",
+  "imageEntera": true
+ },
+ {
+  "kind": "news",
+  "number": 29,
+  "slug": "lo-que-dejaste-para-cuando-tuvieras-tiempo",
+  "path": "/news-geometrico/lo-que-dejaste-para-cuando-tuvieras-tiempo/",
+  "title": "Lo que dejaste para cuando tuvieras tiempo",
+  "subtitle": "",
+  "date": "2026-12-20",
+  "modified": "2026-12-20",
+  "authors": [
+   {
+    "slug": "pablo-pettinaroli",
+    "name": "Pablo Pettinaroli"
+   }
+  ],
+  "image": "substack:news-29-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "Te hago una pregunta y te pido que no la contestes rápido: ¿qué dejaste para cuando tuvieras tiempo?",
+  "readingMinutes": 2,
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***pintando un trazo***, en una de nuestras experiencias presenciales."
+  ],
+  "trazo": "espiral",
+  "imageEntera": true
+ },
+ {
+  "kind": "news",
+  "number": 30,
+  "slug": "nadie-te-dijo-como-se-llamaba",
+  "path": "/news-geometrico/nadie-te-dijo-como-se-llamaba/",
+  "title": "Nadie te dijo cómo se llamaba",
+  "subtitle": "",
+  "date": "2026-12-27",
+  "modified": "2026-12-27",
+  "authors": [
+   {
+    "slug": "monique-dumoulin",
+    "name": "Monique Dumoulin"
+   }
+  ],
+  "image": "substack:news-30-portada",
+  "categories": [
+   "news-geometrico"
+  ],
+  "excerpt": "¿Te acordás de la carpetita que tu abuela ponía debajo del florero? Empezaba con un punto en el medio. Una vuelta, otra, y de ese centro salían pétalos parejos hasta…",
+  "readingMinutes": 2,
+  "aboutBook": false,
+  "fotos": [
+   "Portada: ***trazo del Tubo Toro***, en una de nuestras experiencias presenciales."
+  ],
+  "trazo": "toro",
+  "imageEntera": true
  }
 ]

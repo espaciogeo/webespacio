@@ -9,7 +9,7 @@ export type TipoFormulario =
   | 'consulta-programa'     // "¿Dudas o consultas?" de Formación profesional, Terapias, Armonización
   | 'pago'                  // Pago confirmado (datos después de pagar)
   | 'clase'                 // Inscripción a la clase gratuita (también va a Kit)
-  | 'clase-perfil'          // Paso 2 de la landing nueva: preguntas + WhatsApp (solo Supabase)
+  | 'clase-perfil'          // Paso 2 de la landing nueva: preguntas + WhatsApp (Supabase + planilla, sin mail)
   | 'postulacion-espacio'   // Postulá tu espacio
   | 'postulacion-productor' // Productores
   | 'inscripcion-retiro'    // Retiro de Uruguay, después de pagar

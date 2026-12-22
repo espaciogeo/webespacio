@@ -105,7 +105,7 @@ export default function Archive({ data }: { data: Data }) {
         {data.pages > 1 && (
           <nav aria-label="Paginación" className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-8">
             {data.page > 1 ? <a href={pageHref(data.page - 1)} className="btn btn-ghost"><ArrowLeft size={18} aria-hidden /> Anteriores</a> : <span />}
-            <ol className="flex gap-2">
+            <ol className="flex flex-wrap gap-2">
               {Array.from({ length: data.pages }, (_, i) => i + 1).map((n) => (
                 <li key={n}><a href={pageHref(n)} aria-current={n === data.page ? 'page' : undefined} className={`grid h-12 w-12 place-items-center rounded-full font-display font-bold ${n === data.page ? 'bg-ink text-paper' : 'shadow-[inset_0_0_0_1px_var(--hair)]'}`}>{n}</a></li>
               ))}

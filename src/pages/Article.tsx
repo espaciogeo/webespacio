@@ -11,7 +11,7 @@ import { MediaImgLocal } from './shared';
 
 const fecha = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 
-type Full = PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean; fotos?: string[]; trazo?: string; creditosTitulo?: string; tema?: { titulo: string; artista: string; youtube: string } };
+type Full = PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean; imageEntera?: boolean; fotos?: string[]; trazo?: string; creditosTitulo?: string; tema?: { titulo: string; artista: string; youtube: string } };
 const nn = (n?: number) => String(n ?? 0).padStart(2, '0');
 // Título del artículo a lo ancho: renglones de hasta ~30 letras (el genérico corta cada 16)
 const renglones = (t: string, max: number) => t.split(/\s+/).reduce<string[]>((acc, w) => { const l = acc[acc.length - 1]; if (l && (l + ' ' + w).length <= max) acc[acc.length - 1] = l + ' ' + w; else acc.push(w); return acc; }, []);
@@ -92,7 +92,7 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
         </header>
 
         <div className="wrap">
-          <div className="relative mx-auto aspect-[4/3] sm:aspect-[21/9] overflow-hidden rounded-[24px] border hairline bg-[var(--ux-surface)] lg:w-10/12">
+          <div className={`relative mx-auto ${post.imageEntera && post.image ? '' : 'aspect-[4/3] sm:aspect-[21/9]'} overflow-hidden rounded-[24px] border hairline bg-[var(--ux-surface)] lg:w-10/12`} style={post.imageEntera && post.image ? { aspectRatio: `${post.image.w} / ${post.image.h}` } : undefined}>
             {post.image ? <MediaImg m={post.image} eager sizes="(min-width:1024px) 80vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
               : <Figura tipo="metatron" className="absolute inset-y-[8%] left-1/2 aspect-square -translate-x-1/2" />}
             {/* Velo de color sobre la portada (news con imageTint en news-index.json), como en Retiro Uruguay */}
@@ -105,18 +105,21 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
           <div ref={body} className="prose-egs prose-article col-span-12 lg:col-span-7 lg:col-start-2" dangerouslySetInnerHTML={{ __html: post.html }} />
           {(post.toc.length > 1 || (post.fotos?.length ?? 0) > 0 || post.tema) && (
             <aside className="col-span-3 col-start-9 hidden lg:block">
-              <div className="sticky top-28 rounded-[20px] bg-[#EEF4F9] px-6 py-7">
-                {post.toc.length > 1 && <Toc items={post.toc} />}
-                {post.tema && <div className={post.toc.length > 1 ? 'mt-8 border-t hairline pt-6' : ''}><Tema t={post.tema} /></div>}
-                {(post.fotos?.length ?? 0) > 0 && (
-                  <div className={post.toc.length > 1 || post.tema ? 'mt-8 border-t hairline pt-6' : ''}>
-                    <p className="kicker mb-3">{post.creditosTitulo || 'Fotos'}</p>
-                    <ol className="grid gap-2.5 text-[13px] leading-snug text-ink-3">
-                      {post.fotos!.map((f, i) => <li key={i} className="flex gap-2"><span className="mono text-ink">{i + 1}.</span><span className="[&_a]:text-ink [&_a]:underline [&_a]:decoration-[var(--ochre)] [&_a]:underline-offset-2 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: f }} /></li>)}
-                    </ol>
-                  </div>
-                )}
-              </div>
+              {/* Primero las fotos, que pasan con el texto; el índice queda a la vista y, si no entra en la pantalla, se desliza solo. */}
+              {(post.fotos?.length ?? 0) > 0 && (
+                <div className="mb-4 rounded-[20px] bg-[#EEF4F9] px-6 py-7">
+                  <p className="kicker mb-3">{post.creditosTitulo || 'Fotos'}</p>
+                  <ol className="grid gap-2.5 text-[13px] leading-snug text-ink-3">
+                    {post.fotos!.map((f, i) => <li key={i} className="flex gap-2"><span className="mono text-ink">{i + 1}.</span><span className="[&_a]:text-ink [&_a]:underline [&_a]:decoration-[var(--ochre)] [&_a]:underline-offset-2 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: f }} /></li>)}
+                  </ol>
+                </div>
+              )}
+              {(post.toc.length > 1 || post.tema) && (
+                <div data-lenis-prevent className="sticky top-28 max-h-[calc(100svh-8.5rem)] overflow-y-auto rounded-[20px] bg-[#EEF4F9] px-6 py-7">
+                  {post.toc.length > 1 && <Toc items={post.toc} />}
+                  {post.tema && <div className={post.toc.length > 1 ? 'mt-8 border-t hairline pt-6' : ''}><Tema t={post.tema} /></div>}
+                </div>
+              )}
             </aside>
           )}
           <div data-article-end />
@@ -152,7 +155,7 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
                 </div>
                 <div className="flex min-w-0 flex-col">
                   <span className={`mono inline-flex items-center gap-2 text-mono text-ink-3 ${k === 1 ? 'md:justify-end' : ''}`}>
-                    {k === 0 && <ArrowLeft size={16} aria-hidden />}{k === 0 ? 'Anterior' : 'Siguiente'} · #{nn(q.number)} · {fecha(q.date)}{k === 1 && <ArrowRight size={16} aria-hidden />}
+                    {k === 0 && <ArrowLeft size={16} aria-hidden />}{k === 0 ? 'Anterior' : 'Siguiente'}{q.number != null && ` · #${nn(q.number)}`} · {fecha(q.date)}{k === 1 && <ArrowRight size={16} aria-hidden />}
                   </span>
                   <span className="mt-2 font-display text-h4 font-bold leading-tight group-hover:underline group-hover:underline-offset-4">{q.title}</span>
                   <span className="mt-2 line-clamp-2 text-small text-ink-2">{q.intro || q.excerpt}</span>

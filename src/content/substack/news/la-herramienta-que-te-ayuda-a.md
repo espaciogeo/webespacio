@@ -40,6 +40,8 @@ Bueno: estas semanas estuve en un evento de capacitación laboral al que fui inv
 
 No estaba muy seguro de que pudiera aprender algo nuevo, pero aproveché a ir para “cambiar un poco el aire” y ahí, en el cuaderno de anotaciones que regalaban a todos los asistentes, había una tapa con... un **espiral**.
 
+{{figure:substack:news-22-2|}}
+
 (Obviamente aprendí mucho más de lo que esperaba... Y hasta fuimos invitados a dar charlas!)
 
 La misma forma. **El mismo mensaje: “expansión”, apareciendo donde menos lo esperaba**. Pero que a esta altura, ya no me sorprende, sino que me hace sentir agradecido **de haber aprendido esta hermosa herramienta. Las señales que cuentan los estudiantes.**

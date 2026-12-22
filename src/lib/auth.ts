@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 
-export type Perfil = { id: string; email: string; nombre: string; apellido: string; ultimo_ingreso: string | null; cantidad_ingresos: number };
+export type Perfil = { id: string; email: string; nombre: string; apellido: string; telefono: string | null; pais: string | null; ciudad: string | null; ultimo_ingreso: string | null; cantidad_ingresos: number };
+const CAMPOS = 'id,email,nombre,apellido,telefono,pais,ciudad,ultimo_ingreso,cantidad_ingresos';
 type Estado = { cargando: boolean; session: Session | null; perfil: Perfil | null; roles: string[] };
 
 let estado: Estado = { cargando: true, session: null, perfil: null, roles: [] };
@@ -13,7 +14,7 @@ const set = (p: Partial<Estado>) => { estado = { ...estado, ...p }; subs.forEach
 async function cargar(s: Session | null) {
   if (!s) { set({ cargando: false, session: null, perfil: null, roles: [] }); return; }
   const [{ data: perfil }, { data: roles }] = await Promise.all([
-    supabase.from('perfiles').select('id,email,nombre,apellido,ultimo_ingreso,cantidad_ingresos').eq('id', s.user.id).maybeSingle(),
+    supabase.from('perfiles').select(CAMPOS).eq('id', s.user.id).maybeSingle(),
     supabase.from('usuario_roles').select('rol').eq('perfil_id', s.user.id),
   ]);
   set({ cargando: false, session: s, perfil: (perfil as Perfil | null) ?? null, roles: (roles ?? []).map((r: { rol: string }) => r.rol) });
@@ -44,4 +45,13 @@ export function useAuth() {
   return { ...e, esEquipo, esFormador, salir: () => supabase.auth.signOut() };
 }
 
-export const nombreDe = (p: Perfil | null) => (p ? (p.nombre || p.email.split('@')[0]) : '');
+// Después de guardar cambios en "Mi perfil".
+export async function refrescarPerfil() {
+  if (!estado.perfil) return;
+  const { data } = await supabase.from('perfiles').select(CAMPOS).eq('id', estado.perfil.id).maybeSingle();
+  if (data) set({ perfil: data as Perfil });
+}
+
+// Para saludar: solo el primer nombre de la tabla. Vacío si todavía no está cargado (nunca se inventa desde el email).
+export const primerNombre = (p: Perfil | null) => (p?.nombre ?? '').trim().split(/\s+/)[0] ?? '';
+export const nombreDe = (p: Perfil | null) => (p ? [p.nombre, p.apellido].map((x) => (x ?? '').trim()).filter(Boolean).join(' ') || p.email : '');

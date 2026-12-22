@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navbar } from '../Navbar';
 import { Footer } from '../Footer';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { startLenis } from '../../lib/scroll';
 import { setReady } from '../../lib/ready';
 
 // Estructura común a TODAS las rutas: navbar fija, contenido y footer revelado por debajo (Lucian #236).
 // Se monta una sola vez como ruta de layout del router. La única pieza propia de la home es su loader.
 // sinMenu: páginas tipo carta de venta (sin navbar ni footer, no se puede navegar al resto del sitio).
-export function SiteLayout({ isHome, sinMenu = false }: { isHome: boolean; sinMenu?: boolean }) {
+// Adentro de la plataforma (/academia/) el menú y el pie del sitio desaparecen: la plataforma pone los suyos.
+export function SiteLayout({ isHome, sinMenu: cartaDeVenta = false }: { isHome: boolean; sinMenu?: boolean }) {
+  const sinMenu = /^\/academia(\/|$)/.test(useLocation().pathname) || cartaDeVenta;
   const footer = useRef<HTMLElement>(null);
   const [fh, setFh] = useState(0);
   const [reveal, setReveal] = useState(false);

@@ -115,6 +115,17 @@ async function avisar(datos: Record<string, unknown>): Promise<void> {
   if (!r.ok || !j?.ok) throw new Error(`apps script ${r.status}`);
 }
 
+// El paso 2 de la clase gratuita necesita la versión 4 del Apps Script (solo suma la fila). La versión 3 le mandaría a la
+// persona el mail "Recibimos tu consulta". Sin la palabra secreta, el script no hace nada: solo contesta su versión.
+const VERSION_PERFIL = 4;
+async function scriptAceptaPerfil(): Promise<boolean> {
+  const url = env('APPS_SCRIPT_URL');
+  if (!url) return false;
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', redirect: 'follow' });
+  const j = (await r.json().catch(() => null)) as { version?: number } | null;
+  return Number(j?.version ?? 0) >= VERSION_PERFIL;
+}
+
 async function altaEnKit(email: string, nombre: string, origen: string): Promise<void> {
   const key = env('KIT_API_KEY');
   if (!key) { console.log('[contacto] Kit sin configurar: no se da de alta.'); return; }
@@ -183,9 +194,19 @@ export async function POST(req: Request): Promise<Response> {
     try { await altaEnKit(email, nombre, origen); } catch (err) { console.error('[contacto] Kit falló (quedó guardado igual)', err); }
   }
 
-  // El perfil de la clase gratuita (paso 2 de la landing) solo se guarda en Supabase: la persona ya quedó anotada.
-  // La encuesta de la home también, hasta que estén los mails de resultado en el Apps Script.
-  if (tipo === 'clase-perfil' || tipo === 'encuesta' || tipo === 'lectores') return json(200, { ok: true });
+  // La encuesta de la home y los lectores del libro solo se guardan en Supabase (la encuesta, hasta que estén los
+  // mails de resultado en el Apps Script).
+  if (tipo === 'encuesta' || tipo === 'lectores') return json(200, { ok: true });
+
+  // El perfil de la clase gratuita (paso 2 de la landing) suma una fila en la pestaña "Clase gratuita", sin mails.
+  if (tipo === 'clase-perfil') {
+    let acepta = false;
+    try { acepta = await scriptAceptaPerfil(); } catch (err) { console.error('[contacto] Apps Script no contestó la versión', err); }
+    if (!acepta) {
+      console.log('[contacto] paso 2 de la clase: guardado en Supabase; falta publicar la versión 4 del Apps Script para la planilla.');
+      return json(200, { ok: true });
+    }
+  }
 
   // 7) Planilla + aviso a info@ + mail a la persona. Si falla, ya quedó guardado en Supabase.
   try {

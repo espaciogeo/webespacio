@@ -5,7 +5,7 @@ import postsIndex from '../content/wp/posts-index.json';
 import mediaManifest from '../content/media-manifest.json';
 import newsManifest from '../content/news-manifest.json';
 import { formadoresEquipo } from '../components/FormadoresEquipo';
-import newsIndex from '../content/substack/news-index.json';
+import newsTodos from '../content/substack/news-index.json';
 import newsRedirects from '../content/substack/news-redirects.json';
 import externasManifest from '../content/externas-manifest.json';
 import localManifest from '../content/local-manifest.json';
@@ -16,6 +16,9 @@ import type { MediaRef, RouteData, PostCard, Head, Block, PageData, TocItem, Aut
 const ORIGIN = 'https://espaciodegeometriasagrada.com';
 const pageFiles = import.meta.glob('../content/wp/pages/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 const postMd = import.meta.glob('../content/wp/posts/*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+// Un News con fecha futura se ve en localhost, pero no sale en la web hasta armarla ese día o después.
+const HOY = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
+const newsIndex = (newsTodos as { date: string }[]).filter((n) => import.meta.env.DEV || n.date <= HOY);
 const newsMd = import.meta.glob('../content/substack/news/*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
 const manifest = { ...mediaManifest, ...newsManifest, ...externasManifest } as Record<string, { name: string; w: number; h: number }>;
 const local = localManifest as Record<string, MediaRef>;
@@ -44,7 +47,7 @@ const ytLite = (id: string) =>
   `<div class="yt-lite" data-yt="${id}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><button type="button" aria-label="Reproducir video"><span></span></button></div>`;
 
 /* ---------- entradas: WordPress + News Geométricos de Substack ---------- */
-const NEWS_CAT = { slug: 'news-geometrico', name: 'News Geométrico', description: 'Los News Geométricos de Monique Dumoulin y Pablo Pettinaroli: historias, trazos y la vida del Espacio, numerados del 01 al 26.' };
+const NEWS_CAT = { slug: 'news-geometrico', name: 'News Geométrico', description: 'Los News Geométricos de Monique Dumoulin y Pablo Pettinaroli: historias, trazos y la vida del Espacio, escritos cada semana desde mayo de 2026.' };
 const allCategories = [{ ...NEWS_CAT, count: (newsIndex as any[]).length }, ...site.categories];
 const catName = (slug: string) => allCategories.find((c) => c.slug === slug)?.name ?? slug;
 type Entry = { kind: 'wp' | 'news'; raw: any; number?: number; slug: string; path: string; title: string; date: string; modified: string; excerpt: string; authors: Author[]; categories: string[]; image: string | null; readingMinutes: number; seo: { title: string; description: string }; subtitle?: string; aboutBook?: boolean; substackUrl?: string };
@@ -52,7 +55,7 @@ const entries: Entry[] = [
   ...posts.map((p): Entry => ({ kind: 'wp', raw: p, slug: p.slug, path: p.path, title: p.title, date: p.date, modified: p.modified, excerpt: p.excerpt, authors: [p.author], categories: p.categories, image: p.image, readingMinutes: p.readingMinutes, seo: p.seo })),
   ...(newsIndex as any[]).map((n): Entry => ({ kind: 'news', raw: n, number: n.number, slug: n.slug, path: n.path, title: n.title, date: n.date, modified: n.modified, excerpt: n.excerpt, authors: n.authors, categories: n.categories, image: n.image, readingMinutes: n.readingMinutes, seo: { title: '', description: n.subtitle || n.excerpt }, subtitle: n.subtitle, aboutBook: n.aboutBook, substackUrl: n.substackUrl })),
 ].sort((a, b) => b.date.localeCompare(a.date) || (b.number ?? 0) - (a.number ?? 0));
-const news = entries.filter((e) => e.kind === 'news').sort((a, b) => a.number! - b.number!);
+const news = entries.filter((e) => e.kind === 'news').sort((a, b) => a.date.localeCompare(b.date) || (a.number ?? 0) - (b.number ?? 0));
 const authorsAll: Author[] = [...new Map(entries.flatMap((e) => e.authors).map((a) => [a.slug, a])).values()];
 
 const card = (p: Entry): PostCard => ({
@@ -95,7 +98,7 @@ const CAJAS: Record<string, { kicker: string; titulo: string; texto: string; pre
   },
 };
 // {{formadores:Nombre|Nombre}} en un artículo: tarjetas con foto e info de cada formador, en una fila.
-const IG: Record<string, string> = { 'Marcela Corti': 'https://www.instagram.com/marcelacuario/', 'Patricia Altamir': 'https://www.instagram.com/patrilunaviajera/' };
+const IG: Record<string, string> = { 'Marcela Corti': 'https://www.instagram.com/marcelacuario/', 'Patricia Altamir': 'https://www.instagram.com/patrilunaviajera/', 'Javier Stocco': 'https://www.instagram.com/javierstocco.369/', 'Silvia Gagliesi Lund': 'https://www.instagram.com/amareljuego', 'Graciela Castro': 'https://www.instagram.com/gadla_terapias/', 'Marisa Balducci': 'https://www.instagram.com/marisabalducci/' };
 // Qué hace cada formador: va dentro de su tarjeta, así el artículo cuenta solo la historia.
 const FORM_TXT: Record<string, string> = {
   'Marcela Corti': 'Fue estudiante de la Formación y hoy es Formadora auxiliar en las clases de acompañamiento. Trabaja con una terapia que mueve la energía estancada en el cuerpo por emociones que nos condicionan, para liberar nuestras propias posibilidades.',
@@ -104,7 +107,7 @@ const FORM_TXT: Record<string, string> = {
 const formadoresHtml = (lista: string) => `<div class="form-fila">${lista.split('|').map((n) => n.trim()).filter(Boolean).map((n) => {
   const f = formadoresEquipo.find((x) => x.nombre === n);
   const ini = n.split(' ').slice(0, 2).map((w) => w[0]).join('');
-  return `<div class="form-card">${f?.img ? `<img src="${f.img}" alt="${n}" loading="lazy" width="800" height="1000">` : `<span class="form-ini">${ini}</span>`}<div class="form-txt"><p class="form-nombre">${n}</p>${f?.rol ? `<p class="form-rol">Formadora · ${f.rol}</p>` : ''}${FORM_TXT[n] ? `<p class="form-desc">${FORM_TXT[n]}</p>` : ''}${IG[n] ? `<a class="form-ig" href="${IG[n]}" target="_blank" rel="noopener">Instagram</a>` : ''}</div></div>`;
+  return `<div class="form-card">${f?.img ? `<img src="${f.img}" alt="${n}" loading="lazy" width="800" height="1000">` : `<span class="form-ini">${ini}</span>`}<div class="form-txt"><p class="form-nombre">${n}</p>${f?.rol ? `<p class="form-rol">${n.startsWith('Javier') ? 'Formador' : 'Formadora'} · ${f.rol}</p>` : ''}${FORM_TXT[n] ? `<p class="form-desc">${FORM_TXT[n]}</p>` : ''}${IG[n] ? `<a class="form-ig" href="${IG[n]}" target="_blank" rel="noopener">Instagram</a>` : ''}</div></div>`;
 }).join('')}</div>`;
 const cajaHtml = (k: string) => {
   const c = CAJAS[k.trim()];
@@ -310,7 +313,7 @@ export function routes(): R[] {
         const i = p.kind === 'news' ? news.indexOf(p) : -1;
         return {
           type: 'post',
-          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl, imageTint: p.kind === 'news' ? Boolean(p.raw.imageTint) : undefined, trazo: p.kind === 'news' ? p.raw.trazo : undefined, tema: p.kind === 'news' ? p.raw.tema : undefined, creditosTitulo: p.kind === 'news' ? p.raw.creditosTitulo : undefined, fotos: ((p.raw.fotos as string[] | undefined) ?? []).map((f) => relinkHtml(marked.parseInline(f, { async: false }) as string)) },
+          post: { ...c, html, toc, modified: p.modified, subtitle: p.subtitle, aboutBook: p.aboutBook, substackUrl: p.substackUrl, imageTint: p.kind === 'news' ? Boolean(p.raw.imageTint) : undefined, imageEntera: p.kind === 'news' ? Boolean(p.raw.imageEntera) : undefined, trazo: p.kind === 'news' ? p.raw.trazo : undefined, tema: p.kind === 'news' ? p.raw.tema : undefined, creditosTitulo: p.kind === 'news' ? p.raw.creditosTitulo : undefined, fotos: ((p.raw.fotos as string[] | undefined) ?? []).map((f) => relinkHtml(marked.parseInline(f, { async: false }) as string)) },
           related: [...related, ...fill].map(withIntro),
           prev: i > 0 ? withIntro(news[i - 1]) : null,
           next: i >= 0 && i < news.length - 1 ? withIntro(news[i + 1]) : null,

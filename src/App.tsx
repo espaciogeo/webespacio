@@ -32,9 +32,12 @@ import Lectores from './pages/Lectores';
 import Libro from './pages/Libro';
 import ClaseNueva from './pages/ClaseNueva';
 import TuRecomendacion from './pages/TuRecomendacion';
+import PlataformaCerrada from './pages/PlataformaCerrada';
 
 // La academia (con Supabase) se descarga solo cuando se entra a /ingresar o /academia.
-const AppArea = lazy(() => import('./pages/academia/AppArea'));
+// Cerrada en la web publicada (Pablo, 22/12/2026): en localhost se ve la plataforma; online, solo el aviso. Para abrirla: PLATAFORMA_ABIERTA = true.
+const PLATAFORMA_ABIERTA = false;
+const AppArea = import.meta.env.DEV || PLATAFORMA_ABIERTA ? lazy(() => import('./pages/academia/AppArea')) : PlataformaCerrada;
 
 // Cada HTML prerenderizado trae sus datos; React Router resuelve la ruta y el tipo elige la plantilla.
 function View({ data }: { data: RouteData }) {

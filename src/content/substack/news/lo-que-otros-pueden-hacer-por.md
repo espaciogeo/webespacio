@@ -18,6 +18,8 @@ Hay quienes lo miran y dicen “**esto es muy nuevo**“. Nosotros sabemos que e
 
 **Lo que llega cuando das**
 
+{{figure:substack:news-24-1|Programa de Armonización de Espacios}}
+
 Los cupos de los **Programas de Armonización de Espacios** se completaron. Recibimos decenas de pedidos de personas interesadas en aprender que, por razones de tiempo o por orden de llegada, quedaron afuera.
 
 Y continuamente recibimos mensajes hermosos que nos nutren el alma: **testimonios de personas que aplican esto en sus vidas y nos cuentan cómo las cambia**. Siempre para bien. Siempre para entender procesos.

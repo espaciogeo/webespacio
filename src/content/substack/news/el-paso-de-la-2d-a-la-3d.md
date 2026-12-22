@@ -22,6 +22,8 @@ Los pitagóricos **lo llamaban el número nupcial**, porque **nace de la unión 
 
 Es también el número del ser humano: Percibimos el mundo con cinco sentidos, tenemos cinco dedos en cada mano. **Nuestra propia figura, con la cabeza, los dos brazos y las dos piernas, forma una estrella de cinco puntas.**
 
+{{figure:substack:news-25-1|Pentágono y estrella de cinco puntas. Trazo de Carla Mariani, estudiante}}
+
 Y cuando **trazás un pentágono** y unís sus vértices alternos, aparece esa **estrella**. Si la mirás con atención, cada una de sus partes guarda la proporción áurea, el número **Phi**. Adentro de la estrella hay otro pentágono, y adentro otra estrella, y así hasta el infinito. **Lo que es arriba es abajo.**
 
 Hay algo más. A los **cuatro elementos** (tierra, agua, aire y fuego) la tradición les suma un quinto: el éter, la **quintaesencia**. **Es el espacio que todo lo penetra y todo lo une.** Si pensás en las cuatro direcciones, el quinto punto es el centro. Y ese centro **es el lugar del observador,** el que ve sin ser arrastrado.
@@ -39,6 +41,8 @@ Cuando *construís*, estás en el mundo de la **3D**. El papel se levanta, las c
 El pentágono que trazas en el papel es exactamente **la cara del dodecaedro**, el sólido que **Platón** asoció al *éter*, al universo mismo. Doce pentágonos que se levantan de la hoja y se cierran sobre sí mismos.
 
 **Lo que trazás en 2D, lo construís en 3D.**
+
+{{figure:substack:news-25-2|Estrella Madre. Construcción de Cinthia Sofía Fusario, Formadora certificada}}
 
 Y el trabajo está ahí, en ese pasaje. No en saltearse un paso, sino en recorrer los dos. Nadie construye un sólido sin antes haber aprendido a trazar su cara.
 

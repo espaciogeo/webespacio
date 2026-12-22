@@ -1,0 +1,56 @@
+/* Plataforma de alumnos (/academia/). Se carga solo ahí. Sin líneas divisorias ni fondos grises. */
+.ac-menu { position: sticky; top: 0; z-index: 50; background: #fff; }
+.ac-menu a, .ac-menu button { font-family: var(--font-display); }
+:where(.ac-link) { display: inline-flex; }
+.ac-link { align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none; transition: background-color .2s, color .2s; }
+.ac-link:hover { color: var(--ink); background: rgb(var(--c-ink) / .05); }
+.ac-link.is-aca { color: var(--ink); background: rgb(var(--c-accent) / .22); }
+:where(.ac-icono) { display: grid; }
+.ac-icono { place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); transition: background-color .2s; }
+.ac-icono:hover { background: rgb(var(--c-ink) / .07); }
+.btn.btn-chico { min-height: 44px; padding: 0 20px; font-size: 15px; gap: 8px; }
+
+/* Video: se ve tal cual está configurado en Vimeo, sin fondo propio y con la proporción real del video */
+.ac-video { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.ac-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+
+/* La flor: un círculo por curso, que se traza a medida que se completa */
+.ac-flor circle { fill: none; }
+.ac-flor .g { stroke: var(--pencil); stroke-width: .012; }
+.ac-flor .t { stroke: var(--ink); stroke-width: .02; transition: stroke-dasharray 1.4s var(--ease-out), stroke-width .25s; }
+.ac-flor .on.g { stroke: var(--accent); stroke-width: .03; }
+.ac-flor .on.t { stroke-width: .04; }
+
+/* Texto de las clases */
+.ac-texto { font-size: 18px; line-height: 1.65; color: var(--ink-2); }
+.ac-texto > * + * { margin-top: 1em; }
+.ac-texto strong, .ac-texto b { color: var(--ink); font-weight: 500; }
+.ac-texto a:not(.ac-boton) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ac-texto h1, .ac-texto h2, .ac-texto h3, .ac-texto h4 { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: 22px; line-height: 1.25; }
+.ac-texto ul { list-style: disc; padding-left: 1.3em; }
+.ac-texto ol { list-style: decimal; padding-left: 1.3em; }
+.ac-texto li + li { margin-top: .4em; }
+.ac-texto li::marker { color: var(--accent); }
+.ac-texto img { max-width: 100%; height: auto; border-radius: 16px; }
+.ac-texto table { width: 100%; border-collapse: collapse; }
+.ac-texto td, .ac-texto th { padding: 10px 14px 10px 0; text-align: left; vertical-align: top; }
+.ac-texto .ac-centro, .ac-texto .ac-nota { text-align: center; }
+.ac-texto .ac-nota { font-size: 15px; margin-top: .7em; }
+.ac-texto .ac-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.6em; }
+.ac-texto .ac-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .2s; }
+.ac-texto .ac-boton:hover { background: var(--ink-soft); }
+.ac-texto .ac-video { margin-top: 1.8em; }
+.ac-texto .ac-agenda { display: block; width: 100%; height: 720px; border: 0; }
+.ac-texto .ac-embed { display: block; width: 100%; height: 460px; border: 0; }
+
+/* Cajas por programa */
+.ac-caja { border-radius: 22px; padding: 22px 24px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.ac-caja summary { cursor: pointer; list-style: none; }
+.ac-caja summary::-webkit-details-marker { display: none; }
+.ac-lista { display: grid; gap: 8px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.ac-lista li { position: relative; padding-left: 20px; }
+.ac-lista li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent-dark); }
+.ac-campo { width: 100%; min-height: 52px; border-radius: 16px; padding: 0 18px; font-size: 17px; color: var(--ink); background: #fff; outline: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+textarea.ac-campo { padding: 14px 18px; }
+.ac-campo:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.ac-campo:disabled { color: var(--ink-2); }

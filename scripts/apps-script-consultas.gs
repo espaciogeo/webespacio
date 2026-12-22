@@ -1,6 +1,6 @@
 /**
  * Formularios de la web → planilla "Consultas web" (una pestaña por grupo) + aviso a info@ + mail a la persona.
- * Espacio de Geometría Sagrada · versión 3 · 12/12/2026 (la clase gratuita manda su mail desde acá)
+ * Espacio de Geometría Sagrada · versión 4 · 22/12/2026 (el paso 2 de la clase gratuita también llega a la planilla)
  *
  * PARA ACTUALIZAR (ya instalado):
  *  1. Abrí el proyecto "Consultas web" en script.google.com (con info@).
@@ -15,6 +15,10 @@
 const AVISO_A = 'info@espaciodegeometriasagrada.com';
 const NOMBRE_REMITENTE = 'Espacio de Geometría Sagrada';
 const WEB = 'https://espaciodegeometriasagrada.com';
+// La web pregunta este número antes de mandar el paso 2 de la clase: con la versión 3 le llegaría a la persona un mail equivocado.
+const VERSION = 4;
+// Estos tipos solo suman la fila: sin aviso a info@ ni mail a la persona (ya los recibió al anotarse).
+const SOLO_PLANILLA = ['clase-perfil'];
 const ENCABEZADOS = ['Fecha', 'Origen (desde dónde escribió)', 'Nombre', 'Email', 'Mensaje', 'Otros datos', 'Página', 'Formulario', 'Estado'];
 
 // Pestaña de la planilla según el tipo de formulario.
@@ -23,6 +27,7 @@ const PESTANA = {
   'consulta-programa': 'Consultas',
   'pago': 'Pagos',
   'clase': 'Clase gratuita',
+  'clase-perfil': 'Clase gratuita',
   'postulacion-espacio': 'Postulaciones',
   'postulacion-productor': 'Postulaciones',
   'inscripcion-retiro': 'Retiro Uruguay',
@@ -108,7 +113,7 @@ function doPost(e) {
   const props = PropertiesService.getScriptProperties();
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return respuesta({ ok: false }); }
-  if (!d || !props.getProperty('SECRETO') || d.secreto !== props.getProperty('SECRETO')) return respuesta({ ok: false });
+  if (!d || !props.getProperty('SECRETO') || d.secreto !== props.getProperty('SECRETO')) return respuesta({ ok: false, version: VERSION });
 
   const corto = (v, n) => String(v == null ? '' : v).slice(0, n);
   const tipo = corto(d.tipo, 40) || 'consulta';
@@ -131,6 +136,8 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+
+  if (SOLO_PLANILLA.indexOf(tipo) !== -1) return respuesta({ ok: true });
 
   // 2) Aviso a info@ (el asunto dice qué y desde dónde; "Responder" va directo a la persona)
   const cuerpo = [
