@@ -29,7 +29,7 @@ export const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
 // La Formación: negrita solo en las cifras (pedido de Pablo, 23/10)
 const LISTA_FORMACION = '<ul>'
   + '<li>Compuesta por <strong>11 cursos</strong>.</li>'
-  + '<li>Duración total: <strong>24 meses</strong> de cursada.</li>'
+  + '<li>Duración: <strong>desde 9 meses</strong> de cursada.</li>'
   + '<li>100% online. Las primeras 6 materias se cursan al ritmo del estudiante, siguiendo videos y material de descarga. Las restantes 5 se cursan en vivo y directo, en diferentes horas y días de cursada.</li>'
   + '<li>Clases de acompañamiento el 2.º y 4.º sábado de cada mes, a cargo de formadores del equipo.</li>'
   + '<li>4 pilares: Trazos de Geometría Sagrada, Construcciones en 3D, Medicina de las Formas y Armonización de Espacios.</li>'
@@ -137,7 +137,7 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
           <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Te presentamos la primera Formación Profesional de Geometría Sagrada de habla hispana</h2>
           <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
             <p className="kicker">Facilitada por Geómetras, para todo el mundo</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">La Formación Profesional en Geometría Sagrada está diseñada para que la realices desde la comodidad de tu hogar. Está compuesta por 11 cursos, tiene una duración de 24 meses, y entrega un Certificado Internacional con aval del Espacio de Geometría Sagrada.</p>
+            <p className="mt-4 text-reading leading-relaxed text-ink-2">La Formación Profesional en Geometría Sagrada está diseñada para que la realices desde la comodidad de tu hogar. Está compuesta por 11 cursos, tiene una duración desde 9 meses, y entrega un Certificado Internacional con aval del Espacio de Geometría Sagrada.</p>
           </div>
         </div>
       </section>

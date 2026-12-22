@@ -23,7 +23,7 @@ export default function Home({ latest }: { latest?: PostCard[] }) {
       <Cifras />
       <Testimonios />
       <Cierre />
-      <Equipo />
+      <Equipo boton />
       <Blog posts={latest} />
       <PreguntasFrecuentes />
     </div>

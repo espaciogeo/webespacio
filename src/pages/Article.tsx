@@ -129,7 +129,7 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
               <div className="wrap grid lg:grid-cols-12">
                 <div className="py-10 sm:py-12 lg:col-span-7 lg:py-16 lg:pr-10"><ClaseCard /></div>
                 <div className="relative hidden min-h-[420px] lg:col-span-5 lg:block">
-                  <MediaImgLocal name="home-clase-gratuita" alt="Clase gratuita de Geometría Sagrada en vivo" />
+                  <MediaImgLocal name="clase-trazo" alt="Manos que trazan con compás sobre una hoja" />
                 </div>
               </div>
             </section>

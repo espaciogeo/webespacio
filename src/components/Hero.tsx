@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { FlowerOfLife } from './FlowerOfLife';
-import { hero } from '../content';
+import { hero, propuestasIntro } from '../content';
 import { useReady } from '../lib/ready';
 import { useMedia, useReducedMotionPref } from '../lib/useMedia';
 import { scrollToId } from '../lib/scroll';
@@ -19,14 +19,16 @@ export function Hero() {
 
   const textY = useTransform(scrollYProgress, [0.04, 0.34], ['0%', '-18%']);
   const textO = useTransform(scrollYProgress, [0.04, 0.28], [1, 0]);
-  const geoX = useTransform(scrollYProgress, [0.06, 0.42], desktop ? ['21vw', '0vw'] : ['0vw', '0vw']);
-  const geoY = useTransform(scrollYProgress, [0.06, 0.42], desktop ? ['0svh', '0svh'] : ['-17svh', '0svh']);
-  const geoS = useTransform(scrollYProgress, [0.06, 0.42], desktop ? [1, 0.98] : [1, 1.12]);
+  const geoX = useTransform(scrollYProgress, [0.06, 0.42], desktop ? ['21vw', '-22vw'] : ['0vw', '0vw']);
+  const geoY = useTransform(scrollYProgress, [0.06, 0.42], desktop ? ['0svh', '3svh'] : ['-17svh', '-12svh']);
+  const geoS = useTransform(scrollYProgress, [0.06, 0.42], desktop ? [1, 0.9] : [1, 0.95]);
   const cueO = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
-  const endO = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
+  // El Cubo se arma a la izquierda y a la derecha entra el título de Propuestas (pedido de Pablo, 21/12/2026).
+  const propO = useTransform(scrollYProgress, [0.5, 0.72], [0, 1]);
+  const propY = useTransform(scrollYProgress, [0.5, 0.78], [48, 0]);
 
   return (
-    <section ref={wrap} id="inicio" aria-labelledby="hero-title" className="relative" style={{ height: '170svh' }}>
+    <section ref={wrap} id="inicio" aria-labelledby="hero-title" className="relative" style={{ height: '200svh' }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Geometría */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2"
@@ -69,9 +71,12 @@ export function Hero() {
         <motion.div style={{ opacity: cueO }} className="kicker absolute bottom-5 right-[var(--gutter)] hidden items-center gap-2 lg:flex">
           desliza <ArrowDown size={14} aria-hidden />
         </motion.div>
-        <motion.p style={{ opacity: endO }} className="kicker absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap">
-          de la flor de la vida a los <b>sólidos</b> ↓
-        </motion.p>
+        <motion.div style={{ opacity: propO, y: propY }} className="pointer-events-none absolute inset-x-[var(--gutter)] bottom-[7svh] text-center lg:inset-x-auto lg:bottom-auto lg:left-[53vw] lg:right-[var(--gutter)] lg:top-1/2 lg:text-left">
+          <div className="lg:-translate-y-1/2">
+            <p className="kicker">{propuestasIntro.kicker}</p>
+            <h2 id="propuestas-title" className="h-section mt-3 lg:max-w-[12ch]" style={{ fontSize: 'clamp(32px, 4.8vw, 84px)', lineHeight: 1.02 }}>{propuestasIntro.titulo}</h2>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

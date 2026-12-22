@@ -303,3 +303,8 @@ img, video, canvas, iframe, svg { max-width: 100%; }
 .prose-egs .form-rol { margin-top: 4px !important; font-family: var(--font-mono, ui-monospace); font-size: 12.5px; letter-spacing: .04em; line-height: 1.35; color: var(--ink-2); }
 .prose-egs .form-ig { display: inline-block; margin-top: 12px; font-size: 14.5px; }
 .prose-egs .caja-prod:has(.caja-prod-img--blanco) { border: 2px solid #094372; }
+/* Celular: 12 columnas con separación grande no entran en 390 px y la página se corría de costado (21/12/2026). */
+@media (max-width: 639px) {
+  .grid-cols-12:is(.gap-x-6, .gap-x-8, .gap-x-10, .gap-x-12, .gap-x-14) { column-gap: 0.75rem; }
+  main a.btn { max-width: 100%; white-space: normal; text-align: center; }
+}

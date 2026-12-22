@@ -11,7 +11,8 @@
 // La URL de Supabase se toma de VITE_SUPABASE_URL (ya está cargada).
 
 import { createHash } from 'node:crypto';
-import { PROXIMA_CLASE_GRATUITA } from '../src/content/formularios';
+// La extensión .js es obligatoria: en Vercel, sin ella, la función se cae (FUNCTION_INVOCATION_FAILED). 21/12/2026
+import { PROXIMA_CLASE_GRATUITA } from '../src/content/formularios.js';
 
 const LIMITE_POR_HORA = 2;          // envíos por hora por conexión o por email
 const TIEMPO_MINIMO_MS = 3000;      // un humano tarda más de 3 s en completar el formulario
@@ -21,7 +22,7 @@ const MAX = { nombre: 120, email: 160, origen: 160, mensaje: 4000, campo: 600, c
 const TURNSTILE_SECRET_PRUEBA = '1x0000000000000000000000000000000AA';
 
 type Campo = { etiqueta: string; valor: string };
-const TIPOS = ['consulta', 'consulta-programa', 'pago', 'clase', 'clase-perfil', 'postulacion-espacio', 'postulacion-productor', 'inscripcion-retiro', 'club'] as const;
+const TIPOS = ['consulta', 'consulta-programa', 'pago', 'clase', 'clase-perfil', 'postulacion-espacio', 'postulacion-productor', 'inscripcion-retiro', 'club', 'encuesta', 'lectores'] as const;
 const PROGRAMAS = ['formacion-profesional', 'especializacion-en-terapias', 'armonizacion-de-espacios'] as const;
 // Kit (plan gratis, API v4): la clase gratuita da de alta a la persona en el formulario de Kit "Clase gratuita"
 // (sin mail de confirmación de Kit). El mail con la fecha lo manda el Apps Script desde info@. Clave: KIT_API_KEY.
@@ -183,7 +184,8 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // El perfil de la clase gratuita (paso 2 de la landing) solo se guarda en Supabase: la persona ya quedó anotada.
-  if (tipo === 'clase-perfil') return json(200, { ok: true });
+  // La encuesta de la home también, hasta que estén los mails de resultado en el Apps Script.
+  if (tipo === 'clase-perfil' || tipo === 'encuesta' || tipo === 'lectores') return json(200, { ok: true });
 
   // 7) Planilla + aviso a info@ + mail a la persona. Si falla, ya quedó guardado en Supabase.
   try {

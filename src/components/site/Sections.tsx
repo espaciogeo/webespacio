@@ -83,7 +83,7 @@ function Piece({ g, dark }: { g: Group; dark?: boolean }) {
     case 'calculator': return <Calculator />;
     case 'map': return <iframe src={g.src} title="Mapa" loading="lazy" className="aspect-[16/10] w-full rounded-[18px] border-0" referrerPolicy="no-referrer-when-downgrade" />;
     case 'form': return <div className={`rounded-[24px] p-6 sm:p-8 ${dark ? 'bg-ink' : 'bg-[var(--paper-2)]'}`}><WpForm {...g} dark={dark} /></div>;
-    case 'accordion': return <Accordion items={g.items} />;
+    case 'accordion': return <Accordion items={g.items} pagina="texto" />;
     case 'list':
       return (
         <ul className="grid gap-3">

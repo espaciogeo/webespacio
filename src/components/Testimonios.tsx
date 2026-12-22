@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { testimonios } from '../content';
 import { useMedia } from '../lib/useMedia';
 
-function Quote({ t, dup }: { t: (typeof testimonios.lista)[number]; dup?: boolean }) {
+function Quote({ t, dup, azul }: { t: (typeof testimonios.lista)[number]; dup?: boolean; azul?: boolean }) {
   const [pre, post] = t.texto.split(t.marca);
   return (
-    <figure className="u207-cd m-0 rounded-[18px] bg-paper p-5 shadow-[inset_0_0_0_1px_var(--ux-line)]" aria-hidden={dup || undefined}>
-      <blockquote className="m-0 text-[18px] leading-relaxed text-ink-2">“{pre}<mark>{t.marca}</mark>{post}”</blockquote>
+    <figure className={`u207-cd m-0 rounded-[18px] p-5 ${azul ? 'u207-azul bg-[#094372]' : 'bg-paper shadow-[inset_0_0_0_1px_var(--ux-line)]'}`} aria-hidden={dup || undefined}>
+      <blockquote className={`m-0 text-[18px] leading-relaxed ${azul ? 'text-paper/85' : 'text-ink-2'}`}>“{pre}<mark>{t.marca}</mark>{post}”</blockquote>
       <figcaption className="mt-4 flex items-center gap-3">
-        <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-ink text-[14px] font-bold text-paper" aria-hidden="true">{t.nombre.replace('Ma. ', '').charAt(0)}</span>
-        <span><b className="block text-[16px] text-ink">{t.nombre}</b><small className="mono block text-[13px] text-ink-3">{t.lugar}</small></span>
+        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full text-[14px] font-bold ${azul ? 'bg-paper text-ink' : 'bg-ink text-paper'}`} aria-hidden="true">{t.nombre.replace('Ma. ', '').charAt(0)}</span>
+        <span><b className={`block text-[16px] ${azul ? 'text-paper' : 'text-ink'}`}>{t.nombre}</b><small className={`mono block text-[13px] ${azul ? 'text-paper/70' : 'text-ink-3'}`}>{t.lugar}</small></span>
       </figcaption>
     </figure>
   );
@@ -44,8 +44,8 @@ export function Testimonios() {
               <div key={c} className="u207-co"
                 onFocus={(e) => e.currentTarget.classList.add('is-hold')} onBlur={(e) => e.currentTarget.classList.remove('is-hold')}>
                 <div className="u207-tr" style={{ ['--t' as string]: c ? '58s' : '50s', ['--dir' as string]: c ? 'reverse' : 'normal' }}>
-                  {col.map((t) => <Quote key={t.nombre} t={t} />)}
-                  {!rm && col.map((t) => <Quote key={`d-${t.nombre}`} t={t} dup />)}
+                  {col.map((t, i) => <Quote key={t.nombre} t={t} azul={(i + c) % 2 === 1} />)}
+                  {!rm && col.map((t, i) => <Quote key={`d-${t.nombre}`} t={t} azul={(i + c) % 2 === 1} dup />)}
                 </div>
               </div>
             ))}

@@ -10,7 +10,7 @@ const ORIGIN = 'https://espaciodegeometriasagrada.com';
 // WordPress tiene que quedar accesible en este origen (configurable).
 const LEGACY = process.env.LEGACY_ORIGIN || 'https://wp.espaciodegeometriasagrada.com';
 
-const { routes, render, notFoundData, movedRedirects, subdomainRedirects } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
+const { routes, render, notFoundData, movedRedirects, subdomainRedirects, libroLocal } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -80,6 +80,8 @@ const vercel = {
   trailingSlash: true,
   cleanUrls: false,
   redirects: [
+    // Zona de lectores del libro: se queda en su subdominio (destino sin dominio). Con y sin barra final.
+    ...libroLocal.reglas.flatMap(([de, a]) => (de === '/' ? ['/'] : [de, `${de}/`]).map((source) => ({ source, has: [{ type: 'host', value: libroLocal.host }], destination: a, permanent: false }))),
     ...hostRules.map((r) => ({ source: r.source, has: [{ type: 'host', value: r.host }], destination: r.destination, permanent: true })),
     ...redirects.map(([source, destination]) => ({ source, destination, permanent: true })),
   ],

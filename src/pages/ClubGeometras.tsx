@@ -89,6 +89,7 @@ const ITEMS_CLASE = [
   <>Si te gusta, seguís con el mensual o el anual</>,
 ];
 
+// OJO: estos links los usa solo la carta; la página normal va al checkout.
 // Links de pago confirmados por Pablo (Brújula, 04/12/2026): ARS → Mercado Pago, USD → Stripe.
 const PRECIOS = {
   ARS: [
@@ -248,9 +249,12 @@ function ItemMas({ children }: { children: ReactNode }) {
   return <li className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 border-ink text-ink"><Plus size={14} aria-hidden /></span><span>{children}</span></li>;
 }
 
-export default function ClubGeometras(_: { page?: PageData }) {
+// Checkout propio (21/12/2026). La carta (/club-de-geometras/carta/) sigue con los links de pago directos: Pablo la dejó como está.
+const PRODUCTO_POR_PLAN = ['club-clase', 'club-geometras', 'club-anual'];
+
+export default function ClubGeometras({ carta = false }: { page?: PageData; carta?: boolean }) {
   const [moneda, setMoneda] = useState<'ARS' | 'USD'>('ARS');
-  const planes = PRECIOS[moneda];
+  const planes = PRECIOS[moneda].map((pl, i) => (carta ? pl : { ...pl, href: `/checkout/?p=${PRODUCTO_POR_PLAN[i]}&r=${moneda === 'ARS' ? 'ar' : 'usd'}` }));
   return (
     <>
       {/* 1 · Inicio */}
@@ -261,12 +265,11 @@ export default function ClubGeometras(_: { page?: PageData }) {
             <h1 className="display mt-5" style={{ fontSize: 'var(--fs-article)', lineHeight: 1.02 }}>La <i>Geometría Sagrada</i> te devuelve<br />a tu <i>centro</i>.</h1>
             <p className="mt-4 text-reading italic text-ink-2">Y desde tu centro, todo se ordena.</p>
             <p className="mt-6 font-bold text-[#094372]">Desde $57.000 / USD 57 por mes, con La Travesía de regalo</p>
-            <p className="font-bold text-[#094372]">Hasta el domingo 20/12</p>
             <a href={CTA} className="btn btn-primary mt-4 inline-flex">Quiero volver a mi centro <ArrowRight size={18} aria-hidden /></a>
           </div>
           <div className="col-span-12 flex flex-col items-center text-center lg:col-span-5">
             <div className={`aspect-video w-full ${FOTO}`}>Video de venta, de 5 a 7 minutos (pendiente). Miniatura: Monique con el compás, texto "Por qué todo empieza en el centro".</div>
-            <p className="mt-6 text-small text-ink-3">Pioneros desde 2014 en enseñar Geometría Sagrada online en español · Más de 5.000 estudiantes en más de 30 países · Más de 30 formadores certificados · Autores del libro Geometría Sagrada, #1 en ventas en España</p>
+            <p className="mt-6 text-small text-ink-3">Pioneros desde 2014 en enseñar Geometría Sagrada online en español · Más de 10.000 estudiantes en más de 30 países · Más de 30 formadores certificados · Autores del libro Geometría Sagrada, #1 en ventas en España</p>
           </div>
         </div>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
@@ -424,7 +427,7 @@ export default function ClubGeometras(_: { page?: PageData }) {
           <p className="mt-4 text-reading leading-relaxed text-ink-2">En ese momento casi no había voces que la enseñaran en español, así que decidimos empezar a enseñarla online, con orden, profundidad y fundamento. Pasamos de una mesa chiquita a una mesa virtual in-phi-nita, donde hoy trazan personas de más de 30 países.</p>
           <p className="mt-4 text-reading leading-relaxed text-ink-2">Hoy, junto a <b className="italic text-ink">Pablo</b> Pettinaroli, diseñador multimedial y autor del podcast "Manual para Sobrevivientes", seguimos llevando la Geometría Sagrada cada vez a más personas.</p>
           <ul className={lista}>
-            <Item>Más de <b className="text-ink">5.000 estudiantes</b> en más de <b className="text-ink">30 países</b></Item>
+            <Item>Más de <b className="text-ink">10.000 estudiantes</b> en más de <b className="text-ink">30 países</b></Item>
             <Item>Más de <b className="text-ink">30 formadores certificados</b></Item>
             <Item>El libro <i>Geometría Sagrada. Un camino de redescubrimiento personal</i>, <b className="text-ink">#1 en ventas en España</b></Item>
           </ul>
@@ -481,10 +484,10 @@ export default function ClubGeometras(_: { page?: PageData }) {
         <div className="col-span-12 lg:col-span-5">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Inscribite hoy, comenzá cuando quieras.</h2>
           <p className="mt-6 text-reading leading-relaxed text-ink-2">Con el anual asegurás hoy este precio y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">La inscripción por miembro fundador cierra el domingo 20/12 a las 23:59.</b> Después, el precio sube y estos bonos ya no están.</p>
+          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">Esta es la inscripción por miembro fundador.</b> Cuando cierre, el precio sube y estos bonos ya no están.</p>
         </div>
         <div className="col-span-12 text-reading leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">
-          <p className="font-display font-bold leading-tight text-ink" style={{ fontSize: 'calc(var(--fs-h2) * 0.6)' }}><b className="italic">Además, si entrás antes del 20/12, tenés estos bonos:</b></p>
+          <p className="font-display font-bold leading-tight text-ink" style={{ fontSize: 'calc(var(--fs-h2) * 0.6)' }}><b className="italic">Además, si entrás como miembro fundador, tenés estos bonos:</b></p>
           <ul className="mt-4 grid gap-4">
             <ItemMas><b className="italic">Los 6 cursos de nuestra formación, adentro del Club.</b> Es la única vez que vas a poder acceder a ellos desde el Club.</ItemMas>
             <ItemMas><b className="italic">La Travesía: 4 encuentros en vivo con Pablo por Zoom</b>, los miércoles a las 19:30 (hora Argentina). Son encuentros extra para cerrar el 2026 y empezar el 2027 usando la Geometría Sagrada para proyectar tu año con intención: qué querés dejar atrás, qué querés construir y cómo darle forma. Quedan grabados.</ItemMas>
@@ -532,7 +535,7 @@ export default function ClubGeometras(_: { page?: PageData }) {
       {/* 16 · Preguntas frecuentes (mismo estilo que la home) */}
       <section aria-labelledby="club-faq" className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[14svh]">
         <h2 id="club-faq" className="h-section col-span-12 lg:col-span-4" style={{ fontSize: 'clamp(29px, calc(6.4vw - 11px), 93px)' }}>Preguntas frecuentes</h2>
-        <div className="col-span-12 lg:col-span-8"><Accordion items={FAQ} /></div>
+        <div className="col-span-12 lg:col-span-8"><Accordion items={FAQ} pagina="club" /></div>
       </section>
 
       {/* 17 · Cierre */}
@@ -542,7 +545,6 @@ export default function ClubGeometras(_: { page?: PageData }) {
           <p className="mt-6 max-w-[60ch] text-reading leading-relaxed text-ink-2">Podés seguir buscando afuera la próxima propuesta. O podés apoyar la punta del compás en el centro del papel y empezar por vos.</p>
           <p className="mt-4 font-display text-reading font-bold text-ink">Los jueves te esperamos con Monique.</p>
           <a href={CTA} className="btn btn-primary mt-8 inline-flex">Quiero volver a mi centro <ArrowRight size={18} aria-hidden /></a>
-          <p className="mt-4 text-small text-ink-3">Inscripción hasta el domingo 20/12 a las 23:59.</p>
         </div>
         <div className="col-span-12 lg:col-span-5">
           <div className="aspect-square w-full"><Torbellino /></div>

@@ -13,6 +13,8 @@ export type TipoFormulario =
   | 'postulacion-espacio'   // Postulá tu espacio
   | 'postulacion-productor' // Productores
   | 'inscripcion-retiro'    // Retiro de Uruguay, después de pagar
+  | 'lectores'              // Entrada a la zona de lectores del libro (/lectores/): solo Supabase, sin mail
+  | 'encuesta'              // "¿No sabés por dónde empezar?" (home): por ahora solo Supabase, sin mail
   | 'club';                 // Alta al Club de Geómetras, después de comprar
 
 export type Programa = 'formacion-profesional' | 'especializacion-en-terapias' | 'armonizacion-de-espacios';
@@ -43,6 +45,8 @@ export function paginaDespues(tipo: TipoFormulario, programa?: Programa | null):
     case 'postulacion-espacio': case 'postulacion-productor': return `${GRACIAS}?tipo=postulacion`;
     case 'inscripcion-retiro': return `${GRACIAS}?tipo=retiro`;
     case 'club': return `${GRACIAS}?tipo=club`;
+    case 'lectores': return '/lectores/bienvenida/';
+    case 'encuesta': return '/tu-recomendacion/';
     case 'pago': return null; // se queda en la página con el mensaje
   }
 }
@@ -59,18 +63,18 @@ export const MENSAJE_EN_PAGINA: Partial<Record<TipoFormulario, { titulo: string;
 // fecha: AAAA-MM-DD · hora: hora de Argentina (ej. '11:00') · titulo: el tema de la clase.
 // Si fecha está vacía se muestra "Muy pronto te avisamos la fecha".
 export const PROXIMA_CLASE_GRATUITA = {
-  fecha: '2026-12-19',
+  fecha: '2027-01-09', // Pablo, 21/12/2026
   hora: '12:00',
-  titulo: 'Todo empieza en el centro',
-  subtitulo: 'Trazá tu primera Flor de la Vida',
+  titulo: 'Tu trazo para el 2027', // Pablo, 21/12/2026
+  subtitulo: 'Trazá con una intención para tu año',
   // Foto de la portada de la landing (nombre en public/img, ver img-manifest). Se cambia cada mes.
-  foto: 'home-clase-gratuita',
-  // "Qué vas a aprender": de 3 a 5 cajitas. PROVISORIO: lo confirma Top Of One con la presentación de la clase.
+  foto: 'clase-trazo',
+  // "Qué vas a aprender": de 3 a 5 cajitas. El tema lo eligió Pablo; estos textos los confirma Top Of One con la presentación de la clase.
   aprende: [
-    { t: 'Encontrar el centro', d: 'El punto de partida de toda forma, en el papel y en tu vida.' },
-    { t: 'Trazar paso a paso', d: 'Tu primera Flor de la Vida con compás, regla y lápiz.' },
-    { t: 'Leer la forma', d: 'Qué significa cada círculo y por qué aparece en tantas culturas.' },
-    { t: 'Llevarla a tu día', d: 'Cómo usar lo que trazaste en tu casa y en tu rutina.' },
+    { t: 'Elegir tu intención', d: 'Qué querés para tu 2027. Es el centro desde donde nace tu trazo.' },
+    { t: 'Trazar paso a paso', d: 'Tu trazo del año, con compás, regla y lápiz. No hace falta saber dibujar.' },
+    { t: 'Leer tu trazo', d: 'Qué significa la forma que trazaste y qué te muestra de vos.' },
+    { t: 'Llevarlo a tu año', d: 'Dónde ponerlo en tu casa y cómo volver a él durante el 2027.' },
     { t: 'Trazar en comunidad', d: 'En vivo, con personas de todo el mundo trazando al mismo tiempo.' },
   ],
 };

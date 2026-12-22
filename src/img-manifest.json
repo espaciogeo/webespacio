@@ -150,5 +150,101 @@
   "fp-formacion-continua": {
     "w": 1586,
     "h": 992
+  },
+  "taller-solidos": {
+    "w": 1600,
+    "h": 1203
+  },
+  "taller-pintura": {
+    "w": 1600,
+    "h": 2405
+  },
+  "taller-monique": {
+    "w": 1600,
+    "h": 1323
+  },
+  "taller-octaedros": {
+    "w": 1600,
+    "h": 1203
+  },
+  "libro-presentacion": {
+    "w": 1600,
+    "h": 1973
+  },
+  "qh-geo": {
+    "w": 1066,
+    "h": 800
+  },
+  "qh-metria": {
+    "w": 1422,
+    "h": 1066
+  },
+  "qh-sagrada": {
+    "w": 600,
+    "h": 450
+  },
+  "qh-arte-vitruvio": {
+    "w": 355,
+    "h": 355
+  },
+  "qh-arte-mona-lisa": {
+    "w": 800,
+    "h": 800
+  },
+  "qh-arte-disco": {
+    "w": 800,
+    "h": 800
+  },
+  "qh-arte-roseton": {
+    "w": 600,
+    "h": 600
+  },
+  "qh-arte-cupula": {
+    "w": 600,
+    "h": 600
+  },
+  "qh-arte-piramide": {
+    "w": 900,
+    "h": 900
+  },
+  "comunidad-brazos": {
+    "w": 426,
+    "h": 532
+  },
+  "comunidad-grupo": {
+    "w": 426,
+    "h": 532
+  },
+  "qh-adn-dorado": {
+    "w": 1200,
+    "h": 1600
+  },
+  "clase-trazo": {
+    "w": 1280,
+    "h": 800
+  },
+  "clase-cierre": {
+    "w": 1600,
+    "h": 900
+  },
+  "lectores-plantillas": {
+    "w": 1600,
+    "h": 566
+  },
+  "equipo-spoto": {
+    "w": 800,
+    "h": 800
+  },
+  "equipo-iacovone": {
+    "w": 800,
+    "h": 800
+  },
+  "equipo-delfondo": {
+    "w": 800,
+    "h": 288
+  },
+  "lectores-comunidad": {
+    "w": 1080,
+    "h": 1080
   }
 }

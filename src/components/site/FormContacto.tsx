@@ -78,7 +78,7 @@ function nombreDesdeRuta(path: string): string {
 const PALABRA: Record<TipoFormulario, string> = {
   consulta: 'Contacto', 'consulta-programa': 'Contacto', pago: 'Pago confirmado', clase: 'Clase gratuita', 'clase-perfil': 'Clase gratuita',
   'postulacion-espacio': 'Postulación de espacio', 'postulacion-productor': 'Postulación de productor',
-  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club',
+  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club', encuesta: 'Encuesta', lectores: 'Zona de lectores',
 };
 // "Contacto desde Formación profesional", "Clase gratuita desde Inicio", "Contacto desde Contacto · Problema con ebooks (venía de: Ebooks)"…
 export function armarOrigen(tipo: TipoFormulario, asunto = ''): string {
@@ -116,7 +116,7 @@ export async function enviarFormulario(d: Envio): Promise<'ok' | 'limite' | 'ver
   }
 }
 
-export function FormContacto({ name, fields, submit, dark = false, tipo: tipoProp, programa: programaProp }: { name?: string; fields: Field[]; submit?: string; dark?: boolean; tipo?: TipoFormulario; programa?: Programa }) {
+export function FormContacto({ name, fields, submit, dark = false, tipo: tipoProp, programa: programaProp, gracias }: { gracias?: { titulo: string; texto: string }; name?: string; fields: Field[]; submit?: string; dark?: boolean; tipo?: TipoFormulario; programa?: Programa }) {
   const uid = useId();
   const [state, setState] = useState<'idle' | 'busy' | 'error' | 'limite' | 'verificacion' | 'ok'>('idle');
   const [asunto, setAsunto] = useState('');
@@ -165,7 +165,7 @@ export function FormContacto({ name, fields, submit, dark = false, tipo: tipoPro
 
   if (state === 'ok') {
     const { tipo } = resolver();
-    const m = MENSAJE_EN_PAGINA[tipo] ?? { titulo: 'Recibimos tus datos', texto: 'Te escribimos a la brevedad.' };
+    const m = gracias ?? MENSAJE_EN_PAGINA[tipo] ?? { titulo: 'Recibimos tus datos', texto: 'Te escribimos a la brevedad.' };
     return (
       <div role="status" className={`grid gap-3 ${dark ? 'text-paper' : 'text-ink'}`}>
         <p className="text-[24px] font-semibold leading-snug">{m.titulo}</p>

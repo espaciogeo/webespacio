@@ -46,7 +46,7 @@ Y el trabajo está ahí, en ese pasaje. No en saltearse un paso, sino en recorre
 
 Con el Espacio nos está pasando lo mismo.
 
-Durante doce años construimos todo a través de una **pantalla**. Y no fue un plan B: fue lo que hizo posible todo. **Gracias al online, este conocimiento llegó a más de 30 países, a más de 5000 estudiantes y a más de 120 Formadores Certificados.** Personas que nunca habrían podido viajar a Buenos Aires hoy trazan, construyen y acompañan a otros desde su casa.
+Durante doce años construimos todo a través de una **pantalla**. Y no fue un plan B: fue lo que hizo posible todo. **Gracias al online, este conocimiento llegó a más de 30 países, a más de 10.000 estudiantes y a más de 120 Formadores Certificados.** Personas que nunca habrían podido viajar a Buenos Aires hoy trazan, construyen y acompañan a otros desde su casa.
 
 Eso sigue siendo el corazón del Espacio, y lo va a seguir siendo. **Es el trazo sobre el que se sostiene todo lo demás.**
 

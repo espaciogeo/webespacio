@@ -9,7 +9,7 @@ import { MaskTitle } from '../components/site/Bits';
 import { AGENDA, type Programa } from '../content/formularios';
 
 // Número de WhatsApp del Espacio, solo dígitos con código de país (ej.: 5491112345678). PENDIENTE: Pablo lo pasa.
-export const WHATSAPP_NUMERO = '';
+export const WHATSAPP_NUMERO = '5491154602756';
 const WHATSAPP_TEXTO = 'Hola, les escribí desde el formulario de la web.';
 
 const TEXTOS: Record<string, { kicker: string; titulo: string; texto: string }> = {

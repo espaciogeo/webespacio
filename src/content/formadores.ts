@@ -4,7 +4,7 @@ export type Formador = { nombre: string; ciudad: string; pais: string };
 
 export const codigosPais: Record<string, string> = {
   Argentina: 'ar', Colombia: 'co', España: 'es', México: 'mx', Perú: 'pe', Chile: 'cl', Bolivia: 'bo', Venezuela: 've',
-  Brasil: 'br', Italia: 'it', Alemania: 'de', EEUU: 'us', Panamá: 'pa', 'Costa Rica': 'cr', Andorra: 'ad',
+  Brasil: 'br', Italia: 'it', Alemania: 'de', EEUU: 'us', Panamá: 'pa', 'Costa Rica': 'cr', Andorra: 'ad', Uruguay: 'uy', Ecuador: 'ec', Paraguay: 'py',
 };
 
 const f = (nombre: string, ciudad: string, pais: string): Formador => ({ nombre, ciudad, pais });
@@ -129,4 +129,49 @@ export const formadores: Formador[] = [
   f('María de los Angeles Fong Rodríguez', 'Panamá', 'Panamá'),
   f('Yosymar Vasquez Semprun', 'La Guácima', 'Costa Rica'),
   f('Rafael Moreno Alcalde', 'Escaldes-Engordany', 'Andorra'),
+  // Sumados el 21/12/2026 desde Salesforce (Formación Certificada). 'Exterior': falta el país.
+  f('Alejandra Capriglione', 'CABA', 'Argentina'),
+  f('Laura Rodriguez', 'Buenos Aires', 'Argentina'),
+  f('María Alejandra Palau', 'La Plata', 'Argentina'),
+  f('Mónica Fernández', 'Tandil', 'Argentina'),
+  f('Natalia Robles', 'Mercedes', 'Argentina'),
+  f('Pablo Pettinaroli', '', 'Argentina'),
+  f('Rolando Milman', 'Concordia, Entre Ríos', 'Argentina'),
+  f('Ruth Mazzucco', 'Córdoba', 'Argentina'),
+  f('Maria Adela Hidalgo Ciro', 'Medellín', 'Colombia'),
+  f('Laura Cobo Morales', 'Pedrezuela, Madrid', 'España'),
+  f('Leticia Cabrera Tapia', '', 'México'),
+  f('Verónica Segura Cristóbal', 'Huitzilac, Morelos', 'México'),
+  f('Carmen Olivia Nexans', '', 'EEUU'),
+  f('Laura Cardona Bonilla', 'Sunrise', 'EEUU'),
+  f('María José Pintos', 'Montevideo', 'Uruguay'),
+  f('Paulina Abre', 'Treinta y Tres', 'Uruguay'),
+  f('Evelyn Patricia Vasco Ramon', 'Quito', 'Ecuador'),
+  f('Ilka Schneider', '', 'Paraguay'),
+  f('Adoración Hernández Perdomo', '', 'Exterior'),
+  f('Astrid Milena Garcia Muñoz', '', 'Exterior'),
+  f('Francisca Jimenez', '', 'Exterior'),
+  f('Lourdes Burdiel Álvaro', '', 'Exterior'),
+];
+
+// Egresados de las especializaciones, de Salesforce (21/12/2026): contactos con fecha en «Avanzado Esp Medicina»
+// (Avanzado_Esp_Medicina__c) y en «Avanzado Esp Armonizacion» (Avanzado_Esp_Armonizacion__c).
+// Para sumar a alguien: f('Nombre Apellido', 'Ciudad', 'País'). Sin país cargado en Salesforce: 'Exterior'.
+export const terapeutas: Formador[] = [
+  f('Ana Lucia Salas Lopez', '', 'Exterior'),
+  f('Claudia Inés Rodríguez', 'Concepción del Uruguay', 'Argentina'),
+  f('Claudia Lucrecia Díaz', '', 'Exterior'),
+  f('Estela Campoy', 'CABA', 'Argentina'),
+  f('Isabel Cristina Gonzalez', '', 'Argentina'),
+  f('Laura Patricia López Galarza', '', 'España'),
+  f('Mardia Niria Vindiola Valenzuela', '', 'Exterior'),
+  f('Maria Cristina Herrerias Daza', '', 'Exterior'),
+  f('Mariel Hilda Pinelli', 'Monte Grande', 'Argentina'),
+  f('Marta Masip', '', 'España'),
+  f('Matilde Iskandarani', '', 'Exterior'),
+  f('Natalia Ivana Sanchez', 'Córdoba', 'Argentina'),
+  f('Nelda Hines', '', 'EEUU'),
+];
+export const armonizadores: Formador[] = [
+  f('Maria Contardo Hederra', 'Santiago', 'Chile'),
 ];

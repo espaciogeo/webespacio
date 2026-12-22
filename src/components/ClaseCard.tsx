@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { clase } from '../content';
 import { armarOrigen, enviarFormulario, useAntiSpam } from './site/FormContacto';
 import { GRACIAS_CLASE } from '../content/formularios';
+import { momento } from './site/ProximaClase';
 
 const GLYPHS = [
   '<circle cx="11" cy="11" r="6.5"/>',
@@ -53,6 +54,7 @@ export function ClaseCard() {
 
     // Contador con dígitos que ruedan (ported de #210)
     const cells: { el: HTMLSpanElement; ch: string }[] = [];
+    num.current?.querySelectorAll('.u210-dg').forEach((n) => n.remove());
     const draw = (v: number) => {
       const str = v.toLocaleString('es-AR');
       const n = num.current!;
@@ -96,18 +98,34 @@ export function ClaseCard() {
     anti.reiniciar();
   };
 
+  const NEGRITA = 'compartir y multiplicar';
+  const [antes, despues] = clase.texto.split(NEGRITA);
+  // Fecha de la próxima clase (se cambia en content/formularios.ts)
+  const d = momento();
+  const parte = (o: Intl.DateTimeFormatOptions) => d?.toLocaleDateString('es-AR', { ...o, timeZone: 'America/Argentina/Buenos_Aires' });
+
   return (
     <div ref={root} className="ux u210 flex h-full flex-col">
       <span className="u210-tg mono text-[13px] uppercase tracking-[0.08em] text-paper/80"><i aria-hidden="true" />{clase.tag}</span>
-      <h3 className="mt-4 font-bold tracking-[-0.04em] text-paper" style={{ fontSize: 'clamp(34px, 4.2vw, 68px)', lineHeight: 0.95 }}>{clase.titulo}</h3>
-      <p className="mt-4 max-w-[46ch] text-[18px] leading-relaxed text-paper/75">{clase.texto}</p>
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:flex-nowrap">
+        <div>
+          <h3 className="font-bold tracking-[-0.04em] text-paper" style={{ fontSize: 'clamp(32px, 3.4vw, 54px)', lineHeight: 0.98 }}>{clase.titulo}</h3>
+          <p className="mt-4 max-w-[48ch] text-[18px] leading-relaxed text-paper/75">{antes}<b className="font-semibold text-paper">{NEGRITA}</b>{despues}</p>
+        </div>
+        {d && (
+          <p className="flex-none rounded-[16px] bg-paper/10 px-4 py-3 text-paper sm:mt-1">
+            <span className="block text-[13px] text-paper/70">Próxima clase</span>
+            <b className="block whitespace-nowrap font-display text-[19px] font-semibold leading-tight">{parte({ day: 'numeric' })} de {parte({ month: 'long' })}</b>
+          </p>
+        )}
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
         <div ref={st} className="u210-st" aria-hidden="true" />
         <p className="text-[17px] text-paper/75 sm:text-[16px]"><b ref={num} className="inline-flex font-display font-bold text-paper" style={{ fontVariantNumeric: 'tabular-nums' }} aria-label="100.000">+</b> {clase.comunidadLabel}</p>
       </div>
 
-      <form onSubmit={submit} className="mt-auto grid gap-3 pt-6 sm:grid-cols-[1fr_1fr_auto]" aria-label="Inscripción a la clase gratuita">
+      <form onSubmit={submit} className="mt-auto grid gap-3 pt-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" aria-label="Inscripción a la clase gratuita">
         <label className="sr-only" htmlFor="cg-name">Nombre</label>
         <input id="cg-name" name="name" required autoComplete="given-name" placeholder="Nombre" disabled={state === 'done'}
           className="h-14 rounded-full border-0 bg-paper/10 px-5 text-[17px] text-paper placeholder:text-paper/50 outline-none ring-1 ring-paper/20 focus:ring-2 focus:ring-[var(--ochre)]" />

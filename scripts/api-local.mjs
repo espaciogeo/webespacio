@@ -1,8 +1,9 @@
 // En localhost (npm run dev) atiende /api/* con los mismos archivos que usa Vercel (carpeta api/).
+// /api/pagar sin claves no cobra: devuelve un recorrido de prueba (ver api/pagar.ts).
 // Sin claves cargadas usa la verificación de prueba de Cloudflare y no guarda en Supabase ni manda mails.
 import { loadEnv } from 'vite';
 
-const RUTAS = { '/api/contacto': '/api/contacto.ts', '/api/ultima-clase': '/api/ultima-clase.ts' };
+const RUTAS = { '/api/contacto': '/api/contacto.ts', '/api/pagar': '/api/pagar.ts', '/api/ultima-clase': '/api/ultima-clase.ts' };
 
 /** @returns {import('vite').Plugin} */
 export function apiLocal() {
@@ -22,7 +23,7 @@ export function apiLocal() {
             const headers = new Headers();
             for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
             headers.set('x-forwarded-for', req.socket.remoteAddress ?? '127.0.0.1');
-            const request = new Request(`http://localhost${req.originalUrl ?? ruta}`, { method: req.method, headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
+            const request = new Request(`http://${req.headers.host ?? 'localhost'}${req.originalUrl ?? ruta}`, { method: req.method, headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
             const fn = mod[req.method ?? 'GET'];
             const r = fn ? await fn(request) : new Response('{"ok":false}', { status: 405 });
             res.statusCode = r.status;

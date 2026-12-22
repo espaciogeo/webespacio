@@ -7,6 +7,237 @@
       "has": [
         {
           "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/",
+      "permanent": false
+    },
+    {
+      "source": "/home",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/",
+      "permanent": false
+    },
+    {
+      "source": "/home/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/",
+      "permanent": false
+    },
+    {
+      "source": "/redirect",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/bienvenida/",
+      "permanent": false
+    },
+    {
+      "source": "/redirect/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/bienvenida/",
+      "permanent": false
+    },
+    {
+      "source": "/bienvenida",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/bienvenida/",
+      "permanent": false
+    },
+    {
+      "source": "/bienvenida/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/bienvenida/",
+      "permanent": false
+    },
+    {
+      "source": "/introduccion",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/introduccion/",
+      "permanent": false
+    },
+    {
+      "source": "/introduccion/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/introduccion/",
+      "permanent": false
+    },
+    {
+      "source": "/trazos",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/trazos/",
+      "permanent": false
+    },
+    {
+      "source": "/trazos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/trazos/",
+      "permanent": false
+    },
+    {
+      "source": "/3d",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/construcciones/",
+      "permanent": false
+    },
+    {
+      "source": "/3d/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/construcciones/",
+      "permanent": false
+    },
+    {
+      "source": "/armonizacion",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/armonizacion/",
+      "permanent": false
+    },
+    {
+      "source": "/armonizacion/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/armonizacion/",
+      "permanent": false
+    },
+    {
+      "source": "/medicina",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/medicina/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/medicina-045678",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/medicina-045678/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/algomas",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/algomas/",
+      "has": [
+        {
+          "type": "host",
+          "value": "libro.espaciodegeometriasagrada.com"
+        }
+      ],
+      "destination": "/lectores/medicina/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "experiencias.espaciodegeometriasagrada.com"
         }
       ],
@@ -147,17 +378,6 @@
     },
     {
       "source": "/promo-lanzamiento",
-      "has": [
-        {
-          "type": "host",
-          "value": "libro.espaciodegeometriasagrada.com"
-        }
-      ],
-      "destination": "https://espaciodegeometriasagrada.com/libro/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
       "has": [
         {
           "type": "host",

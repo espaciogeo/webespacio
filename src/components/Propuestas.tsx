@@ -1,25 +1,22 @@
 // Propuestas: la clase gratuita en una caja ancha y, debajo, las demás propuestas en cajas una al lado de la otra.
 import { ArrowUpRight } from 'lucide-react';
-import { propuestas, propuestasIntro } from '../content';
+import { propuestas } from '../content';
 import { ClaseCard } from './ClaseCard';
+import { Encuesta } from './Encuesta';
 import { Img } from '../lib/Img';
 
 export function Propuestas() {
   return (
-    <section id="propuestas" aria-labelledby="propuestas-title" className="wrap relative pb-[12svh] pt-[16svh]">
-      <div className="grid grid-cols-12 gap-x-4">
-        <p className="kicker col-span-12 lg:col-span-3">{propuestasIntro.kicker}</p>
-        <h2 id="propuestas-title" className="h-section col-span-12 mt-3 max-w-[18ch] lg:col-span-9 lg:mt-0">{propuestasIntro.titulo}</h2>
-      </div>
-
+    <section id="propuestas" aria-labelledby="propuestas-title" className="wrap relative pb-[10svh] pt-6">
+      {/* El título está en el final del Hero, al lado del Cubo de Metatrón. */}
       {/* Clase gratuita: una sola caja */}
-      <article id="clase" className="relative mt-[8svh] overflow-hidden rounded-[28px] bg-ink text-paper" aria-labelledby="clase-title">
+      <article id="clase" className="relative overflow-hidden rounded-[28px] bg-ink text-paper" aria-labelledby="clase-title">
         <div className="grid lg:grid-cols-12">
-          <div className="flex flex-col p-6 sm:p-9 lg:col-span-8 lg:p-12">
+          <div className="flex flex-col p-6 sm:p-9 lg:col-span-8 lg:p-10">
             <ClaseCard />
           </div>
-          <div className="relative hidden min-h-[420px] overflow-hidden lg:col-span-4 lg:block">
-            <Img name="home-clase-gratuita" alt="Clase gratuita de Geometría Sagrada en vivo" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
+          <div className="relative hidden min-h-[320px] overflow-hidden lg:col-span-4 lg:block">
+            <Img name="clase-trazo" alt="Manos que trazan con compás sobre una hoja" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
           </div>
         </div>
         <span id="clase-title" className="sr-only">Clase gratuita</span>
@@ -31,7 +28,7 @@ export function Propuestas() {
           <article key={p.id} className="group flex flex-col overflow-hidden rounded-[22px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
             <div className="relative aspect-[4/3] overflow-hidden">
               <Img name={p.img} alt="" sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 100vw"
-                className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${p.img === 'libro-tapa' ? 'object-contain p-6' : 'object-cover'}`} />
+                className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${p.img === 'libro-tapa' ? 'scale-[1.32] object-contain group-hover:!scale-[1.36]' : 'object-cover'}`} />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="font-display font-semibold leading-tight tracking-[-0.02em]" style={{ fontSize: 'clamp(22px, 1.8vw, 28px)' }}>{p.titulo}</h3>
@@ -45,6 +42,9 @@ export function Propuestas() {
           </article>
         ))}
       </div>
+
+      {/* ¿No sabés por dónde empezar? */}
+      <Encuesta />
     </section>
   );
 }

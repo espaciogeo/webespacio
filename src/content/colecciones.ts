@@ -44,7 +44,14 @@ export const SUBDOMAIN_REDIRECTS: { host: string; from: string; to: string }[] =
   { host: 'especializacion.espaciodegeometriasagrada.com', from: '/*', to: '/formaciones/armonizacion-de-espacios/' },
   { host: 'terapias.espaciodegeometriasagrada.com', from: '/*', to: '/formaciones/especializacion-en-terapias/' },
   { host: 'libro.espaciodegeometriasagrada.com', from: '/promo-lanzamiento', to: '/libro/' },
-  { host: 'libro.espaciodegeometriasagrada.com', from: '/*', to: '/libro/' },
+];
+// libro.espaciodegeometriasagrada.com sigue vivo: es la dirección del QR impreso en el libro. Lleva a la zona de lectores SIN cambiar de dominio.
+// No lleva regla '/*': taparía los archivos de la página (imágenes, código, PDF).
+export const LIBRO_HOST = 'libro.espaciodegeometriasagrada.com';
+export const LIBRO_LOCAL: [string, string][] = [
+  ['/', '/lectores/'], ['/home', '/lectores/'], ['/redirect', '/lectores/bienvenida/'], ['/bienvenida', '/lectores/bienvenida/'], ['/introduccion', '/lectores/introduccion/'],
+  ['/trazos', '/lectores/trazos/'], ['/3d', '/lectores/construcciones/'], ['/armonizacion', '/lectores/armonizacion/'], ['/medicina', '/lectores/medicina/'],
+  ['/medicina-045678', '/lectores/medicina/'], ['/algomas', '/lectores/medicina/'],
 ];
 // URLs viejas del sitio principal (adjuntos y producto) que apuntaban a los eBooks
 export const EBOOK_REDIRECTS: [string, string][] = [

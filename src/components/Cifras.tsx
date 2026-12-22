@@ -50,8 +50,8 @@ export function Cifras() {
   const [a, b, c] = cifras.items;
   return (
     <section aria-labelledby="cifras-title" className="sec-azul relative">
-      <div className="wrap py-[14svh]">
-      <p className="kicker">{cifras.kicker}</p>
+      <div className="wrap py-[10svh]">
+      <p className="kicker text-center">{cifras.kicker}</p>
       <h2 id="cifras-title" className="sr-only font-bold">El Espacio en números</h2>
       {/* Una fila, tres columnas, todo a la misma altura */}
       {/* cada cifra centrada en su columna, así quedan parejas */}
@@ -61,17 +61,19 @@ export function Cifras() {
         <Counter to={c.valor} prefix={c.prefijo} label={c.label} />
       </div>
 
-      <div className="mt-[14svh] grid grid-cols-12 gap-x-4 gap-y-10">
+      <div className="mt-[10svh] grid grid-cols-12 gap-x-4 gap-y-10">
         <figure className="col-span-12 lg:col-span-6">
-          <div className="aspect-[3/2] overflow-hidden rounded-[22px]">
-            <Img name="taller-grupo" alt="Foto grupal de un workshop presencial del Espacio de Geometría Sagrada" sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
+          <div className="grid aspect-[5/4] grid-cols-2 grid-rows-2 gap-3">
+            <div className="row-span-2 overflow-hidden rounded-[22px]"><Img name="taller-pintura" alt="Una participante pinta una geometría en un workshop presencial" sizes="(min-width:1024px) 23vw, 50vw" className="h-full w-full object-cover" /></div>
+            <div className="overflow-hidden rounded-[22px]"><Img name="taller-solidos" alt="Participantes arman sólidos platónicos" sizes="(min-width:1024px) 23vw, 50vw" className="h-full w-full object-cover" /></div>
+            <div className="overflow-hidden rounded-[22px]"><Img name="taller-octaedros" alt="Dos octaedros construidos en el taller" sizes="(min-width:1024px) 23vw, 50vw" className="h-full w-full object-cover" /></div>
           </div>
-          <figcaption className="kicker mt-3 !normal-case !tracking-normal">Workshop presencial · 2024</figcaption>
+          <figcaption className="kicker mt-3 !normal-case !tracking-normal">Workshops presenciales · 2024</figcaption>
         </figure>
 
         <div ref={tl} className="relative col-span-12 lg:col-span-5 lg:col-start-8">
           <span ref={ln} className="u370-ln left-[10px]" aria-hidden="true"><i /></span>
-          <ol className="relative">
+          <ol className="relative overflow-x-clip">
             {cifras.hitos.map((h, i) => (
               <li key={h.anio}>
                 <div ref={(el) => { if (el) evs.current[i] = el; }} className="u370-ev relative pb-14 pl-12 last:pb-0">

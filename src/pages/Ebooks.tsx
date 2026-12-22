@@ -219,7 +219,7 @@ export default function Ebooks() {
       {/* 7 · Regalos (fondo azul, tarjetas blancas; mockups sobre blanco) */}
       <section className="sec-azul py-[var(--section-y)]">
         <div className="wrap">
-          <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Con tu ebook te llevás 4 regalos</h2>
+          <h2 id="regalos" className="scroll-mt-28 font-display font-bold tracking-[-0.03em]" style={h2}>Con tu ebook te llevás 4 regalos</h2>
           <p className="mt-5 max-w-[60ch] text-reading leading-relaxed text-ink-2">Te llegan por correo junto con el ebook.</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {REGALOS.map((r) => (
@@ -266,7 +266,7 @@ export default function Ebooks() {
       {/* 10 · Preguntas frecuentes (mismo estilo que la home) */}
       <section aria-labelledby="ebook-faq" className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[14svh]">
         <h2 id="ebook-faq" className="h-section col-span-12 lg:col-span-4" style={{ fontSize: 'clamp(29px, calc(6.4vw - 11px), 93px)' }}>Preguntas frecuentes</h2>
-        <div className="col-span-12 lg:col-span-8"><Accordion items={FAQ} /></div>
+        <div className="col-span-12 lg:col-span-8"><Accordion items={FAQ} pagina="ebooks" /></div>
       </section>
     </>
   );

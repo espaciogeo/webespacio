@@ -82,12 +82,11 @@ export const manifiesto = {
   texto:
     'Lo que se comparte, se multiplica. Desde 2014 nos propusimos democratizar este *conocimiento ancestral.*',
   marcada: 'ancestral',
-  nota: 'vesica piscis · trazo a lápiz de una alumna', // [INVENTADO] (no sabemos quién hizo el trazo; validar)
 };
 
 export const pilaresIntro = {
-  kicker: 'Independientes y complementarios',
-  titulo: 'Los 4 pilares', // real: "los cuales son independientes y complementarios"
+  kicker: 'Cómo se aprende',
+  titulo: 'La Geometría Sagrada se aprende en 4 pilares', // pedido de Pablo, 21/12/2026
 };
 
 export const pilares = [
@@ -151,7 +150,7 @@ export const propuestasIntro = {
 export const clase = {
   tag: 'Un sábado al mes · En vivo',
   titulo: 'Clase gratuita mensual',
-  texto: 'Un sábado al mes nos encontramos en vivo y en directo desde nuestra web para compartir y multiplicar este conocimiento con todo el mundo.',
+  texto: 'Un sábado al mes nos encontramos en vivo y en directo en nuestra web para compartir y multiplicar este conocimiento con todo el mundo.',
   sub: 'Gratuita · En vivo · Para todo el mundo', // [INVENTADO]
   comunidad: 100000,
   comunidadLabel: 'personas en la comunidad', // real: "+100000 personas en las redes"
@@ -186,7 +185,7 @@ export const propuestas = [
     meta: 'Workshops · retiros',
     cta: 'Ver experiencias',
     href: '/formaciones/experiencias/',
-    img: 'taller-grupo',
+    img: 'taller-monique', // provisoria (21/12/2026): foto propia del workshop 2024
   },
   {
     id: 'formaciones',
@@ -203,7 +202,7 @@ export const cifras = {
   kicker: 'En números',
   items: [
     { valor: 10000, prefijo: '+', label: 'estudiantes' },
-    { valor: 12, prefijo: '+', label: 'años compartiendo y multiplicando' },
+    { valor: 1, prefijo: '', label: 'libro publicado' },
     { valor: 100000, prefijo: '+', label: 'seguidores en nuestras redes' },
   ],
   hitos: [
@@ -275,7 +274,7 @@ export const blog = {
 export const faq = [
   { q: '¿Necesito saber dibujar?', a: 'No. Ni el eBook ni el libro requieren conocimientos previos ni saber dibujar: solo compás, regla, lápiz y disposición a redescubrirte.' }, // [INVENTADO] pregunta + redacción
   { q: '¿Cuándo es la clase gratuita?', a: 'Un sábado al mes, en vivo y en directo desde nuestra web. Dejanos tu nombre y email y te avisamos la fecha.' }, // [INVENTADO] pregunta
-  { q: '¿Cómo es la Formación Profesional?', a: '11 cursos, 24 meses, 100% online, con Certificado Internacional. Las primeras 6 materias se cursan a tu ritmo y las 5 restantes en vivo.' }, // [INVENTADO] pregunta
+  { q: '¿Cómo es la Formación Profesional?', a: '11 cursos, desde 9 meses, 100% online, con Certificado Internacional. Las primeras 6 materias se cursan a tu ritmo y las 5 restantes en vivo.' }, // [INVENTADO] pregunta
   { q: '¿Por dónde empiezo?', a: 'Por la clase gratuita y el eBook “7 trazos de Geometría Sagrada”: aprenderás los principios básicos y tus primeros trazos.' }, // [INVENTADO] pregunta + redacción
 ];
 

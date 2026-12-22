@@ -23,7 +23,7 @@ function MaskImg({ name, alt, className, sizes }: { name: string; alt: string; c
 }
 
 // Nuestro equipo (home y Qué hacemos): texto a la izquierda; a la derecha Monique y Pablo, cada uno con su foto e info. Sin foto repetida.
-export function Equipo(_props: { n?: string; compacto?: boolean } = {}) {
+export function Equipo({ boton = false }: { n?: string; compacto?: boolean; boton?: boolean } = {}) {
   const [monique, pablo] = equipo.personas;
   return (
     <section aria-labelledby="equipo-title" className="wrap py-[14svh]">
@@ -33,7 +33,7 @@ export function Equipo(_props: { n?: string; compacto?: boolean } = {}) {
             <p className="kicker">{equipo.kicker}</p>
             <h2 id="equipo-title" className="h-section mt-3" style={{ fontSize: 'clamp(38px, 4.6vw, 76px)' }}>Monique<br />y Pablo</h2>
             <p className="mt-6 max-w-[36ch] text-[20px] leading-snug text-ink-2">{equipo.intro}</p>
-            <a href={links.quienesSomos} className="link-arrow mt-6">Conocé al equipo <ArrowRight size={18} aria-hidden /></a>
+            <a href={links.quienesSomos} className={boton ? 'btn btn-primary mt-8 !min-h-[64px] !px-9 !text-[19px]' : 'link-arrow mt-6'}>Conocé al equipo <ArrowRight size={18} aria-hidden /></a>
           </div>
         </div>
         <div className="col-span-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:col-span-8">

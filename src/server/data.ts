@@ -10,7 +10,7 @@ import newsRedirects from '../content/substack/news-redirects.json';
 import externasManifest from '../content/externas-manifest.json';
 import localManifest from '../content/local-manifest.json';
 import { externas } from '../content/formaciones';
-import { MOVES, REPLACED, SUBDOMAIN_REDIRECTS, EBOOK_REDIRECTS, formacionesIndex, ebooksIndex } from '../content/colecciones';
+import { MOVES, REPLACED, SUBDOMAIN_REDIRECTS, LIBRO_HOST, LIBRO_LOCAL, EBOOK_REDIRECTS, formacionesIndex, ebooksIndex } from '../content/colecciones';
 import type { MediaRef, RouteData, PostCard, Head, Block, PageData, TocItem, Author, CollectionData } from '../types';
 
 const ORIGIN = 'https://espaciodegeometriasagrada.com';
@@ -156,7 +156,7 @@ function entryHtml(e: Entry): { html: string; toc: TocItem[] } {
 /* ---------- links internos: rutas mudadas y subdominios traídos al sitio ---------- */
 const OLD_TO_NEW: Record<string, string> = { ...MOVES, ...REPLACED, ...Object.fromEntries(EBOOK_REDIRECTS) };
 const SUB_TO_NEW = SUBDOMAIN_REDIRECTS.filter((r) => r.from !== '/*').map((r) => [`https://${r.host}${r.from}`, r.to] as const);
-const SUB_HOME = Object.fromEntries(SUBDOMAIN_REDIRECTS.filter((r) => r.from === '/*').map((r) => [r.host, r.to]));
+const SUB_HOME = Object.fromEntries([...SUBDOMAIN_REDIRECTS.filter((r) => r.from === '/*').map((r) => [r.host, r.to]), [LIBRO_HOST, '/libro/']]);
 export function relink(href: string): string {
   if (!href) return href;
   const [path, hash = ''] = href.split('#');
@@ -257,6 +257,9 @@ function archiveRoutes(base: string, list: Entry[], meta: { kicker: string; titl
   });
 }
 
+// Artículos que se ven en la página del libro.
+const NEWS_DEL_LIBRO = ['el-libro-que-tardo-casi-12-anos', 'la-fuerza-de-creer-que-es-por', 'el-fruto-de-la-constancia'];
+
 export function routes(): R[] {
   const r: R[] = [];
   r.push({ path: '/', data: () => ({ type: 'home', latest: entries.slice(0, 4).map(card), head: head({ path: '/', title: `${SITE_NAME} · Formación online desde 2014` }) }) });
@@ -278,7 +281,7 @@ export function routes(): R[] {
           ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.title, acceptedAnswer: { '@type': 'Answer', text: f.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() } })) }
           : isCourse ? { '@context': 'https://schema.org', '@type': 'Course', name: p.title, description: p.seo.description || p.hero?.lede, provider: { '@type': 'Organization', name: SITE_NAME, sameAs: ORIGIN } }
           : isEvent ? undefined : undefined;
-        return { type: 'page', page: p, ...(p.slug === 'que-hacemos' ? { latest: entries.slice(0, 4).map(card) } : {}), head: head({ path: p.path, title: p.seo.title || p.title, description: p.seo.description || p.hero?.lede, noindex: p.noindex, image: ogImg(p.hero?.image ?? firstImg?.src ?? null), jsonld }) };
+        return { type: 'page', page: p, ...(p.slug === 'que-hacemos' ? { latest: entries.slice(0, 4).map(card) } : p.path === '/libro/' ? { latest: NEWS_DEL_LIBRO.flatMap((s) => entries.filter((e) => e.slug === s)).map(card) } : {}), head: head({ path: p.path, title: p.seo.title || p.title, description: p.seo.description || p.hero?.lede, noindex: p.noindex, image: ogImg(p.hero?.image ?? firstImg?.src ?? null), jsonld }) };
       },
     });
   }
@@ -343,3 +346,4 @@ export const newsRedirectList = newsRedirects as [string, string][];
 // 301 de las páginas mudadas a /formaciones/ y /ebooks/, y de los subdominios traídos al sitio
 export const movedRedirects: [string, string][] = [...Object.entries(MOVES), ...Object.entries(REPLACED), ...EBOOK_REDIRECTS];
 export const subdomainRedirects = SUBDOMAIN_REDIRECTS;
+export const libroLocal = { host: LIBRO_HOST, reglas: LIBRO_LOCAL };

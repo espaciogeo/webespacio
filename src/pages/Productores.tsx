@@ -182,7 +182,7 @@ export default function Productores({ page }: { page: PageData }) {
         <section className="wrap py-[var(--section-y)]">
           <div className="grid grid-cols-12 gap-x-4 gap-y-8">
             <div className="col-span-12 lg:col-span-4"><h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Preguntas frecuentes</h2></div>
-            <div className="col-span-12 lg:col-span-7 lg:col-start-6"><Accordion items={page.faq} /></div>
+            <div className="col-span-12 lg:col-span-7 lg:col-start-6"><Accordion items={page.faq} pagina={page.path} /></div>
           </div>
         </section>
       )}

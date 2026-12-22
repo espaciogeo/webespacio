@@ -3,16 +3,40 @@
 // Inscripción en 2 pasos: nombre + email ya la anota (Supabase, planilla, Kit, mail desde info@); después 2 preguntas
 // y el WhatsApp para el grupo de avisos (opcional). Todo lo de la clase sale de PROXIMA_CLASE_GRATUITA (content/formularios.ts).
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, PencilRuler, Ticket, Users, Video } from 'lucide-react';
 import { Accordion } from '../components/site/Bits';
 import { armarOrigen, enviarFormulario, useAntiSpam } from '../components/site/FormContacto';
 import { Horarios, momento } from '../components/site/ProximaClase';
 import { GRACIAS_CLASE, PROXIMA_CLASE_GRATUITA as C } from '../content/formularios';
-import { faq } from '../content';
 import { Img } from '../lib/Img';
 
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
 const input = 'h-12 w-full rounded-[14px] border-0 bg-[var(--paper-2)] px-4 text-body text-ink outline-none ring-1 ring-[var(--hair)] focus:ring-2 focus:ring-[var(--ochre)]';
+
+// Preguntas de la clase gratuita (las de la home hablan del libro y la Formación).
+const PREGUNTAS_CLASE = [
+  { title: '¿Tiene algún costo?', text: 'No. La clase es gratuita y abierta para todo el mundo.' },
+  { title: '¿Necesito saber dibujar o tener experiencia?', text: 'No. Monique te guía paso a paso y el compás hace el círculo por vos.' },
+  { title: '¿Qué materiales tengo que tener?', text: 'Hojas blancas, compás, regla y lápiz. Si querés, sumá lápices de colores.' },
+  { title: '¿Cómo entro a la clase?', text: 'Dejanos tu nombre y tu email y te mandamos el link por mail.' },
+  { title: '¿A qué hora es en mi país?', text: 'Arriba, al lado de la fecha, están los horarios de cada país.' },
+  { title: '¿Y si no puedo ese día?', text: 'La clase queda grabada en nuestro canal de YouTube para que la traces cuando puedas.' },
+  { title: 'Me gustó, ¿cómo sigo?', text: 'Todos los meses hay una clase gratuita nueva. Y si querés trazar todas las semanas, está el Club de Geómetras, en vivo con Monique.' },
+];
+
+// Dibujitos de "En esta clase vas a aprender", en el orden de PROXIMA_CLASE_GRATUITA.aprende.
+function Dibujito({ n }: { n: number }) {
+  const v = { stroke: 'var(--ochre)' }, P = (k: number, r: number, c = 50) => [c + r * Math.cos((k * Math.PI) / 3 - Math.PI / 2), c + r * Math.sin((k * Math.PI) / 3 - Math.PI / 2)] as const;
+  return (
+    <svg viewBox="0 0 100 100" className="h-24 w-24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {n === 0 && <><circle cx={50} cy={50} r={40} opacity={0.35} /><circle cx={50} cy={50} r={26} opacity={0.65} /><circle cx={50} cy={50} r={12} /><path d="M50 4v14M50 82v14M4 50h14M82 50h14" opacity={0.5} /><circle cx={50} cy={50} r={3.4} fill="var(--ochre)" stroke="none" /></>}
+      {n === 1 && <><path d="M12 78a42 42 0 0 1 76 0" {...v} strokeDasharray="4 5" /><path d="M50 6v9M46 25 28 86M54 25l18 61M37 56h26" /><circle cx={50} cy={20} r={5.5} /><path d="m72 86 3 7" strokeWidth={3} /><circle cx={27} cy={89} r={2.6} fill="var(--ochre)" stroke="none" /></>}
+      {n === 2 && <><circle cx={50} cy={50} r={42} opacity={0.35} />{[0, 1, 2, 3, 4, 5].map((k) => { const [x, y] = P(k, 21); return <circle key={k} cx={x} cy={y} r={21} />; })}<circle cx={50} cy={50} r={21} {...v} /></>}
+      {n === 3 && <><path d="M14 48 50 16l36 32" /><path d="M24 42v42h52V42" /><path d={`M${[0, 2, 4].map((k) => P(k, 15, 0)).map(([x, y]) => `${50 + x} ${62 + y}`).join('L')}Z`} {...v} /><path d={`M${[1, 3, 5].map((k) => P(k, 15, 0)).map(([x, y]) => `${50 + x} ${62 + y}`).join('L')}Z`} {...v} /></>}
+      {n === 4 && <>{[0, 1, 2, 3, 4, 5].map((k) => { const [x, y] = P(k, 36), [a, b] = P(k + 1, 36); return <g key={k}><path d={`M${x} ${y}L${a} ${b}M${x} ${y}L50 50`} opacity={0.45} /><circle cx={x} cy={y} r={7} fill="#094372" /></g>; })}<circle cx={50} cy={50} r={8} fill="var(--ochre)" stroke="none" /></>}
+    </svg>
+  );
+}
 
 function CuentaRegresiva() {
   const d = momento();
@@ -114,7 +138,7 @@ function Inscripcion({ id }: { id?: string }) {
 export default function ClaseNueva() {
   const d = momento();
   const tz = 'America/Argentina/Buenos_Aires';
-  const fecha = d ? d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }) : '';
+  const fecha = d ? d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).replace(',', '') : '';
   return (
     <>
       {/* Portada */}
@@ -125,7 +149,7 @@ export default function ClaseNueva() {
           {C.subtitulo && <p className="mt-4 font-display text-[clamp(22px,2.2vw,32px)] font-medium leading-snug text-ink-2">{C.subtitulo}</p>}
           {fecha && <p className="mt-6 font-display text-[22px] font-semibold text-ink first-letter:uppercase">{fecha}</p>}
           <div className="mt-4"><CuentaRegresiva /></div>
-          {d && <div className="mt-6 rounded-[20px] bg-[var(--paper-2)] p-5"><Horarios d={d} claro={false} /></div>}
+          {d && <div id="horarios" className="mt-6 scroll-mt-28 rounded-[20px] bg-[var(--paper-2)] p-5"><Horarios d={d} claro={false} /></div>}
         </div>
         <div className="col-span-12 lg:col-span-6">
           <div className="aspect-[16/10] overflow-hidden rounded-[28px]"><Img name={C.foto} alt="Clase gratuita en vivo" eager className="h-full w-full object-cover" /></div>
@@ -133,47 +157,48 @@ export default function ClaseNueva() {
         </div>
       </section>
 
-      {/* Qué vas a aprender */}
-      <section className="bg-[var(--paper-2)] py-[var(--section-y)]">
+      {/* En esta clase vas a aprender: fondo azul, cajitas con dibujos */}
+      <section id="aprender" className="sec-azul py-[var(--section-y)]">
         <div className="wrap">
-          <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Qué vas a aprender</h2>
-          <div className={`mt-10 grid gap-3 sm:grid-cols-2 ${C.aprende.length >= 5 ? 'lg:grid-cols-5' : C.aprende.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+          <h2 className="font-display font-medium tracking-[-0.03em] text-paper" style={h2}>En esta clase vas a aprender</h2>
+          <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${C.aprende.length >= 5 ? 'lg:grid-cols-5' : C.aprende.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
             {C.aprende.map((a, i) => (
-              <div key={a.t} className="rounded-[20px] bg-paper p-5">
-                <p className="font-display text-[14px] font-semibold text-accent-ink">{String(i + 1)}</p>
-                <h3 className="mt-2 font-display text-[19px] font-semibold leading-tight text-ink">{a.t}</h3>
-                <p className="mt-2 text-small text-ink-2">{a.d}</p>
+              <div key={a.t} className="flex flex-col items-center rounded-[22px] bg-paper/10 px-5 py-7 text-center ring-1 ring-paper/15">
+                <Dibujito n={i} />
+                <h3 className="mt-5 font-display text-[20px] font-semibold leading-tight text-paper">{a.t}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-paper/80">{a.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Quién da la clase */}
+      {/* Quién da la clase: las dos fotos juntas y, a la derecha, un texto debajo del otro */}
       <section className="wrap py-[var(--section-y)]">
         <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Quién da la clase</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {[{ img: 'equipo-monique', n: 'Monique Dumoulin', x: 'Cofundadora del Espacio de Geometría Sagrada.' }, { img: 'equipo-pablo', n: 'Pablo Pettinaroli', x: 'Cofundador del Espacio de Geometría Sagrada.' }].map((p) => (
-            <div key={p.n} className="flex items-center gap-5 rounded-[24px] bg-[var(--paper-2)] p-5">
-              <div className="h-28 w-24 flex-none overflow-hidden rounded-[18px]"><Img name={p.img} alt={p.n} sizes="120px" className="h-full w-full object-cover" /></div>
-              <div><p className="font-display text-[22px] font-semibold text-ink">{p.n}</p><p className="mt-1 text-body text-ink-2">{p.x}</p></div>
-            </div>
-          ))}
+        <div className="mt-10 grid items-center gap-x-14 gap-y-8 lg:grid-cols-12">
+          <div className="grid grid-cols-2 gap-4 lg:col-span-7">
+            {['equipo-monique', 'equipo-pablo'].map((n) => <div key={n} className="aspect-[4/5] overflow-hidden rounded-[24px]"><Img name={n} alt={n === 'equipo-monique' ? 'Monique Dumoulin' : 'Pablo Pettinaroli'} sizes="(min-width:1024px) 28vw, 48vw" className="h-full w-full object-cover" /></div>)}
+          </div>
+          <div className="grid gap-8 lg:col-span-5">
+            <div><p className="font-display text-[clamp(26px,2.4vw,38px)] font-semibold leading-tight text-ink">Monique Dumoulin</p><p className="mt-2 text-reading text-ink-2">Fundadora del Espacio de Geometría Sagrada, arquitecta y Formadora Geómetra. Lleva más de 20 años compartiendo este conocimiento.</p></div>
+            <div className="border-t hairline pt-8"><p className="font-display text-[clamp(26px,2.4vw,38px)] font-semibold leading-tight text-ink">Pablo Pettinaroli</p><p className="mt-2 text-reading text-ink-2">Director Ejecutivo del Espacio de Geometría Sagrada, diseñador multimedial y autor del podcast “Manual para Sobrevivientes”.</p></div>
+          </div>
         </div>
       </section>
 
       {/* Cómo son nuestras clases */}
-      <section className="sec-azul py-[var(--section-y)]">
+      <section id="clases" className="sec-azul py-[var(--section-y)]">
         <div className="wrap">
           <h2 className="font-display font-medium tracking-[-0.03em] text-paper" style={h2}>Cómo son nuestras clases</h2>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['Gratuitas', 'Para todo el mundo, un sábado al mes.'],
-              ['En vivo', 'Y después quedan en nuestro canal de YouTube.'],
-              ['Si querés más', 'Podés sumar el material de la clase y un encuentro por Zoom con el grupo.'],
-              ['Qué necesitás', 'Hojas blancas, compás, regla y lápiz.'],
-            ].map(([t, x]) => (
-              <div key={t} className="rounded-[20px] bg-paper/10 p-6"><p className="font-display text-[22px] font-semibold text-paper">{t}</p><p className="mt-2 text-body text-paper/80">{x}</p></div>
+            {([
+              [Ticket, 'Gratuitas', 'Para todo el mundo, un sábado al mes.'],
+              [Video, 'En vivo', 'Y después quedan en nuestro canal de YouTube.'],
+              [Users, 'Si querés más', 'Podés sumar el material de la clase y un encuentro por Zoom con el grupo.'],
+              [PencilRuler, 'Qué necesitás', 'Hojas blancas, compás, regla y lápiz.'],
+            ] as const).map(([Icono, t, x]) => (
+              <div key={t} className="rounded-[20px] bg-paper/10 p-6"><span className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-paper/10 text-[var(--ochre)] ring-1 ring-paper/20"><Icono size={26} strokeWidth={1.6} aria-hidden /></span><p className="font-display text-[22px] font-semibold text-paper">{t}</p><p className="mt-2 text-body text-paper/80">{x}</p></div>
             ))}
           </div>
         </div>
@@ -182,15 +207,17 @@ export default function ClaseNueva() {
       {/* Preguntas frecuentes */}
       <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 py-[var(--section-y)]">
         <div className="col-span-12 lg:col-span-4"><h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Preguntas frecuentes</h2></div>
-        <div className="col-span-12 lg:col-span-7 lg:col-start-6"><Accordion items={faq.map((f) => ({ title: f.q, text: f.a }))} /></div>
+        <div className="col-span-12 lg:col-span-7 lg:col-start-6"><Accordion items={PREGUNTAS_CLASE} pagina="clase" /></div>
       </section>
 
       {/* Inscripción al final */}
-      <section className="bg-[var(--paper-2)] py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 items-center gap-x-8 gap-y-8">
+      <section className="relative overflow-hidden bg-ink py-[var(--section-y)]">
+        <Img name="clase-cierre" alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgb(9 67 114 / 0.92) 0%, rgb(9 67 114 / 0.72) 45%, rgb(9 67 114 / 0.35) 100%)' }} aria-hidden="true" />
+        <div className="wrap relative grid grid-cols-12 items-center gap-x-8 gap-y-8">
           <div className="col-span-12 lg:col-span-6">
-            <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Te esperamos el {fecha || 'próximo sábado'}</h2>
-            <p className="mt-4 text-reading text-ink-2">{C.titulo}{C.subtitulo ? ` · ${C.subtitulo}` : ''}. En vivo y en directo.</p>
+            <h2 className="font-display font-medium tracking-[-0.03em] text-paper" style={h2}>Te esperamos el {fecha || 'próximo sábado'}</h2>
+            <p className="mt-4 text-reading text-paper/85">{C.titulo}{C.subtitulo ? ` · ${C.subtitulo}` : ''}. En vivo y en directo.</p>
           </div>
           <div className="col-span-12 lg:col-span-5 lg:col-start-8"><Inscripcion /></div>
         </div>

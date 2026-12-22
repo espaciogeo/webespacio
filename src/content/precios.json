@@ -188,7 +188,7 @@
         ]
       }
     ],
-    "inscripcionHasta": "domingo 20/12/2026 23:59 (miembro fundador)",
+    "inscripcionHasta": "miembro fundador, sin fecha en la página (Pablo, 21/12/2026)",
     "whatsapp": null
   },
   "experiencias": {
@@ -300,10 +300,10 @@
   },
   "ebooks": {
     "pack": {
-      "precio": "U$D 57.-",
-      "precioArs": "AR$ 45777.-",
+      "precio": "USD 27",
+      "precioArs": "$27.000",
       "antes": "U$D 255.-",
-      "href": "/finalizar-compra/?add-to-cart=34989"
+      "href": "/checkout/?p=ebook-7-trazos"
     }
   }
 }

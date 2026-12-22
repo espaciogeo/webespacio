@@ -37,7 +37,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       <circle {...d()} className={guide} cx={0} cy={0} r={2} />
       {c.map(([x, y], k) => <circle key={k} {...d()} className={ink} cx={x} cy={y} r={1} />)}
     </>);
-    notes = [[1.45, -1.75, 'semilla de la vida'], [0.06, -0.5, 'r'], [-2.3, 2.15, 'Ø 4r']];
+    notes = [[0.72, -2.08, 'semilla de la vida'], [0.06, -0.5, 'r'], [-2.3, 2.15, 'Ø 4r']];
   } else if (tipo === 'triangulo') {
     const t = pts(3, 1.6);
     body = (<>
@@ -103,7 +103,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       {up.map(([x, y], k) => <line key={`u${k}`} {...d()} className={guide} x1={x} y1={y} x2={0} y2={0.35} />)}
       {dn.map(([x, y], k) => <line key={`d${k}`} {...d()} className={guide} x1={x} y1={y} x2={0} y2={-0.35} />)}
     </>);
-    notes = [[1.25, -1.45, 'estrella tetraédrica'], [0.08, -1.75, '↑'], [0.08, 1.95, '↓']];
+    notes = [[0.6, -1.85, 'estrella tetraédrica'], [0.08, -1.75, '↑'], [0.08, 1.95, '↓']];
   } else if (tipo === 'metatron') {
     const c = [[0, 0], ...pts(6, 0.8), ...pts(6, 1.6)] as [number, number][];
     const lines: [number, number][] = [];
@@ -112,7 +112,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       {c.map(([x, y], k) => <circle key={k} {...d()} className={guide} cx={x} cy={y} r={0.38} />)}
       {lines.slice(0, 36).map(([a, b], k) => <line key={`l${k}`} {...d()} className={ink} x1={c[a][0]} y1={c[a][1]} x2={c[b][0]} y2={c[b][1]} strokeWidth={0.014} />)}
     </>);
-    notes = [[1.0, -2.05, 'cubo de metatrón'], [0.1, 0.12, '13']];
+    notes = [[0.9, -2.05, 'cubo de metatrón'], [0.1, 0.12, '13']];
   } else if (tipo === 'laberinto') {
     body = (<>
       {[0.35, 0.65, 0.95, 1.25, 1.55, 1.85].map((r, k) => {
@@ -133,7 +133,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       <line {...d()} className={guide} x1={-s / 2} y1={r - s} x2={s / 2} y2={r} />
       <line {...d()} className={guide} x1={s / 2} y1={r - s} x2={-s / 2} y2={r} />
     </>);
-    notes = [[1.3, -1.6, 'círculo y cuadrado'], [0.08, 0.2, 'ombligo']];
+    notes = [[0.72, -1.88, 'círculo y cuadrado'], [0.08, 0.2, 'ombligo']];
   } else if (tipo === 'cubo') {
     const h = pts(6, 1.6, -Math.PI / 2);
     body = (<>
@@ -150,7 +150,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       <circle {...d()} className={guide} cx={0} cy={0} r={5 * r} />
       {c.map(([x, y], k) => <circle key={k} {...d()} className={ink} cx={x} cy={y} r={r} />)}
     </>);
-    notes = [[1.2, -1.85, 'fruto de la vida'], [-2.2, 1.9, '13 círculos']];
+    notes = [[0.9, -1.85, 'fruto de la vida'], [-2.2, 1.9, '13 círculos']];
   } else if (tipo === 'vector') {
     const h = pts(6, 1.6, 0), m = pts(6, 0.8, 0);
     body = (<>
@@ -160,7 +160,7 @@ export function Trazo({ tipo, className = '' }: { tipo: TrazoTipo; className?: s
       <path {...d()} className={ink} d={`M${m.map(([x, y]) => `${x} ${y}`).join('L')}Z`} />
       {h.map(([x, y], k) => <line key={`t${k}`} {...d()} className={guide} x1={x} y1={y} x2={h[(k + 2) % 6][0]} y2={h[(k + 2) % 6][1]} />)}
     </>);
-    notes = [[1.1, -1.75, 'vector equilibrio'], [0.08, 0.12, '0']];
+    notes = [[0.8, -1.8, 'vector equilibrio'], [0.08, 0.12, '0']];
   } else if (tipo === 'pentagono') {
     const p5 = pts(5, 1.6);
     body = (<>

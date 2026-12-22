@@ -13,11 +13,12 @@ export function startLenis() {
   return () => { cancelAnimationFrame(raf); lenis?.destroy(); lenis = null; };
 }
 
-export function scrollToId(id: string) {
+// `aire`: lugar que se deja arriba (110 para que el menú no tape el título).
+export function scrollToId(id: string, aire = 24) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.4 });
-  else el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  if (lenis) lenis.scrollTo(el, { offset: -aire, duration: 1.4 });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - aire });
 }
 
 export const lockScroll = (on: boolean) => {

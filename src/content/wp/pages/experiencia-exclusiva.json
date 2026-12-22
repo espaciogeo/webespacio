@@ -251,20 +251,25 @@
      "text": "CHEQUEA LAS PREGUNTAS FRECUENTES"
     },
     {
-     "t": "text",
-     "html": "<p><strong>¿Cómo puedo ver la trasmisión del Congreso?</strong><br>Sigue las indicaciones que dejamos en el video. Una vez que confirmes tu registro, te enviaremos a tu correo el enlace de acceso para que puedas ver la trasmisión.</p>"
-    },
-    {
-     "t": "text",
-     "html": "<p><strong>¿Necesito pagar algo?</strong><br>Absolutamente NO! El Congreso es gratuito para todo el mundo. Solo debes tener un dispositivo (PC, Tablet o Celular) con conexión a internet. Sólo si lo deseas, puedes adquirir la experiencia exclusiva.</p>"
-    },
-    {
-     "t": "text",
-     "html": "<p><em><strong>No puedo asistir, ¿el Congreso quedará grabado?<br></strong></em>La experiencia de estar en vivo junto a miles de almas conectadas en todas partes del mundo es increíble. <br>Tendrás acceso a las grabaciones mientras duré el congreso. Luego, sólo estará disponible para nuestros estudiantes matriculados. <br>Reserva espacio en tu agenda o adquiere el acceso a la experiencia exclusiva!</p>"
-    },
-    {
-     "t": "text",
-     "html": "<p><em><strong>Tengo algunas dudas, ¿cómo puedo resolverlas?</strong></em><br>Si revisas toda la información que te enviamos, podrás evacuarlas. Sólo si es necesario, escríbenos a info@espaciodegeometriasagrada.com y te responderemos a la brevedad. Paz-ciencia, recibimos cientos de correos por día.</p>"
+     "t": "accordion",
+     "items": [
+      {
+       "title": "¿Cómo puedo ver la trasmisión del Congreso?",
+       "html": "<p>Sigue las indicaciones que dejamos en el video. Una vez que confirmes tu registro, te enviaremos a tu correo el enlace de acceso para que puedas ver la trasmisión.</p>"
+      },
+      {
+       "title": "¿Necesito pagar algo?",
+       "html": "<p>Absolutamente NO! El Congreso es gratuito para todo el mundo. Solo debes tener un dispositivo (PC, Tablet o Celular) con conexión a internet. Sólo si lo deseas, puedes adquirir la experiencia exclusiva.</p>"
+      },
+      {
+       "title": "No puedo asistir, ¿el Congreso quedará grabado?",
+       "html": "<p>La experiencia de estar en vivo junto a miles de almas conectadas en todas partes del mundo es increíble. <br/>Tendrás acceso a las grabaciones mientras duré el congreso. Luego, sólo estará disponible para nuestros estudiantes matriculados. <br/>Reserva espacio en tu agenda o adquiere el acceso a la experiencia exclusiva!</p>"
+      },
+      {
+       "title": "Tengo algunas dudas, ¿cómo puedo resolverlas?",
+       "html": "<p>Si revisas toda la información que te enviamos, podrás evacuarlas. Sólo si es necesario, escríbenos a info@espaciodegeometriasagrada.com y te responderemos a la brevedad. Paz-ciencia, recibimos cientos de correos por día.</p>"
+      }
+     ]
     }
    ]
   },

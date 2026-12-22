@@ -26,12 +26,13 @@ export type Producto = {
   bumps?: Bump[];
   imgs?: string[];          // varias fotitos (ej.: pack de ebooks en un order bump)
   cuotas?: number;          // Mercado Pago: cuotas máximas (las "sin interés" dependen de la configuración de la cuenta)
+  envio?: boolean;          // producto físico: el checkout pide provincia y código postal y suma el envío (content/envios.ts)
   detalle?: string;         // línea corta debajo del precio (ej.: "15 meses de Club · hasta 6 cuotas sin interés")
   linkAR?: string;          // link fijo de Mercado Pago para pesos (suscripciones o cuotas sin interés ya configuradas en MP)
 };
 
-const CLUB_FORM = 'https://forms.gle/x19HywzRGmkutog79';        // ingreso al Club (clase y mensual), el mismo de los links actuales
-const CLUB_FORM_ANUAL = 'https://forms.gle/TojNJ3nZrr9gEzQu6';  // ingreso al Club anual
+// Después de pagar, el Club va a la bienvenida propia (21/12/2026; antes, Google Forms).
+const CLUB_BIENVENIDA = (plan: string) => `/club-de-geometras/bienvenida/?plan=${plan}`;
 // El plan se elige ANTES, en la página de venta del Club: el checkout llega con el plan fijo (sin selector).
 const BUMP_EBOOKS: Bump = { producto: 'pack-3-ebooks', precio: 'base', texto: 'Llevate también los **3 ebooks**: [[7 Trazos de Geometría Sagrada]], [[Los secretos de los Sólidos Platónicos]] y [[Trazos de Círculos de Cosecha]].' };
 
@@ -57,6 +58,19 @@ export const PRODUCTOS: Record<string, Producto> = {
     ],
   },
 
+  // Libro impreso: solo pesos y envíos dentro de Argentina (afuera se compra en Buscalibre).
+  // Después de pagar, /pago-confirmado/?p=libro pide la dirección de envío.
+  libro: {
+    id: 'libro',
+    nombre: 'Libro Geometría Sagrada',
+    img: '/img/libro-800.webp',
+    incluye: ['**1 ejemplar** de [[Geometría Sagrada]], 228 páginas', '__Regalos sorpresa__', '**Envío por Andreani** a todo el país. Después de pagar te pedimos la dirección'],
+    precios: { base: { ARS: 34000 } },
+    envio: true,
+    detalle: 'Envíos dentro de Argentina',
+    vuelta: '/pago-confirmado/?p=libro',
+  },
+
   // ---------- Club de Geómetras: 3 planes (mismos precios y links que la página del Club, 04/12/2026) ----------
   'club-clase': {
     id: 'club-clase',
@@ -65,7 +79,7 @@ export const PRODUCTOS: Record<string, Producto> = {
     incluye: ['Una __clase en vivo__ del [[Club de Geómetras]], **un jueves a las 16 h** (Argentina)', 'Trazás __paso a paso con Monique__, con tu compás y tu papel', 'Si te gusta, seguís con el **mensual** o el **anual**'],
     precios: { base: { ARS: 27000, USD: 27 } },
     detalle: 'Pago único',
-    vuelta: CLUB_FORM,
+    vuelta: CLUB_BIENVENIDA('clase'),
     bumps: [BUMP_EBOOKS],
   },
   'club-geometras': {
@@ -77,7 +91,7 @@ export const PRODUCTOS: Record<string, Producto> = {
       base: { ARS: 57000, USD: 57, cada: 'mes' },
       'oferta-ebook': { ARS: 47000, USD: 47, cada: 'mes' }, // order bump del ebook 7 Trazos (12/12/2026)
     },
-    vuelta: CLUB_FORM,
+    vuelta: CLUB_BIENVENIDA('mensual'),
     linkAR: 'https://mpago.la/2tVDGxs', // suscripción mensual en pesos ya creada en Mercado Pago (con link fijo no se pueden sumar bumps)
     bumps: [BUMP_EBOOKS],
   },
@@ -88,7 +102,7 @@ export const PRODUCTOS: Record<string, Producto> = {
     incluye: ['__Todo lo del plan mensual__, con [[La Travesía]] incluida', '__Los 6 cursos habilitados desde el primer día__', 'Seminario virtual en vivo [[Activando tu Campo de Potencial]] **de regalo**', '**3 meses extra sin costo**: 15 meses de Club, sin aumentos', '**Primeras 10 personas:** el libro [[Geometría Sagrada]] de regalo, con envío gratis'],
     precios: { base: { ARS: 597000, USD: 597 } },
     detalle: '15 meses de Club · Ahorrás un 30% · en Argentina, hasta 6 cuotas sin interés',
-    vuelta: CLUB_FORM_ANUAL,
+    vuelta: CLUB_BIENVENIDA('anual'),
     cuotas: 6, // pasa por el checkout (para poder sumar el bump); antes: link fijo mpago.li/24dUi9k
     bumps: [{ producto: 'mentoria-emprendimientos', precio: 'oferta-anual', texto: 'Para llevar __la Geometría Sagrada a tu trabajo o tu emprendimiento__. **Solo por hoy**, con tu plan anual.' }],
   },

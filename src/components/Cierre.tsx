@@ -1,83 +1,13 @@
-// Lucian UX/UI Prompt #341 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#341
 // Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044
 // Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237
-// Cierre: red de constelación muy sutil que se conecta al cursor (#341), FAQ acordeón (#044) y título con máscara (#237).
-import { useEffect, useId, useRef, useState } from 'react';
+// Cierre: constelación (Constelacion.tsx), FAQ acordeón (#044) y título con máscara (#237).
+import { useId, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { rgba } from '../lib/tokens';
 import { cierre, faq, clasesYoutube, canalYoutube } from '../content';
 import { ArrowUpRight, Play } from 'lucide-react';
+import { EnlacesFaq } from './site/Bits';
 import { scrollToId } from '../lib/scroll';
-
-function Constelacion() {
-  const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = cv.current!;
-    const cx = canvas.getContext('2d')!;
-    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0, LINK = 96;
-    const PL = 160;
-    type P = { x: number; y: number; vx: number; vy: number };
-    let P: P[] = [];
-    let ptr: { x: number; y: number } | null = null;
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      W = r.width; H = r.height;
-      canvas.width = W * dpr; canvas.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, (W * H) / 14000));
-      LINK = W < 640 ? 74 : 96;
-      P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16 }));
-      draw();
-    };
-    function draw() {
-      cx.clearRect(0, 0, W, H);
-      for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) {
-        const dx = P[a].x - P[b].x, dy = P[a].y - P[b].y;
-        if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
-        const d = Math.hypot(dx, dy);
-        if (d > LINK) continue;
-        cx.strokeStyle = rgba('--c-accent', (1 - d / LINK) * 0.28); cx.lineWidth = 1;
-        cx.beginPath(); cx.moveTo(P[a].x, P[a].y); cx.lineTo(P[b].x, P[b].y); cx.stroke();
-      }
-      if (ptr) {
-        for (const p of P) {
-          const d = Math.hypot(p.x - ptr.x, p.y - ptr.y);
-          if (d > PL) continue;
-          cx.strokeStyle = rgba('--c-paper', (1 - d / PL) * 0.5); cx.lineWidth = 1.2;
-          cx.beginPath(); cx.moveTo(ptr.x, ptr.y); cx.lineTo(p.x, p.y); cx.stroke();
-        }
-      }
-      cx.fillStyle = rgba('--c-paper', 0.4);
-      for (const p of P) { cx.beginPath(); cx.arc(p.x, p.y, 1.5, 0, 6.2832); cx.fill(); }
-    }
-    let vis = false, raf = 0, last = 0;
-    const frame = (now: number) => {
-      raf = 0;
-      if (!vis) return;
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-      for (const p of P) {
-        if (ptr) { const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy); if (d < PL && d > 12) { p.vx += (dx / d) * 22 * dt; p.vy += (dy / d) * 22 * dt; } }
-        const sp = Math.hypot(p.vx, p.vy); if (sp > 24) { p.vx *= 1 - 1.5 * dt; p.vy *= 1 - 1.5 * dt; }
-        p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.x < 0 || p.x > W) { p.vx *= -1; p.x = Math.max(0, Math.min(W, p.x)); }
-        if (p.y < 0 || p.y > H) { p.vy *= -1; p.y = Math.max(0, Math.min(H, p.y)); }
-      }
-      draw();
-      raf = requestAnimationFrame(frame);
-    };
-    const run = () => { if (rm) { draw(); return; } if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; run(); });
-    io.observe(canvas);
-    const sec = canvas.parentElement!;
-    const move = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; if (rm) draw(); };
-    const leave = () => { ptr = null; if (rm) draw(); };
-    sec.addEventListener('pointermove', move); sec.addEventListener('pointerleave', leave);
-    const ro = new ResizeObserver(resize); ro.observe(canvas);
-    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); sec.removeEventListener('pointermove', move); sec.removeEventListener('pointerleave', leave); };
-  }, []);
-  return <canvas ref={cv} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />;
-}
+import { Constelacion } from './Constelacion';
 
 function Faq() {
   const [open, setOpen] = useState(0);
@@ -98,7 +28,7 @@ function Faq() {
             <span className="u044-t">{f.q}</span><span className="u044-pm" aria-hidden="true" />
           </button>
           <div className="u044-body" role="region" id={`${uid}-a${i}`} aria-labelledby={`${uid}-q${i}`}>
-            <div><div className="u044-a"><p>{f.a}</p></div></div>
+            <div><div className="u044-a"><p>{f.a}</p><EnlacesFaq pagina="general" pregunta={f.q} /></div></div>
           </div>
         </div>
       ))}

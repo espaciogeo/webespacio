@@ -3,6 +3,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { FormContacto } from './FormContacto';
 import type { TipoFormulario } from '../../content/formularios';
 import type { MediaRef } from '../../types';
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ENLACES_FAQ } from '../../content/enlaces-faq';
+import { scrollToId } from '../../lib/scroll';
 import { Trazo, type TrazoTipo } from './Trazo';
 
 export function MediaImg({ m, alt = '', sizes = '(min-width: 1024px) 50vw, 100vw', className, eager = false }: { m: MediaRef; alt?: string; sizes?: string; className?: string; eager?: boolean }) {
@@ -99,9 +102,12 @@ function VimeoThumb({ vid, hash }: { vid: string; hash?: string }) {
 
 export function Video({ provider, id, title = 'Video', vertical = false, chico = false }: { provider: string; id: string; title?: string; vertical?: boolean; chico?: boolean }) {
   const [on, setOn] = useState(false);
-  const [vid, hash] = id.split('?h=');
+  // Vimeo privado: '123?h=abc' · YouTube desde un momento: 'codigo?start=1366' (en segundos)
+  const [vid, extra = ''] = id.split('?');
+  const hash = extra.startsWith('h=') ? extra.slice(2) : undefined;
+  const start = extra.startsWith('start=') ? extra.slice(6) : '';
   const src = provider === 'youtube'
-    ? `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`
+    ? `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`
     : `https://player.vimeo.com/video/${vid}?autoplay=1${hash ? `&h=${hash}` : ''}`;
   return (
     <div className={`relative overflow-hidden rounded-[18px] bg-ink ${vertical ? 'aspect-[3/4]' : 'aspect-video'}`}>
@@ -130,8 +136,43 @@ export function Video({ provider, id, title = 'Video', vertical = false, chico =
   );
 }
 
+// Botones al pie de cada respuesta. Los destinos están en content/enlaces-faq.ts.
+const llano = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+export function EnlacesFaq({ pagina, pregunta }: { pagina?: string; pregunta: string }) {
+  // La carta del Club no tiene salidas: ahí solo quedan los enlaces dentro de la misma página.
+  const [cerrada, setCerrada] = useState(false);
+  const caja = useRef<HTMLParagraphElement>(null);
+  const [abajo, setAbajo] = useState<string[]>([]);
+  useEffect(() => { setCerrada(location.pathname.includes('/carta/')); }, []);
+  const lista = (pagina ? ENLACES_FAQ[pagina]?.[pregunta.trim()] ?? [] : []).filter(([, d]) => !cerrada || /^[#~]/.test(d));
+  const buscar = (d: string) => d[0] === '#'
+    ? document.getElementById(d.slice(1))
+    : [...document.querySelectorAll<HTMLElement>('h2, h3, h4')].find((h) => !h.closest('.u044') && llano(h.textContent ?? '').startsWith(llano(d.slice(1)))) ?? null;
+  // La flecha apunta hacia donde está el destino: arriba o abajo de la pregunta.
+  useEffect(() => {
+    const p = caja.current;
+    if (p) setAbajo(lista.map(([, d]) => d).filter((d) => /^[#~]/.test(d) && !!((buscar(d)?.compareDocumentPosition(p) ?? 0) & Node.DOCUMENT_POSITION_PRECEDING)));
+  }, [pregunta]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!lista.length) return null;
+  const ir = (d: string) => (e: React.MouseEvent) => {
+    const el = buscar(d);
+    if (!el) return;
+    e.preventDefault();
+    if (!el.id) el.id = `ir-${llano(d.slice(1)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    scrollToId(el.id, 110);
+  };
+  const cls = 'inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#094372] px-5 text-[15px] font-medium !text-white !no-underline transition-colors hover:bg-[#0b5590]';
+  return (
+    <p ref={caja} className="!mt-4 flex flex-wrap gap-2">
+      {lista.map(([t, d]) => /^[#~]/.test(d)
+        ? <button key={t} type="button" data-ir={d} onClick={ir(d)} className={cls}>{t} {abajo.includes(d) ? <ArrowDown size={16} aria-hidden /> : <ArrowUp size={16} aria-hidden />}</button>
+        : <a key={t} href={d} data-ir={d} {...(/^https?:/.test(d) ? { target: '_blank', rel: 'noopener' } : {})} className={cls}>{t} {/^https?:/.test(d) ? <ArrowUpRight size={16} aria-hidden /> : <ArrowRight size={16} aria-hidden />}</a>)}
+    </p>
+  );
+}
+
 // Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044
-export function Accordion({ items }: { items: { title: string; html?: string; text?: string }[] }) {
+export function Accordion({ items, pagina }: { items: { title: string; html?: string; text?: string }[]; pagina?: string }) {
   const [open, setOpen] = useState(0);
   const uid = useId();
   const qs = useRef<HTMLButtonElement[]>([]);
@@ -150,7 +191,7 @@ export function Accordion({ items }: { items: { title: string; html?: string; te
             <span className="u044-t">{f.title}</span><span className="u044-pm" aria-hidden="true" />
           </button>
           <div className="u044-body" role="region" id={`${uid}-a${i}`} aria-labelledby={`${uid}-q${i}`}>
-            <div><div className="u044-a prose-egs">{f.html ? <div dangerouslySetInnerHTML={{ __html: f.html }} /> : <p>{f.text}</p>}</div></div>
+            <div><div className="u044-a prose-egs">{f.html ? <div dangerouslySetInnerHTML={{ __html: f.html }} /> : <p>{f.text}</p>}<EnlacesFaq pagina={pagina} pregunta={f.title} /></div></div>
           </div>
         </div>
       ))}

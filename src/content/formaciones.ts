@@ -4,6 +4,7 @@
 // Las imágenes se referencian por su URL original (manifest) o como `local:<nombre>` (public/img).
 import { FORM_POSTULA_ESPACIO, FORM_PRODUCTORES } from './formularios';
 import precios from './precios.json';
+import { CAPITULOS } from './lectores';
 
 const GHL = 'https://assets.cdn.filesafe.space/WGytKrOBaLvxQONqxC4s/media/';
 const WPU = 'https://espaciodegeometriasagrada.com/wp-content/uploads/';
@@ -982,4 +983,9 @@ export const pagoPendiente = page({ slug: 'pago-pendiente', path: '/pago-pendien
 export const consultaRecibida = page({ slug: 'consulta-recibida', path: '/consulta-recibida/', title: 'Consulta recibida', source: 'Formulario propio', seo: { title: 'Consulta recibida', description: '' }, sections: [], noindex: true });
 export const claseGracias = page({ slug: 'clase-gratuita-gracias', path: '/clase-gratuita/gracias/', title: 'Ya estás anotada/o a la clase gratuita', source: 'Formulario propio', seo: { title: 'Clase gratuita · Ya estás anotada/o', description: '' }, sections: [], noindex: true });
 export const clubBienvenida = page({ slug: 'club-bienvenida', path: '/club-de-geometras/bienvenida/', title: 'Te damos la bienvenida al Club de Geómetras', source: 'Formulario propio (reemplaza Google Forms)', seo: { title: 'Bienvenida al Club de Geómetras', description: '' }, sections: [], noindex: true });
-export const externas = [armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];
+// Resultado de la encuesta de la home (21/12/2026). Sin indexar. Diseño en src/pages/TuRecomendacion.tsx.
+export const tuRecomendacion = page({ slug: 'tu-recomendacion', path: '/tu-recomendacion/', title: 'Tu recomendación', source: 'Encuesta de la home', seo: { title: 'Tu recomendación', description: '' }, sections: [], noindex: true });
+// Zona de lectores del libro (22/12/2026). Sin indexar: se entra con el QR y la palabra clave. Diseño en src/pages/Lectores.tsx.
+const lectores = [['', 'Recursos para lectores del libro'], ['bienvenida', 'Te damos la bienvenida'], ...CAPITULOS.map((c) => [c.id, c.t])]
+  .map(([id, t]) => page({ slug: `lectores${id ? `-${id}` : ''}`, path: `/lectores/${id ? `${id}/` : ''}`, title: t, source: 'libro.espaciodegeometriasagrada.com', seo: { title: `${t} · Zona de lectores`, description: '' }, sections: [], noindex: true }));
+export const externas = [...lectores, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

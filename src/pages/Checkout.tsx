@@ -3,6 +3,7 @@
 // El email sí: viaja precargado al medio de pago, así no lo escribe dos veces.
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Lock } from 'lucide-react';
+import { PROVINCIAS, costoEnvio, type ModoEnvio } from '../content/envios';
 import { PRODUCTOS, TRANSFERENCIA, MONEDA, regiones, bumpsDe, formatoPrecio, type Region } from '../content/productos';
 
 // Resaltados del catálogo: **negrita** · __negrita cursiva__ · [[negrita cursiva azul]]
@@ -20,17 +21,26 @@ const ETIQUETA: Record<Region, { t: string; x: string }> = {
   eur: { t: 'España / Europa', x: 'Euros · tarjeta' },
 };
 
+// En localhost no se cobra: /api/pagar devuelve esto en vez del link de pago, para poder recorrer todo el camino.
+type Prueba = { prueba: true; medio: string; vuelta: string; pendiente: string; rechazado: string; link?: string };
+
 export default function Checkout() {
   const [id, setId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [region, setRegion] = useState<Region>('ar');
+  const [prueba, setPrueba] = useState<Prueba | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     setId(q.get('p'));
+    const r = q.get('r'); // ?r=ar|usd|eur: llega con el país ya elegido en la página anterior
+    if (r === 'ar' || r === 'usd' || r === 'eur') setRegion(r);
     if (q.get('error')) setError('El pago no se completó. Podés intentarlo de nuevo.');
   }, []);
   const p = id ? PRODUCTOS[id] : undefined;
 
-  const [region, setRegion] = useState<Region>('ar');
+  const [provincia, setProvincia] = useState('');
+  const [cp, setCp] = useState('');
+  const [modo, setModo] = useState<ModoEnvio>('domicilio');
   const [transf, setTransf] = useState(false);
   const [bumps, setBumps] = useState<string[]>([]);
   const [email, setEmail] = useState('');
@@ -41,7 +51,8 @@ export default function Checkout() {
   const moneda = MONEDA[region];
   const bumpsDisp = p ? bumpsDe(p, region) : [];
   const sel = bumpsDisp.filter((b) => bumps.includes(b.producto));
-  const total = p ? (p.precios.base[moneda] ?? 0) + sel.reduce((s, b) => s + b.monto, 0) : 0;
+  const envio = p?.envio ? costoEnvio({ provincia, cp, modo }) : 0;
+  const total = p ? (p.precios.base[moneda] ?? 0) + (envio ?? 0) + sel.reduce((s, b) => s + b.monto, 0) : 0;
   // Lo que se sigue cobrando después de hoy: el producto (si es suscripción y no va por link fijo) + bumps con suscripción.
   const baseCada = p && p.precios.base.cada && !(region === 'ar' && p.linkAR) ? [{ producto: p.id, nombre: p.nombre, monto: p.precios.base[moneda] ?? 0, cada: p.precios.base.cada }] : [];
   const recurrentes = [...baseCada, ...sel.filter((b) => b.cada)];
@@ -59,11 +70,13 @@ export default function Checkout() {
     e.preventDefault();
     setError('');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError('Revisá tu email: ahí te llega el comprobante.'); return; }
+    if (envio === null) { setError('Completá la provincia y el código postal (4 números) para calcular el envío.'); return; }
     if (transf) return;
     setBusy(true);
     try {
-      const r = await fetch('/api/pagar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region }) });
+      const r = await fetch('/api/pagar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region, ...(p.envio ? { envio: { provincia, cp: cp.trim(), modo } } : {}) }) });
       const d = await r.json().catch(() => ({}));
+      if (d.prueba) { setPrueba(d as Prueba); setBusy(false); return; }
       if (!r.ok || !d.url) throw new Error(d.error || 'No pudimos iniciar el pago. Probá de nuevo.');
       location.href = d.url;
     } catch (err) { setError(err instanceof Error ? err.message : 'No pudimos iniciar el pago.'); setBusy(false); }
@@ -125,6 +138,27 @@ export default function Checkout() {
           </div>
         </fieldset>
 
+        {p.envio && (
+          <fieldset className="mt-6">
+            <legend className="text-small font-medium text-ink-2">Envío por Andreani</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_130px]">
+              <select aria-label="Provincia" value={provincia} onChange={(e) => setProvincia(e.target.value)} className="h-14 w-full min-w-0 rounded-[16px] border-0 bg-white px-4 text-body text-ink outline-none ring-1 ring-[var(--hair)] focus:ring-2 focus:ring-[#094372]"><option value="">Provincia *</option>{PROVINCIAS.map((x) => <option key={x}>{x}</option>)}</select>
+              <input aria-label="Código postal" value={cp} onChange={(e) => setCp(e.target.value)} maxLength={8} autoComplete="postal-code" placeholder="C. postal *" className="h-14 w-full min-w-0 rounded-[16px] border-0 bg-white px-4 text-body text-ink outline-none ring-1 ring-[var(--hair)] focus:ring-2 focus:ring-[#094372]" />
+            </div>
+            <div className="mt-2 grid gap-2">
+              {([['domicilio', 'A tu domicilio'], ['sucursal', 'Retirás en una sucursal de Andreani']] as const).map(([m, t]) => {
+                const costo = costoEnvio({ provincia, cp, modo: m });
+                return (
+                  <label key={m} className={`flex cursor-pointer items-center gap-3 rounded-[16px] bg-white p-4 ring-1 ${modo === m ? 'ring-2 ring-[#094372]' : 'ring-[var(--hair)]'}`}>
+                    <input type="radio" name="envio" className="accent-[#094372]" checked={modo === m} onChange={() => setModo(m)} />
+                    <span className="flex-1 text-ink">{t}</span><b className="text-ink">{costo === null ? '' : formatoPrecio(costo, 'ARS')}</b>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
         {datosTransf && (
           <label className="mt-4 flex cursor-pointer items-center gap-3 text-small text-ink-2">
             <input type="checkbox" className="h-4 w-4 accent-[#094372]" checked={transf} onChange={(e) => setTransf(e.target.checked)} /> Prefiero pagar por transferencia bancaria
@@ -151,7 +185,19 @@ export default function Checkout() {
           </button>
         )}
         {error && <p role="alert" className="mt-3 text-small text-error">{error}</p>}
-        <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3"><Lock size={14} aria-hidden /> Pagás en la pantalla segura de {region === 'ar' ? 'Mercado Pago' : 'Stripe'} y volvés directo {p.vuelta.startsWith('http') ? 'a completar tu ingreso' : 'a tu descarga'}. 15 días de garantía.</p>
+        {prueba && (
+          <div role="status" className="mt-5 rounded-[18px] bg-white p-5 ring-2 ring-[#66CC99]">
+            <b className="block font-display text-[19px] text-ink">Prueba en tu compu: no se cobró nada</b>
+            <p className="mt-2 text-small text-ink-2">En la web, acá se abre {prueba.medio} para pagar {formatoPrecio(total, moneda)}. Elegí qué querés ver:</p>
+            <div className="mt-4 grid gap-2">
+              <a href={prueba.vuelta} className="btn btn-primary justify-center">Si el pago sale bien</a>
+              <a href={prueba.pendiente} className="btn btn-ghost justify-center">Si el pago queda pendiente</a>
+              <a href={prueba.rechazado} className="btn btn-ghost justify-center">Si el pago se rechaza</a>
+              {prueba.link && <a href={prueba.link} target="_blank" rel="noopener" className="py-2 text-center text-small text-ink-2 underline underline-offset-4">Ver el link real de Mercado Pago (este sí cobra)</a>}
+            </div>
+          </div>
+        )}
+        <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3"><Lock size={14} aria-hidden /> Pagás en la pantalla segura de {region === 'ar' ? 'Mercado Pago' : 'Stripe'} y volvés directo {p.id.startsWith('club-') ? 'a completar tu ingreso' : p.id === 'libro' ? 'a cargar tu dirección' : 'a tu descarga'}.{p.id === 'club-clase' || p.id === 'libro' ? '' : ' 15 días de garantía.'}</p>
       </form>
     </section>
   );

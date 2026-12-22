@@ -35,14 +35,14 @@ export function Solidos() {
     <section ref={wrap} aria-labelledby="solidos-title" className="relative bg-night text-paper" style={{ height: '260svh' }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Guías de construcción en azul: circunferencia circunscrita y ejes */}
-        <svg className="pointer-events-none absolute left-1/2 top-[50%] h-[min(52svh,86vw)] w-[min(52svh,86vw)] -translate-x-1/2 -translate-y-1/2 lg:left-[62%] lg:top-1/2 lg:h-[min(84svh,52vw)] lg:w-[min(84svh,52vw)]" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true">
+        <svg className="pointer-events-none absolute left-1/2 top-[59%] h-[min(44svh,86vw)] w-[min(44svh,86vw)] -translate-x-1/2 -translate-y-1/2 lg:left-[74%] lg:top-[54%] lg:h-[min(78svh,46vw)] lg:w-[min(78svh,46vw)]" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true">
           <g fill="none" stroke="rgb(var(--c-accent) / .42)" strokeWidth="1" style={{ vectorEffect: 'non-scaling-stroke' }}>
             <circle r="1.04" vectorEffect="non-scaling-stroke" />
             <path d="M-1.18 0H1.18M0 -1.18V1.18" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />
           </g>
           <text x="0.74" y="-0.8" fill="rgb(var(--c-accent) / .85)" fontSize="0.045" style={{ fontFamily: 'var(--font-mono)' }}>R = 1</text>
         </svg>
-        <div className="absolute left-1/2 top-[50%] h-[min(52svh,86vw)] w-[min(52svh,86vw)] -translate-x-1/2 -translate-y-1/2 lg:left-[62%] lg:top-1/2 lg:h-[min(84svh,52vw)] lg:w-[min(84svh,52vw)]">
+        <div className="absolute left-1/2 top-[59%] h-[min(44svh,86vw)] w-[min(44svh,86vw)] -translate-x-1/2 -translate-y-1/2 lg:left-[74%] lg:top-[54%] lg:h-[min(78svh,46vw)] lg:w-[min(78svh,46vw)]">
           {near && gl && (
             <Suspense fallback={null}>
               <SolidsCanvas prog={prog} reduced={reduced} />
@@ -50,30 +50,23 @@ export function Solidos() {
           )}
         </div>
 
-        <div className="wrap relative flex h-full flex-col pb-16 pt-28 lg:justify-center lg:py-32">
-          <div className="lg:max-w-[38%]">
-            <p className="kicker !text-paper/60"><b className="!text-paper">04</b> · {solidosIntro.kicker}</p>
-            <h2 id="solidos-title" className="h-section mt-3" style={{ fontSize: 'clamp(34px, 4.8vw, 80px)' }}>{solidosIntro.titulo}</h2>
-            <p className="mt-4 hidden max-w-[40ch] text-[18px] text-paper/70 lg:block">{solidosIntro.texto}</p>
+        {/* El texto queda quieto y siempre entra completo: los tamaños salen del alto de la pantalla (svh). Solo cambia el sólido. */}
+        <div className="wrap relative flex h-full flex-col pb-16 pt-28 lg:justify-center lg:pb-[3svh] lg:pt-[92px]">
+          <div className="lg:max-w-[44%]">
+            <p className="kicker !text-paper/60">{solidosIntro.kicker}</p>
+            <h2 id="solidos-title" className="h-section mt-3 text-[clamp(32px,9vw,56px)] lg:mt-[1.4svh] lg:text-[clamp(26px,min(3.5vw,7svh),68px)]" style={{ lineHeight: 1.05 }}>{solidosIntro.titulo}</h2>
+            <p className="mt-[1.8svh] hidden max-w-[54ch] text-[clamp(14px,2.3svh,18px)] leading-snug text-paper/70 lg:block">{solidosIntro.texto}</p>
             {/* qué es C · V · A */}
-            <p className="mt-4 max-w-[40ch] text-[16px] leading-relaxed text-paper/70"><b className="font-medium text-paper">{solidosIntro.cva.split(':')[0]}:</b>{solidosIntro.cva.slice(solidosIntro.cva.indexOf(':') + 1)}</p>
+            <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-paper/70 lg:mt-[1.4svh] lg:text-[clamp(13px,2svh,16px)] lg:leading-snug"><b className="font-medium text-paper">{solidosIntro.cva.split(':')[0]}:</b>{solidosIntro.cva.slice(solidosIntro.cva.indexOf(':') + 1)}</p>
           </div>
 
-          {/* Lista completa (desktop) */}
-          <ol className="mt-10 hidden max-w-[38%] lg:block">
+          {/* Los 5 sólidos, siempre a la vista (desktop) */}
+          <ol className="mt-[2.4svh] hidden max-w-[44%] lg:block">
             {solidos.map((x, i) => (
-              <li key={x.nombre} className="border-t border-paper/15 py-3 transition-opacity duration-500" style={{ opacity: i === cur ? 1 : 0.38 }}>
-                <div className="flex items-baseline gap-4">
-                  <span className="mono text-sm text-paper/60">0{i + 1}</span>
-                  <span className="font-display text-[28px] font-bold tracking-[-0.03em]">{x.nombre}</span>
-                  <span className="mono ml-auto text-sm text-accent">{x.elemento}</span>
-                </div>
-                <div className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: i === cur ? '1fr' : '0fr' }}>
-                  <p className="mono overflow-hidden pl-9 text-[14px] text-paper/75">
-                    <span className="block pt-2">C {x.caras} · V {x.vertices} · A {x.aristas} · caras: {x.cara}</span>
-                    <span className="block pb-1 text-paper/45">C − A + V = {x.caras - x.aristas + x.vertices}</span>
-                  </p>
-                </div>
+              <li key={x.nombre} className="flex items-baseline gap-4 border-t border-paper/15 py-[1.15svh] transition-opacity duration-500" style={{ opacity: i === cur ? 1 : 0.42 }}>
+                <span className="font-display text-[clamp(17px,3.3svh,28px)] font-bold leading-none tracking-[-0.03em]">{x.nombre}</span>
+                <span className="mono text-[clamp(12px,1.8svh,14px)] text-accent">{x.elemento}</span>
+                <span className="mono ml-auto whitespace-nowrap text-[clamp(12px,1.8svh,14px)] text-paper/75">C {x.caras} · V {x.vertices} · A {x.aristas}</span>
               </li>
             ))}
           </ol>

@@ -177,12 +177,29 @@
      "text": "PREGUNTAS FRECUENTES"
     },
     {
-     "t": "text",
-     "html": "<p><strong>¿Requiero de algún conocimiento previo para hacer este curso?<br></strong>No! Solo necesitas de tu PC, conexión a Internet, parlantes o auriculares y muchas ganas de aprender.</p><p><strong>¿Cuanto dura este curso?<br></strong>Este curso esta pensado para que lo sigas a tu tiempo, sin prisa y sin pausa. Podrás ver los módulos cuantas veces quieras, y el mismo te quedará a ti de por vida. Es decir, que podrás volver a ver el material cuando quieras.</p><p><strong>¿Este curso cuenta con certificado?</strong><br>Al finalizar el mismo, tendrás que enviarnos unos ejercicios y luego, te enviaremos un certificado de realización del curso. Este certificado solo confirma tu asistencia, más no es aval para realizar talleres o cursos, ya que este es sólo para quienes realizan la Formación profesional en Geometría Sagrada.</p>"
-    },
-    {
-     "t": "text",
-     "html": "<p><strong>¿Cómo es el medio de pago?<br></strong>Si vives en Argentina, puedes abonar en pesos argentinos y en cuotas con tu tarjeta de crédito, en un sólo pago con tarjeta de débito, o bien, en efectivo con Rapipago o Pagofácil. <br>Si vives fuera de Argentina, puedes abonar en dólares o el equivalente en tu moneda local, a través de Paypal y con Tarjeta de crédito.</p><p><strong>Vivo fuera de Argentina, y no tengo tarjeta de crédito: ¿Qué puedo hacer?<br></strong>Busca entre tus amigos, familiares y colegas si alguien puede hacer la compra por ti, y en caso que no tengas ese recurso, escríbenos a info@espaciodegeometriasagrada.com para que evaluemos tus posibilidades.</p>"
+     "t": "accordion",
+     "items": [
+      {
+       "title": "¿Requiero de algún conocimiento previo para hacer este curso?",
+       "html": "<p>No! Solo necesitas de tu PC, conexión a Internet, parlantes o auriculares y muchas ganas de aprender.</p>"
+      },
+      {
+       "title": "¿Cuanto dura este curso?",
+       "html": "<p>Este curso esta pensado para que lo sigas a tu tiempo, sin prisa y sin pausa. Podrás ver los módulos cuantas veces quieras, y el mismo te quedará a ti de por vida. Es decir, que podrás volver a ver el material cuando quieras.</p>"
+      },
+      {
+       "title": "¿Este curso cuenta con certificado?",
+       "html": "<p>Al finalizar el mismo, tendrás que enviarnos unos ejercicios y luego, te enviaremos un certificado de realización del curso. Este certificado solo confirma tu asistencia, más no es aval para realizar talleres o cursos, ya que este es sólo para quienes realizan la Formación profesional en Geometría Sagrada.</p>"
+      },
+      {
+       "title": "¿Cómo es el medio de pago?",
+       "html": "<p>Si vives en Argentina, puedes abonar en pesos argentinos y en cuotas con tu tarjeta de crédito, en un sólo pago con tarjeta de débito, o bien, en efectivo con Rapipago o Pagofácil. <br/>Si vives fuera de Argentina, puedes abonar en dólares o el equivalente en tu moneda local, a través de Paypal y con Tarjeta de crédito.</p>"
+      },
+      {
+       "title": "Vivo fuera de Argentina, y no tengo tarjeta de crédito: ¿Qué puedo hacer?",
+       "html": "<p>Busca entre tus amigos, familiares y colegas si alguien puede hacer la compra por ti, y en caso que no tengas ese recurso, escríbenos a info@espaciodegeometriasagrada.com para que evaluemos tus posibilidades.</p>"
+      }
+     ]
     }
    ]
   },

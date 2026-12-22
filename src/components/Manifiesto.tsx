@@ -3,8 +3,10 @@
 // Párrafo que se llena de tinta con el scroll (#260) + subrayado a mano sobre la palabra clave (#392).
 import { useEffect, useMemo, useRef } from 'react';
 import { useScroll } from 'framer-motion';
-import { manifiesto } from '../content';
+import { ArrowRight } from 'lucide-react';
+import { links, manifiesto } from '../content';
 import { Img } from '../lib/Img';
+import { Sello } from './Sello';
 
 const NS = 'http://www.w3.org/2000/svg';
 const j = (n: number) => (Math.random() - 0.5) * 2 * n;
@@ -14,8 +16,7 @@ export function Manifiesto() {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const words = useRef<HTMLSpanElement[]>([]);
-  const pg = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end end'] });
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ['start 0.85', 'end 0.75'] });
 
   const tokens = useMemo(() => {
     const out: { w: string; em: boolean }[] = [];
@@ -57,7 +58,6 @@ export function Manifiesto() {
         const v = Math.max(0, Math.min(1, f - i));
         w.style.setProperty('--f', v.toFixed(2));
       });
-      if (pg.current) pg.current.style.transform = `scaleY(${Math.min(1, t * 1.15).toFixed(3)})`;
       const on = f - markIdx >= 1;
       if (on !== drawn) { drawn = on; draw(on); }
     };
@@ -69,15 +69,12 @@ export function Manifiesto() {
   }, [scrollYProgress, tokens]);
 
   return (
-    <section ref={wrap} aria-label="Manifiesto" className="relative" style={{ height: '150svh' }}>
-      <div className="flor-bg sticky top-0 bg-paper flex h-[100svh] items-center overflow-hidden">
-        <div className="wrap grid w-full grid-cols-12 items-start gap-x-4 gap-y-8">
-          <div className="col-span-12 flex items-center gap-4 lg:col-span-2 lg:flex-col lg:items-start">
-            <p className="kicker">{manifiesto.kicker}</p>
-            <span className="u260-pg hidden lg:mt-6 lg:block" aria-hidden="true"><i ref={pg} /></span>
-          </div>
-          <div ref={box} className="relative col-span-12 lg:col-span-8">
-            <p className="m-0 font-display font-bold tracking-[-0.03em]" style={{ fontSize: 'clamp(30px, 4.3vw, 68px)', lineHeight: 1.1 }}>
+    <section ref={wrap} aria-label="Manifiesto" className="flor-bg relative bg-paper">
+      <div className="wrap grid grid-cols-12 items-center gap-x-8 gap-y-10 py-[9svh]">
+        <div className="col-span-12 lg:col-span-7">
+          <p className="kicker">{manifiesto.kicker}</p>
+          <div ref={box} className="relative mt-5">
+            <p className="m-0 font-display font-bold tracking-[-0.03em]" style={{ fontSize: 'clamp(30px, 4vw, 66px)', lineHeight: 1.1 }}>
               {tokens.map((t, i) => (
                 <span key={i}>
                   {i > 0 && ' '}
@@ -87,12 +84,14 @@ export function Manifiesto() {
             </p>
             <svg ref={svg} className="u392-svg" aria-hidden="true" />
           </div>
-          <figure className="col-span-6 col-start-7 -mt-2 hidden sm:block lg:col-span-2 lg:col-start-11 lg:mt-24">
-            <div className="aspect-[4/3] overflow-hidden rotate-[1.5deg] shadow-[0_18px_30px_-20px_var(--shadow-strong)]">
-              <Img name="home-manifiesto" alt="Vesica piscis trazada a lápiz sobre papel" sizes="(min-width:1024px) 16vw, 45vw" className="h-full w-full object-cover" />
-            </div>
-            <figcaption className="kicker mt-3 !normal-case !tracking-normal">{manifiesto.nota}</figcaption>
-          </figure>
+        </div>
+        {/* El libro, con foto de la presentación (7/11/2026): lleva a /libro/ */}
+        <div className="relative col-span-12 mx-auto w-full max-w-[430px] lg:col-span-4 lg:col-start-9">
+          <a href={links.libro} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px]" aria-label="Conocé el libro Geometría Sagrada">
+            <Img name="libro-presentacion" alt="El libro Geometría Sagrada en la presentación, con Monique Dumoulin detrás" sizes="(min-width:1024px) 30vw, 90vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="btn btn-primary absolute bottom-5 right-5">Conocé el libro <ArrowRight size={18} aria-hidden /></span>
+          </a>
+          <Sello className="absolute -left-5 -top-6 w-[128px] sm:-left-12 sm:w-[150px]" />
         </div>
       </div>
     </section>
