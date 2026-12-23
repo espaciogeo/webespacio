@@ -44,7 +44,7 @@ export function MaskTitle({ text, className = '', style, lineas }: { text: strin
 
 export function PageHero({ kicker, title, lede, trazo, children, facts, subtitle, alineado, image, breadcrumb }: { kicker: string; title: string; lede?: string; trazo: TrazoTipo; children?: React.ReactNode; facts?: { label: string; value: string }[]; subtitle?: string; alineado?: 'centro'; image?: MediaRef | null; breadcrumb?: { label: string; href: string }[] }) {
   return (
-    <section className={`wrap relative grid grid-cols-12 gap-x-4 gap-y-8 pb-[7svh] pt-28 sm:pt-32 lg:pt-36 ${alineado ? 'items-center' : 'items-end lg:min-h-[64svh]'}`}>
+    <section className={`wrap relative grid grid-cols-12 gap-x-4 gap-y-8 pb-[7svh] tope ${alineado ? 'items-center' : 'items-end'}`}>
       <div className={`col-span-12 min-w-0 lg:col-span-8 ${alineado ? 'lg:-translate-y-10' : ''}`}>
         {breadcrumb && (
           <nav aria-label="Ruta" className="mb-5">

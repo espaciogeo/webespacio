@@ -22,7 +22,10 @@
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/hoy-empieza-algo-nuevo",
   "aboutBook": false,
-  "trazo": "semilla"
+  "trazo": "semilla",
+  "fotos": [
+   "***Los tres cuerpos***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -47,7 +50,12 @@
   "readingMinutes": 10,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/02-aprendiendo-a-reconocer-el-cuerpo",
   "aboutBook": false,
-  "trazo": "toro"
+  "trazo": "toro",
+  "fotos": [
+   "***El cuerpo y su campo***: ilustración del ***Espacio de Geometría Sagrada***.",
+   "***Vesica piscis y mandorlas***: círculos de cosecha de Fox Hill, Inglaterra, 2015 (con agradecimiento a ***Lucy Pringle***, según la imagen original) y pinturas de iglesias medievales. Collage de internet, autor sin identificar.",
+   "***Las figuras de la Geometría Sagrada***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -72,7 +80,10 @@
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/por-que-tu-ansiedad-regresa",
   "aboutBook": false,
-  "trazo": "ondas"
+  "trazo": "ondas",
+  "fotos": [
+   "***Toma de conciencia***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -97,7 +108,12 @@
   "readingMinutes": 9,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/04-el-dia-que-todo-cambio",
   "aboutBook": false,
-  "trazo": "vesica"
+  "trazo": "vesica",
+  "fotos": [
+   "***Vesica piscis***: ilustración del ***Espacio de Geometría Sagrada***.",
+   "***Trazos en papel***: archivo del ***Espacio de Geometría Sagrada***.",
+   "Los dos logos del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -122,7 +138,11 @@
   "readingMinutes": 8,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/05-lo-que-mi-nieta-me-enseno-sobre",
   "aboutBook": false,
-  "trazo": "casa"
+  "trazo": "casa",
+  "fotos": [
+   "Portada: ***estudiante trazando***, en una de nuestras experiencias presenciales.",
+   "***Lectura de los 9 sectores***: cuadro del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -147,7 +167,11 @@
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/06-lo-que-platon-sabia-y-que-puedes",
   "aboutBook": false,
-  "trazo": "estrella"
+  "trazo": "estrella",
+  "fotos": [
+   "Portada: ***Platón***, ilustración digital, autor sin identificar.",
+   "***El cuerpo en los cinco sólidos***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -172,7 +196,10 @@
   "readingMinutes": 2,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/07-lo-que-movia-agua-en-el-desierto",
   "aboutBook": false,
-  "trazo": "espiral"
+  "trazo": "espiral",
+  "fotos": [
+   "Portada: ***Machu Picchu***, Perú. Imagen de internet, autor sin identificar."
+  ]
  },
  {
   "kind": "news",
@@ -197,7 +224,11 @@
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/08-los-alquimistas-del-pasado-y-del",
   "aboutBook": false,
-  "trazo": "triangulo"
+  "trazo": "triangulo",
+  "fotos": [
+   "Portada: ***octaedros construidos en clase***, en una de nuestras experiencias presenciales.",
+   "***Trazando con compás***: en una de nuestras experiencias presenciales."
+  ]
  },
  {
   "kind": "news",
@@ -222,7 +253,11 @@
   "readingMinutes": 2,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/09-lo-que-paso-una-noche-con-el-cubo",
   "aboutBook": false,
-  "trazo": "metatron"
+  "trazo": "metatron",
+  "fotos": [
+   "Portada: ***Estrella Madre*** construida con varillas, ***Espacio de Geometría Sagrada***.",
+   "***Los sólidos en el Cubo de Metatrón***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -247,7 +282,11 @@
   "readingMinutes": 6,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/10-tu-espacio-te-habla-lo-estas-escuchando",
   "aboutBook": false,
-  "trazo": "casa"
+  "trazo": "casa",
+  "fotos": [
+   "Portada: ***edificios de vidrio al atardecer***, foto de ***Tyran Brian***, en [***Shutterstock***](https://www.shutterstock.com/image-photo/two-glass-buildings-sunset-space-between-2624705413).",
+   "***Los 9 sectores***: cuadro del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -272,7 +311,11 @@
   "readingMinutes": 5,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/11-lo-que-las-catedrales-sabian-sobre",
   "aboutBook": false,
-  "trazo": "ondas"
+  "trazo": "ondas",
+  "fotos": [
+   "Portada: ***rosetones y figuras del sonido***, collage de internet, autor sin identificar.",
+   "***Cristales de agua***: imagen de internet vinculada al trabajo de ***Masaru Emoto***, autor sin confirmar."
+  ]
  },
  {
   "kind": "news",
@@ -297,7 +340,12 @@
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/12-la-capilla-que-guarda-una-partitura",
   "aboutBook": false,
-  "trazo": "ondas"
+  "trazo": "ondas",
+  "fotos": [
+   "Portada: ***Capilla de Rosslyn***, Escocia. Foto de ***Angie Castells***, en [***Mas Edimburgo***](https://masedimburgo.com/visitar-la-capilla-de-rosslyn-edimburgo/).",
+   "***Catedral de Chartres***, Francia: imagen de internet, autor sin identificar.",
+   "***Cristales de agua***: imagen de internet vinculada al trabajo de ***Masaru Emoto***, autor sin confirmar."
+  ]
  },
  {
   "kind": "news",
@@ -322,7 +370,11 @@
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/13-cuando-la-forma-es-medicina",
   "aboutBook": false,
-  "trazo": "toro"
+  "trazo": "toro",
+  "fotos": [
+   "Ilustraciones del ***Espacio de Geometría Sagrada***.",
+   "***Monique Dumoulin*** con un sólido, en una de sus clases."
+  ]
  },
  {
   "kind": "news",
@@ -347,7 +399,10 @@
   "readingMinutes": 4,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/14-el-hilo-invisible-que-conecta",
   "aboutBook": false,
-  "trazo": "laberinto"
+  "trazo": "laberinto",
+  "fotos": [
+   "Portada: ***laberinto de piedras***, foto del archivo del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -575,7 +630,7 @@
     "name": "Pablo Pettinaroli"
    }
   ],
-  "image": null,
+  "image": "substack:news-20-portada",
   "categories": [
    "news-geometrico"
   ],
@@ -583,7 +638,11 @@
   "readingMinutes": 3,
   "substackUrl": "https://espaciodegeometriasagrada.substack.com/p/20-conectar-los-puntos-hacia-atras",
   "aboutBook": true,
-  "trazo": "fruto"
+  "trazo": "fruto",
+  "fotos": [
+   "Portada: ***Cubo de Metatrón*** de ***María Alejandra Palau***, estudiante, entregado en 2025 en su Profundización de Trazos de la [***Formación Profesional en Geometría Sagrada***](/formaciones/formacion-profesional/).",
+   "***Los sólidos en el Cubo de Metatrón***: ilustración del ***Espacio de Geometría Sagrada***."
+  ]
  },
  {
   "kind": "news",
@@ -600,7 +659,7 @@
     "name": "Pablo Pettinaroli"
    }
   ],
-  "image": null,
+  "image": "substack:news-21-1",
   "categories": [
    "news-geometrico"
   ],
@@ -610,8 +669,9 @@
   "aboutBook": false,
   "trazo": "casa",
   "fotos": [
-   "***Vivos Geométricos***: imagen de las transmisiones en [***YouTube***](https://www.youtube.com/playlist?list=PLE3GOMetu_2E)."
-  ]
+   "Portada: ***Vivos Geométricos***: imagen de las transmisiones en [***YouTube***](https://www.youtube.com/playlist?list=PLE3GOMetu_2E)."
+  ],
+  "imageEntera": true
  },
  {
   "kind": "news",
@@ -900,7 +960,8 @@
   "readingMinutes": 2,
   "aboutBook": false,
   "fotos": [
-   "Portada: ***trazo del Tubo Toro***, en una de nuestras experiencias presenciales."
+   "Portada: ***trazo del Tubo Toro***, en una de nuestras experiencias presenciales.",
+   "***Rosetón de una iglesia***: imagen de internet, autor sin identificar."
   ],
   "trazo": "toro",
   "imageEntera": true

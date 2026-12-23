@@ -83,7 +83,7 @@ export const ENLACES_FAQ: Record<string, Record<string, EnlaceFaq[]>> = {
     '¿Qué pasa si adquiero mi entrada y luego no puedo asistir?': [['Escribinos', '/contacto/?asunto=Cambio%20de%20entrada']],
   },
   '/formaciones/experiencias/productores/': {
-    '¿Quién cobra las entradas?': [['Hacer la cuenta', '~Hacé tu cuenta']],
+    '¿Quién cobra las entradas?': [['Ver los números', '#numeros']],
     '¿Qué pasa si no se llega al cupo mínimo?': [['Ver los cuatro pasos', '~Cuatro pasos']],
     '¿Se puede combinar con otra ciudad?': [['Ir al formulario', '#formulario']],
     '¿Qué espacio necesito?': [['Ver qué pone cada uno', '~Vos conocés tu ciudad']],

@@ -8,6 +8,7 @@ import { Accordion } from '../components/site/Bits';
 import { armarOrigen, enviarFormulario, useAntiSpam } from '../components/site/FormContacto';
 import { Horarios, momento } from '../components/site/ProximaClase';
 import { GRACIAS_CLASE, PROXIMA_CLASE_GRATUITA as C } from '../content/formularios';
+import { Telefono } from '../components/site/Telefono';
 import { Img } from '../lib/Img';
 
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
@@ -25,7 +26,7 @@ const PREGUNTAS_CLASE = [
 ];
 
 // Dibujitos de "En esta clase vas a aprender", en el orden de PROXIMA_CLASE_GRATUITA.aprende.
-function Dibujito({ n }: { n: number }) {
+export function Dibujito({ n }: { n: number }) {
   const v = { stroke: 'var(--ochre)' }, P = (k: number, r: number, c = 50) => [c + r * Math.cos((k * Math.PI) / 3 - Math.PI / 2), c + r * Math.sin((k * Math.PI) / 3 - Math.PI / 2)] as const;
   return (
     <svg viewBox="0 0 100 100" className="h-24 w-24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -38,7 +39,7 @@ function Dibujito({ n }: { n: number }) {
   );
 }
 
-function CuentaRegresiva() {
+export function CuentaRegresiva({ claro = false }: { claro?: boolean }) {
   const d = momento();
   const [falta, setFalta] = useState<number | null>(null);
   useEffect(() => {
@@ -54,9 +55,9 @@ function CuentaRegresiva() {
   return (
     <div className="flex gap-2" aria-label="Falta para la clase">
       {partes.map(([n, l]) => (
-        <div key={l} className="w-[72px] rounded-[16px] bg-ink px-2 py-3 text-center text-paper">
+        <div key={l} className={`w-[72px] rounded-[16px] px-2 py-3 text-center ${claro ? 'bg-white text-[#094372]' : 'bg-ink text-paper'}`}>
           <p className="font-display text-[30px] font-semibold leading-none" style={{ fontVariantNumeric: 'tabular-nums' }}>{String(n).padStart(2, '0')}</p>
-          <p className="mt-1 text-[12px] uppercase tracking-[0.06em] text-paper/70">{l}</p>
+          <p className="mt-1 text-[12px] uppercase tracking-[0.06em] opacity-70">{l}</p>
         </div>
       ))}
     </div>
@@ -122,7 +123,7 @@ function Inscripcion({ id }: { id?: string }) {
           <fieldset className="grid gap-1.5"><legend className="mb-1 text-small font-medium text-ink-2">¿Es la primera vez que estudiás Geometría Sagrada?</legend>{['Sí, es la primera vez', 'No, ya estudié'].map((v) => opcion('primera', v))}</fieldset>
           <fieldset className="grid gap-1.5"><legend className="mb-1 text-small font-medium text-ink-2">¿Cómo nos conociste?</legend>{['Es la primera vez que los conozco', 'Los conozco de las redes', 'Ya hice cosas con ustedes', 'Me lo recomendó alguien'].map((v) => opcion('conociste', v))}</fieldset>
           <label className="flex items-start gap-2 text-body text-ink"><input type="checkbox" checked={whats} onChange={(e) => setWhats(e.target.checked)} className="mt-1 h-4 w-4 accent-[#094372]" /><span>Quiero recibir los avisos por WhatsApp<span className="block text-small text-ink-2">Te sumamos a un grupo donde nunca mandamos spam. Te podés ir cuando quieras.</span></span></label>
-          {whats && <input name="whatsapp" type="tel" required autoComplete="tel" placeholder="Tu WhatsApp, con código de país" maxLength={40} className={input} />}
+          {whats && <Telefono name="whatsapp" className={input} />}
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={estado === 'busy'} className="btn btn-primary">{estado === 'busy' ? 'Guardando…' : 'Listo'}</button>
             <a href={GRACIAS_CLASE} className="text-small text-ink-2 underline underline-offset-4">Saltar</a>
@@ -142,7 +143,7 @@ export default function ClaseNueva() {
   return (
     <>
       {/* Portada */}
-      <section className="wrap grid grid-cols-12 items-start gap-x-8 gap-y-10 pb-[var(--section-y)] pt-32 sm:pt-36">
+      <section className="wrap grid grid-cols-12 items-start gap-x-8 gap-y-10 pb-[var(--section-y)] tope">
         <div className="col-span-12 lg:col-span-6">
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Clase gratuita · En vivo</span></p>
           <h1 className="display mt-6" style={{ fontSize: 'clamp(40px, 4.8vw, 80px)', lineHeight: 0.98 }}>{C.titulo}</h1>

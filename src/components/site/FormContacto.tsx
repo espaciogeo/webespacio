@@ -1,6 +1,7 @@
 // Formularios propios de la web (12/12/2026). Siguen la REGLA DE FORMULARIOS de src/content/formularios.ts.
 // Mandan los datos a /api/contacto (servidor de Vercel): anti-spam, Supabase, planilla, aviso a info@ y mail a la persona.
 // Llevan un "asunto" oculto que dice desde qué página escribió la persona.
+import { Telefono } from './Telefono';
 import { useEffect, useId, useRef, useState } from 'react';
 import { PROGRAMA_POR_PAGINA, MENSAJE_EN_PAGINA, paginaDespues, type Programa, type TipoFormulario } from '../../content/formularios';
 
@@ -77,8 +78,8 @@ function nombreDesdeRuta(path: string): string {
 }
 const PALABRA: Record<TipoFormulario, string> = {
   consulta: 'Contacto', 'consulta-programa': 'Contacto', pago: 'Pago confirmado', clase: 'Clase gratuita', 'clase-perfil': 'Clase gratuita',
-  'postulacion-espacio': 'Postulación de espacio', 'postulacion-productor': 'Postulación de productor',
-  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club', encuesta: 'Encuesta', lectores: 'Zona de lectores',
+  'postulacion-espacio': 'Postulación de espacio', 'postulacion-productor': 'Postulación de productor', 'productor-numeros': 'Productor: ver los números',
+  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club', encuesta: 'Encuesta', newsletter: 'Newsletter', entrevista: 'Entrevista', lectores: 'Zona de lectores',
 };
 // "Contacto desde Formación profesional", "Clase gratuita desde Inicio", "Contacto desde Contacto · Problema con ebooks (venía de: Ebooks)"…
 export function armarOrigen(tipo: TipoFormulario, asunto = ''): string {
@@ -202,6 +203,7 @@ export function FormContacto({ name, fields, submit, dark = false, tipo: tipoPro
               ? <textarea key={asunto} id={id} name={f.id} required={f.required} rows={5} maxLength={4000} defaultValue={asunto && f.id === 'message' ? `Asunto: ${asunto}\n\n` : undefined} className={`${input} py-4`} />
               : f.type === 'select'
                 ? <select id={id} name={f.id} required={f.required} defaultValue="" className={`${input} h-14`}><option value="" disabled>Elegí una opción</option>{opciones.map((o) => <option key={o.valor} value={o.valor}>{o.texto}</option>)}</select>
+                : f.type === 'tel' ? <Telefono name={f.id} required={f.required} className={`${input} h-14`} alto="h-14" />
                 : <input id={id} name={f.id} required={f.required} maxLength={f.type === 'email' ? 160 : f.type === 'url' ? 500 : 160} type={['email', 'tel', 'number', 'date', 'url'].includes(f.type) ? f.type : 'text'} min={f.type === 'number' ? 0 : undefined} autoComplete={f.type === 'email' ? 'email' : f.id === 'name' ? 'name' : f.type === 'tel' ? 'tel' : undefined} className={`${input} h-14`} />}
           </label>
         );

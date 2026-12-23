@@ -38,44 +38,73 @@ export const formadoresEquipo: { nombre: string; rol?: string; img?: string; lug
 
 const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-export function FormadoresEquipo({ className = 'mt-10' }: { className?: string }) {
+// Monique abre la lista en Formación y en las dos especializaciones, con la tarjeta del mismo tamaño que las demás (Pablo, 23/12/2026).
+// En Quiénes somos no va: ya está arriba de todo. Texto tomado de su presentación de esa página.
+const MONIQUE: Persona = { nombre: 'Monique Dumoulin', rol: 'Fundadora y Facilitadora Geómetra', img: '/img/equipo-monique-800.webp',
+  texto: 'Monique es arquitecta egresada de la Universidad de Buenos Aires y Formadora Geómetra. Desde hace más de 20 años trabaja en la misión de compartir y multiplicar este conocimiento, y en 2014 fundó el Espacio de Geometría Sagrada.' };
+type Persona = (typeof formadoresEquipo)[number];
+const Redes = ({ p }: { p: Persona }) => <>{p.ig?.map((u) => <a key={u} href={`https://www.instagram.com/${u}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${p.nombre}: ${u}`} className="mt-3 flex items-start gap-1.5 text-[12px] font-medium leading-[18px] tracking-tight text-ink underline underline-offset-4 lg:text-[14px]"><IconoRed red="Instagram" size={18} /><span className="min-w-0 break-all">@{u}</span></a>)}</>;
+const Foto = ({ p }: { p: Persona }) => (p.img
+  ? <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+  : <div className="flex h-full w-full items-center justify-center bg-[#094372] font-display text-[clamp(28px,3vw,44px)] font-semibold tracking-[-0.02em] text-white" aria-hidden>{iniciales(p.nombre)}</div>);
+
+// En compu (Pablo, 22/12/2026): al tocar una tarjeta se abre a lo ancho y corre a las demás de su fila,
+// apiladas a los costados. En celular el texto se despliega debajo de la foto.
+export function FormadoresEquipo({ className = 'mt-10', nombres, conMonique }: { className?: string; nombres?: string[]; conMonique?: boolean }) {
   const [abierto, setAbierto] = useState<string | null>(null);
+  const equipo = nombres ? nombres.map((n) => formadoresEquipo.find((p) => p.nombre === n)).filter((p): p is Persona => !!p) : formadoresEquipo;
+  const gente = conMonique ? [MONIQUE, ...equipo] : equipo;
+  const n = conMonique ? 7 : 6; // tarjetas por fila
+  const filas = Array.from({ length: Math.ceil(gente.length / n) }, (_, k) => gente.slice(k * n, (k + 1) * n));
   return (
-    // Filas centradas: con 12 personas quedan 6 arriba y 6 abajo.
-    <ul className={`${className} flex flex-wrap justify-center gap-x-4 gap-y-8`}>
-      {formadoresEquipo.map((p, i) => (
-        <li key={p.nombre} data-rv className="rv eq-card group w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]" style={{ ['--d' as string]: `${i * 70}ms` }}>
-          <div className="aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eee]">
-            {p.img
-              ? <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] group-hover:grayscale-0" />
-              : <div className="flex h-full w-full items-center justify-center bg-[#094372] font-display text-[clamp(28px,3vw,44px)] font-semibold tracking-[-0.02em] text-white" aria-hidden>{iniciales(p.nombre)}</div>}
-          </div>
-          {p.texto ? (
-            <>
-              <button type="button" onClick={() => setAbierto(abierto === p.nombre ? null : p.nombre)} aria-expanded={abierto === p.nombre} aria-controls={`fe-${i}`}
-                className="mt-3 flex w-full items-start justify-between gap-2 text-left">
-                <span>
-                  <span className="block font-display text-[16px] font-semibold leading-tight text-ink">{p.nombre}</span>
-                  {p.rol && <span className="mt-1 block text-[13px] leading-snug text-ink-2">{p.rol}</span>}
-                </span>
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[#094372] text-white"><ChevronDown size={18} className={`transition-transform duration-300 ${abierto === p.nombre ? 'rotate-180' : ''}`} aria-hidden /></span>
-              </button>
-              <div id={`fe-${i}`} className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: abierto === p.nombre ? '1fr' : '0fr' }} inert={abierto !== p.nombre}>
-                <div className="overflow-hidden text-[15px] leading-relaxed text-ink-2">
-                  <p className="mono pt-4 text-[12px] text-accent-ink">{p.lugar}</p>
-                  <p className="mt-2">{p.texto}</p>
-                  {p.ig?.map((u) => <a key={u} href={`https://www.instagram.com/${u}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${p.nombre}: ${u}`} className="mt-3 flex items-start gap-1.5 text-[12px] font-medium leading-[18px] tracking-tight text-ink underline underline-offset-4"><IconoRed red="Instagram" size={18} /><span className="min-w-0 break-all">@{u}</span></a>)}
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="mt-3 font-display text-[16px] font-semibold leading-tight text-ink">{p.nombre}</p>
-              {p.rol && <p className="mt-1 text-[13px] leading-snug text-ink-2">{p.rol}</p>}
-            </>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className={`fe-cont ${className} flex flex-wrap justify-center gap-x-4 gap-y-8 lg:block lg:space-y-8`}>
+      {filas.map((fila, k) => {
+        const sel = fila.findIndex((p) => p.nombre === abierto);
+        const hay = sel >= 0;
+        return (
+          <ul key={k} className={`fe-fila contents lg:flex lg:justify-center ${hay ? 'hay' : ''}`} style={{ ['--n' as string]: n }}>
+            {fila.map((p, i) => {
+              const on = i === sel, id = `fe-${k}-${i}`;
+              const tocar = () => setAbierto(on ? null : p.nombre);
+              return (
+                <li key={p.nombre} className={`fe-card w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] ${on ? 'on' : ''}`} style={{ zIndex: on ? 20 : 10 - Math.abs(i - (hay ? sel : i)) }}>
+                  <div data-rv className="rv eq-card group" style={{ ['--d' as string]: `${i * 70}ms` }}>
+                    <div className="fe-caja">
+                      <button type="button" onClick={tocar} aria-expanded={on} aria-label={`${p.nombre}: ${on ? 'cerrar' : 'ver más'}`} className="fe-foto block aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#eee]"><Foto p={p} /></button>
+                      <div className="fe-panel hidden lg:block" inert={!on}>
+                        <div className="fe-texto">
+                          <button type="button" onClick={tocar} aria-label="Cerrar" className="float-right grid h-9 w-9 place-items-center rounded-full bg-[#094372] text-white"><ChevronDown size={18} className="rotate-90" aria-hidden /></button>
+                          <p className="font-display text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink">{p.nombre}</p>
+                          {p.rol && <p className="mt-1 text-[15px] text-ink-2">{p.rol}</p>}
+                          {p.lugar && <p className="mono mt-3 text-[12px] text-accent-ink">{p.lugar}</p>}
+                          <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{p.texto}</p>
+                          <Redes p={p} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="fe-pie">
+                      <button type="button" onClick={tocar} aria-expanded={on} aria-controls={id} className="mt-3 flex w-full items-start justify-between gap-2 text-left">
+                        <span>
+                          <span className="block font-display text-[16px] font-semibold leading-tight text-ink">{p.nombre}</span>
+                          {p.rol && <span className="mt-1 block text-[13px] leading-snug text-ink-2">{p.rol}</span>}
+                        </span>
+                        <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[#094372] text-white"><ChevronDown size={18} className={`transition-transform duration-300 lg:-rotate-90 ${on ? 'rotate-180' : ''}`} aria-hidden /></span>
+                      </button>
+                    </div>
+                    <div id={id} className="grid transition-[grid-template-rows] duration-500 lg:hidden" style={{ gridTemplateRows: on ? '1fr' : '0fr' }} inert={!on}>
+                      <div className="overflow-hidden text-[15px] leading-relaxed text-ink-2">
+                        <p className="mono pt-4 text-[12px] text-accent-ink">{p.lugar}</p>
+                        <p className="mt-2">{p.texto}</p>
+                        <Redes p={p} />
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        );
+      })}
+    </div>
   );
 }

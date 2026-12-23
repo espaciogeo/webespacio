@@ -30,13 +30,15 @@ function Datos({ r }: { r: Respuestas }) {
   };
   return (
     <form className="relative grid gap-3 sm:grid-cols-2" onSubmit={enviar}>
-      <p className="font-display text-[24px] font-semibold leading-tight sm:col-span-2">Tu recomendación ya está lista. ¿A nombre de quién va?</p>
-      <input required name="name" autoComplete="given-name" maxLength={120} placeholder="Nombre" aria-label="Nombre" className={input} />
-      <input required type="email" name="email" autoComplete="email" maxLength={160} placeholder="Email" aria-label="Email" className={input} />
-      <input name="lograr" maxLength={300} placeholder="Si querés, contanos qué te gustaría lograr (opcional)" aria-label="Qué te gustaría lograr" className={`${input} sm:col-span-2`} />
+      <p className="font-display text-[24px] font-semibold leading-tight sm:col-span-2">{ENCUESTA.datosTitulo}</p>
+      <p className="mb-2 max-w-[62ch] text-[17px] text-ink-2 sm:col-span-2">{ENCUESTA.datosTexto}</p>
+      <input required name="name" autoComplete="given-name" maxLength={120} placeholder={ENCUESTA.datosNombre} aria-label={ENCUESTA.datosNombre} className={input} />
+      <input required type="email" name="email" autoComplete="email" maxLength={160} placeholder={ENCUESTA.datosCorreo} aria-label={ENCUESTA.datosCorreo} className={input} />
+      <input name="lograr" maxLength={300} placeholder={ENCUESTA.datosLograr} aria-label={ENCUESTA.datosLograr} className={`${input} sm:col-span-2`} />
       <anti.Trampa />
       <div ref={anti.caja} className="sm:col-span-2 empty:hidden" />
-      <button className="btn btn-primary justify-self-start" disabled={estado === 'busy'}>{estado === 'busy' ? 'Un momento…' : <>Ver mi recomendación <ArrowRight size={18} aria-hidden /></>}</button>
+      <button className="btn btn-primary justify-self-start" disabled={estado === 'busy'}>{estado === 'busy' ? 'Un momento…' : <>{ENCUESTA.datosBoton} <ArrowRight size={18} aria-hidden /></>}</button>
+      <p className="text-[14px] text-ink-3 sm:col-span-2">{ENCUESTA.datosAviso}</p>
       {estado === 'error' && <p role="alert" className="text-[15px] text-error sm:col-span-2">No pudimos guardar tus datos. Probá de nuevo en un momento.</p>}
     </form>
   );

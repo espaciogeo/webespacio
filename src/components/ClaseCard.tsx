@@ -113,9 +113,10 @@ export function ClaseCard() {
           <p className="mt-4 max-w-[48ch] text-[18px] leading-relaxed text-paper/75">{antes}<b className="font-semibold text-paper">{NEGRITA}</b>{despues}</p>
         </div>
         {d && (
-          <p className="flex-none rounded-[16px] bg-paper/10 px-4 py-3 text-paper sm:mt-1">
-            <span className="block text-[13px] text-paper/70">Próxima clase</span>
-            <b className="block whitespace-nowrap font-display text-[19px] font-semibold leading-tight">{parte({ day: 'numeric' })} de {parte({ month: 'long' })}</b>
+          <p className="flex-none self-start rounded-[18px] bg-paper/10 px-5 py-4 text-center text-paper sm:mt-1">
+            <span className="block whitespace-nowrap font-display text-[19px] font-semibold leading-none">Próxima clase</span>
+            <b className="my-2 block font-display text-[60px] font-bold leading-[0.95] tracking-[-0.04em] text-[#66CC99]">{parte({ day: 'numeric' })}</b>
+            <span className="block whitespace-nowrap font-display text-[19px] font-semibold leading-none">de {parte({ month: 'long' })}</span>
           </p>
         )}
       </div>

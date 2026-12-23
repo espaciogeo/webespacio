@@ -104,10 +104,10 @@ function PilarCard({ p, n }: { p: (typeof pilaresQH)[number]; n: number }) {
 }
 
 const propuestasQH = [
-  { titulo: 'Clases gratuitas', img: 'qh-clases-gratuitas', texto: 'Un sábado al mes, nos encontramos en vivo y en directo desde nuestra web para compartir y multiplicar este conocimiento con todo el mundo. ¡Registrate y sumate a nuestras clases!', href: links.claseGratuita },
-  { titulo: 'Nuestros eBooks', img: 'qh-ebooks', texto: '¿Quieres comenzar a aprender Geometría Sagrada? Nuestros eBooks son ideales entonces. Aprenderás los principios básicos y tus primeros trazos… ¡y además tendrás regalos sorpresa!', href: links.ebook },
-  { titulo: 'Nuestros cursos', img: 'trazo-toro', texto: 'La Geometría Sagrada se aplica en 4 pilares: Trazos, Construcciones, Armonización de Espacios y Medicina de las Formas. Hay un curso para cada opción. ¡Conoce nuestras propuestas!', href: links.cursos },
-  { titulo: 'Formación profesional', img: 'qh-formacion', texto: 'Más de 2000 estudiantes en todo el mundo están aprendiendo de manera profesional este conocimiento ancestral, y todo desde sus casas. ¡Hace click para conocer más!', href: links.formacionInfo },
+  { titulo: 'Clases gratuitas', img: 'qh-prop-clases', texto: 'Un sábado al mes, nos encontramos en vivo y en directo desde nuestra web para compartir y multiplicar este conocimiento con todo el mundo. ¡Registrate y sumate a nuestras clases!', href: links.claseGratuita },
+  { titulo: 'Nuestros eBooks', img: 'qh-prop-ebooks', texto: '¿Quieres comenzar a aprender Geometría Sagrada? Nuestros eBooks son ideales entonces. Aprenderás los principios básicos y tus primeros trazos… ¡y además tendrás regalos sorpresa!', href: links.ebook },
+  { titulo: 'Nuestros cursos', img: 'qh-prop-cursos', texto: 'La Geometría Sagrada se aplica en 4 pilares: Trazos, Construcciones, Armonización de Espacios y Medicina de las Formas. Hay un curso para cada opción. ¡Conoce nuestras propuestas!', href: links.cursos },
+  { titulo: 'Formación profesional', img: 'qh-prop-formacion', texto: 'Más de 2000 estudiantes en todo el mundo están aprendiendo de manera profesional este conocimiento ancestral, y todo desde sus casas. ¡Hace click para conocer más!', href: links.formacionInfo },
 ];
 
 export default function QueHacemos({ latest }: { page: PageData; latest?: PostCard[] }) {
@@ -116,7 +116,7 @@ export default function QueHacemos({ latest }: { page: PageData; latest?: PostCa
   return (
     <>
       {/* 1 · ¿Qué es la Geometría Sagrada? */}
-      <section aria-labelledby="qh-title" className="wrap relative pb-[10svh] pt-32 lg:pt-40">
+      <section aria-labelledby="qh-title" className="wrap relative pb-[10svh] tope">
         <div className="grid grid-cols-12 items-center gap-x-4 gap-y-10">
           <div className="col-span-12 lg:col-span-7">
             <p className="kicker">Qué hacemos</p>

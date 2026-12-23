@@ -12,6 +12,9 @@ export type TipoFormulario =
   | 'clase-perfil'          // Paso 2 de la landing nueva: preguntas + WhatsApp (Supabase + planilla, sin mail)
   | 'postulacion-espacio'   // Postulá tu espacio
   | 'postulacion-productor' // Productores
+  | 'newsletter'            // Suscripción al newsletter (propio: queda en Supabase, no va a Kit)
+  | 'entrevista'            // Entrevista de admisión en formato encuesta (Supabase; el turno se toma en el calendario de FunnelUp)
+  | 'productor-numeros'     // Productores: deja sus datos para ver los números (Supabase + planilla y aviso como consulta)
   | 'inscripcion-retiro'    // Retiro de Uruguay, después de pagar
   | 'lectores'              // Entrada a la zona de lectores del libro (/lectores/): solo Supabase, sin mail
   | 'encuesta'              // "¿No sabés por dónde empezar?" (home): por ahora solo Supabase, sin mail
@@ -47,6 +50,9 @@ export function paginaDespues(tipo: TipoFormulario, programa?: Programa | null):
     case 'club': return `${GRACIAS}?tipo=club`;
     case 'lectores': return '/lectores/bienvenida/';
     case 'encuesta': return '/tu-recomendacion/';
+    case 'entrevista': return null; // sigue el calendario en la misma página
+    case 'newsletter': return null; // el gracias se ve en la misma página
+    case 'productor-numeros': return null; // se abre la calculadora en la misma página
     case 'pago': return null; // se queda en la página con el mensaje
   }
 }
@@ -83,7 +89,8 @@ export const PROXIMA_CLASE_GRATUITA = {
 export const LISTA_CLASES_GRATUITAS = 'PLuzKGq9hd5JbHClSSt1AFJC6VmHh1BMFO';
 // Grabación que se muestra en /clase-gratuita/gracias/. Después de cada clase: poner acá el id del video (lo que va
 // después de "v="). Si se deja vacío, se busca el más reciente de la lista (api/ultima-clase.ts; YouTube a veces no responde).
-export const ULTIMA_CLASE_GRATUITA = { id: '333N0tfqL0Y', titulo: 'Cómo usar la Geometría Sagrada en tu práctica terapéutica' }; // la más reciente de la lista (junio 2026)
+// Página de gracias de la clase gratuita: hoy muestra la grabación de la última clase (Pablo, 22/12/2026). Más adelante va a ser un embudo con videos de bajo precio (USD 7, 17 o 27) que cambia mes a mes: antes de cada cambio, preguntarle qué se activa y qué se desactiva.
+export const ULTIMA_CLASE_GRATUITA = { id: 'wwIV4tt35uM', titulo: 'Todo empieza en el centro: trazá tu primera Flor de la Vida' }; // clase del 19/12/2026
 
 // Formularios propios que reemplazan a los de FunnelUp y Google Forms (preguntas copiadas de los originales).
 type Campo = { label: string; type: string; required: boolean; id: string; options: string[] };
@@ -116,7 +123,7 @@ export const FORM_PRODUCTORES: Campo[] = [
   c('ciudad', 'Ciudad'),
   c('pais', 'País'),
   c('message', 'Contanos con qué contás: espacio, alumnos o comunidad, eventos que hayas hecho', 'textarea'),
-  c('inversion', 'La producción total ronda los USD 4.500 a 5.000. ¿Podés asumir esa inversión?', 'radio', true, ['Sí', 'Lo quiero conversar', 'No por ahora']),
+  c('inversion', 'Producir el seminario lleva una inversión inicial. ¿Podés asumirla?', 'radio', true, ['Sí', 'Lo quiero conversar', 'No por ahora']),
 ];
 
 export const FORM_RETIRO: Campo[] = [

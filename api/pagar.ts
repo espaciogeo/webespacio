@@ -28,10 +28,10 @@ export async function POST(request: Request) {
   const enPrueba = process.env.CONTACTO_DEV === '1' && !(region === 'ar' ? process.env.MP_ACCESS_TOKEN : process.env.STRIPE_SECRET_KEY);
   // Pesos con link fijo de Mercado Pago (suscripción o cuotas sin interés ya configuradas allá).
   if (region === 'ar' && p.linkAR && !enPrueba) return json({ url: p.linkAR });
-  if (region === 'ar' && base.cada && !enPrueba) return json({ error: 'La suscripción en pesos todavía no está disponible acá' }, 400);
+  if (region === 'ar' && base.cada && !p.primerMesAR && !enPrueba) return json({ error: 'La suscripción en pesos todavía no está disponible acá' }, 400);
   const elegidos = bumpsDe(p, region).filter((b) => (body.bumps ?? []).includes(b.producto));
   const items = [
-    { id: p.id, nombre: p.nombre, monto: base[moneda]!, cada: base.cada },
+    { id: p.id, nombre: region === 'ar' && p.primerMesAR ? `${p.nombre.split(' · ')[0]} · primer mes` : p.nombre, monto: base[moneda]!, cada: region === 'ar' && p.primerMesAR ? undefined : base.cada },
     ...elegidos.map((b) => ({ id: b.producto, nombre: b.nombre, monto: b.monto, cada: b.cada })),
   ];
   // Producto físico: suma el envío, calculado acá con la tabla de tarifas.

@@ -3,7 +3,7 @@ import { MaskTitle } from '../components/site/Bits';
 
 export default function NotFound() {
   return (
-    <section className="wrap grid min-h-[100svh] grid-cols-12 items-center gap-x-4 gap-y-10 pb-16 pt-32">
+    <section className="wrap grid min-h-[100svh] grid-cols-12 items-center gap-x-4 gap-y-10 pb-16 tope">
       <div className="col-span-12 lg:col-span-6">
         <p className="kicker"><b>404</b> · Página no encontrada</p>
         <MaskTitle text="Este trazo no lleva a ningún lado" className="display mt-5" style={{ fontSize: 'var(--fs-hero)' }} />

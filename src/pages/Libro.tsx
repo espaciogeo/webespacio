@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import type { Block, PageData, PostCard } from '../types';
-import { MediaImg } from '../components/site/Bits';
+import { MediaImg, Video } from '../components/site/Bits';
 import { Segmented } from '../components/site/Blocks';
 import { PRODUCTOS, formatoPrecio } from '../content/productos';
 import { scrollToId } from '../lib/scroll';
@@ -17,6 +17,11 @@ const PILARES = [
   { t: 'Construcciones', x: 'Armás las formas en 3D con tus manos y las llevás a tu vida diaria.', img: 'construccion-manos', cta: 'Ver la Formación', href: '/formaciones/formacion-profesional/' },
   { t: 'Armonización de Espacios', x: 'Volvé a la relación entre vos, tu casa y tu entorno.', img: 'home-pilar-armonizacion', cta: 'Ver Armonización', href: '/formaciones/armonizacion-de-espacios/' },
   { t: 'Medicina de las Formas', x: 'Las formas, en 2D y 3D, aplicadas a la práctica.', img: 'home-pilar-medicina', cta: 'Ver la Especialización', href: '/formaciones/especializacion-en-terapias/' },
+];
+
+const VIDEOS = [
+  { id: 'fDCDorwiRZw', t: 'El día de la presentación', x: 'Noviembre de 2026, en Belgrano, Buenos Aires.' },
+  { id: '4i1a0a3rvEA', t: 'El anuncio del libro', x: 'Julio de 2026, en los 12 años del Espacio.' },
 ];
 
 // Banderas (flagcdn), por nombre de país.
@@ -36,7 +41,7 @@ export default function Libro({ page, latest = [] }: { page: PageData; latest?: 
     <>
       {/* Portada */}
       <section className="overflow-hidden">
-        <div className="wrap grid grid-cols-12 items-center gap-x-4 gap-y-8 pb-[8svh] pt-32 lg:pt-36">
+        <div className="wrap grid grid-cols-12 items-center gap-x-4 gap-y-8 pb-[8svh] tope">
           <div className="col-span-12 lg:col-span-6">
             <p className="kicker">El libro</p>
             <h1 className="display mt-5" style={{ fontSize: 'clamp(48px, 7vw, 118px)', lineHeight: 0.94 }}>Geometría Sagrada</h1>
@@ -139,9 +144,26 @@ export default function Libro({ page, latest = [] }: { page: PageData; latest?: 
         </div>
       </section>
 
+      {/* Las dos presentaciones del libro (YouTube). Pedido de Pablo, 22/12/2026. */}
+      <section className="sec-azul py-[var(--section-y)]">
+        <div className="wrap">
+          <p className="kicker">En video</p>
+          <h2 className="mt-3 font-display font-medium tracking-[-0.03em] text-white" style={h2}>Mirá nuestra presentación del libro</h2>
+          <div className="mt-10 grid gap-x-5 gap-y-10 lg:grid-cols-2">
+            {VIDEOS.map((v) => (
+              <div key={v.id}>
+                <Video provider="youtube" id={v.id} title={v.t} />
+                <h3 className="mt-5 font-display text-[clamp(22px,1.8vw,28px)] font-semibold leading-tight tracking-[-0.02em] text-white">{v.t}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-white/80">{v.x}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Artículos del News que hablan del libro */}
       {latest.length > 0 && (
-        <section className="wrap border-t hairline py-[var(--section-y)]">
+        <section className="wrap py-[var(--section-y)]">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Seguí leyendo sobre el libro</h2>
             <a href="/blog/" className="btn btn-ghost">Ver todos los artículos <ArrowRight size={18} aria-hidden /></a>

@@ -18,7 +18,7 @@ const FORMACIONES: { path: string; kicker: string; title: string; img: string; d
   { path: '/formaciones/formacion-profesional/', kicker: 'Formación Profesional', title: 'Formación Profesional en Geometría Sagrada', img: 'fp-la-formacion',
     datos: [['Para quién', 'Tu camino hacia la maestría personal y profesional'], ['Duración', 'Geómetra Iniciado: 9 meses · Geómetra Avanzado: 12 meses · Formador Geómetra: 24 meses'], ['Ingreso', 'Entrevista de admisión']], cta: 'Conocé la Formación' },
   { path: '/formaciones/especializacion-en-terapias/', kicker: 'Especialización', title: 'Especialización en Terapias con Geometría Sagrada', img: 'monique-taller',
-    datos: [['Para quién', 'Para aplicar protocolos de Geometría Sagrada en tus terapias'], ['Duración', '9 meses · 7 módulos y un curso final'], ['Ingreso', 'Entrevista de admisión']], cta: 'Ver la Especialización' },
+    datos: [['Para quién', 'Para aplicar protocolos de Geometría Sagrada en tus terapias'], ['Duración', '9 meses · 7 módulos y un módulo final'], ['Ingreso', 'Entrevista de admisión']], cta: 'Ver la Especialización' },
   { path: '/formaciones/armonizacion-de-espacios/', kicker: 'Especialización', title: 'Especialización en Armonización de Espacios', img: 'construccion-manos',
     datos: [['Para quién', 'Para sumarlo a tu actividad, con un camino especial para arquitectos'], ['Duración', '9 meses · 7 módulos'], ['Ingreso', 'Entrevista de admisión']], cta: 'Elegí tu camino' },
 ];
@@ -44,7 +44,7 @@ export default function Formaciones() {
   return (
     <>
       {/* Hero */}
-      <section className="wrap pb-[6svh] pt-28 sm:pt-32 lg:pt-36">
+      <section className="wrap pb-[6svh] tope">
         <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Desde 2014</span></p>
         <MaskTitle text="Formaciones" className="display mt-6" style={{ fontSize: 'var(--fs-hero)', lineHeight: 0.98 }} />
         <p className="mt-6 max-w-[56ch] text-reading leading-relaxed text-ink-2">Elegí por dónde empezar. Cada propuesta te dice para quién es, cuánto dura y cómo se ingresa.</p>

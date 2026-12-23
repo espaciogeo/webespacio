@@ -16,7 +16,7 @@ const ENVIO = [
 // Libro impreso (?p=libro): después de pagar pide la dirección de envío.
 function EnvioLibro() {
   return (
-    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 pt-32 lg:pt-40">
+    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 tope">
       <div className="col-span-12 lg:col-span-5">
         <p className="kicker">Pago confirmado</p>
         <h1 className="display mt-4" style={{ fontSize: 'clamp(38px, 4.4vw, 72px)', lineHeight: 1 }}>¿A dónde te mandamos el libro?</h1>
@@ -33,7 +33,7 @@ export default function PagoConfirmado(_: { page: PageData }) {
   useEffect(() => { setLibro(new URLSearchParams(location.search).get('p') === 'libro'); }, []);
   if (libro) return <EnvioLibro />;
   return (
-    <section className="wrap pb-20 pt-28 sm:pt-32">
+    <section className="wrap pb-20 tope">
       <div className="relative grid grid-cols-12 items-center gap-x-6 gap-y-10 overflow-hidden rounded-[28px] bg-[var(--paper-2)] p-6 sm:p-10 lg:p-14">
         <div className="col-span-12 lg:col-span-7">
           <p className="kicker">Confirmación</p>

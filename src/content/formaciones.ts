@@ -149,7 +149,7 @@ export const terapias = page({
   path: '/formaciones/especializacion-en-terapias/',
   title: 'Especialización en Terapias con Geometría Sagrada',
   source: 'News Geométrico «Lo que no se aprende en un fin de semana» y «El terapeuta que ya no vuelve» (el subdominio terapias.espaciodegeometriasagrada.com hoy responde 404)',
-  seo: { title: 'Especialización en Terapias con Geometría Sagrada', description: 'Aplicá protocolos de Geometría Sagrada en tus terapias: 7 módulos y un curso final en 9 meses, 100% online, con acompañamiento personalizado y certificación.' },
+  seo: { title: 'Especialización en Terapias con Geometría Sagrada', description: 'Aplicá protocolos de Geometría Sagrada en tus terapias: 7 módulos y un módulo final en 9 meses, 100% online, con acompañamiento personalizado y certificación.' },
   hero: {
     kicker: 'Formaciones · Especialización',
     lede: 'La Especialización en Terapias fue creada para médicos, psicólogos, psiquiatras y terapeutas que quieren pasar por el cuerpo la experiencia completa: conocer los protocolos de trabajo, entender cómo se adapta a cada tipo de profesional y a cada consulta, y salir con las herramientas para acompañar con responsabilidad real.',
@@ -208,10 +208,11 @@ export const admision = page({
   cta: { text: 'Elegí tu programa y agendá', href: '#agenda' },
   sections: [
     { kicker: 'Agenda', id: 'agenda', blocks: [
-      { t: 'heading', level: 2, text: 'Elegí el programa y reservá tu horario.' },
+      { t: 'heading', level: 2, text: 'Reservá tu entrevista.' },
       { t: 'text', html: ps('Por favor, completa el formulario de manera honesta y sincera. Nuestro equipo se tomará el tiempo de leerla y darte una respuesta acorde a tus requerimientos.', 'La llamada se realizará por videollamada (Google Meet) y te enviaremos todos los detalles por correo.') },
       { t: 'embed', id: 'admision', title: 'Calendario de entrevistas de admisión', height: 900, src: P.admision.formacionProfesional.calendario, options: [
-        { id: 'formacion', label: 'Formación Profesional / Especialización en Terapias', src: P.admision.formacionProfesional.calendario, note: 'La inversión total de la Formación, por los 9 meses de estudio, es de U$D 2477.- La inversión mínima requerida para comenzar la Formación es de U$D 500.- Te compartiremos los planes de financiación y bonos por inscripción temprana en la entrevista.' },
+        { id: 'formacion', label: 'Formación Profesional', src: P.admision.formacionProfesional.calendario, note: 'La inversión total de la Formación, por los 9 meses de estudio, es de U$D 2477.- La inversión mínima requerida para comenzar la Formación es de U$D 500.- Te compartiremos los planes de financiación y bonos por inscripción temprana en la entrevista.' },
+        { id: 'terapias', label: 'Especialización en Terapias', src: 'https://api.funnelup.io/widget/booking/vKrYFwznvlz2uC9PqPAZ' },
         { id: 'armonizacion', label: 'Especialización en Armonización de Espacios', src: P.admision.armonizacion.calendario },
       ] },
       { t: 'text', html: `<p class="text-small">Al brindar tus datos en nuestros formulario, aceptas que te enviemos correos y mensajes relacionados con la información solicitada. Escribe a ${mailLink} si deseas conocer nuestra política de privacidad, y términos y condiciones de uso de nuestras plataformas.</p>` },
@@ -667,6 +668,15 @@ export const postulaEspacio = page({
   ],
 });
 
+export const newsletter = page({
+  slug: 'newsletter',
+  path: '/newsletter/',
+  title: 'Recibí el newsletter',
+  source: 'propia, 22/12/2026 (antes: Substack)',
+  seo: { title: 'Newsletter: News Geométrico', description: 'Historias, trazos y la vida del Espacio de Geometría Sagrada, escritos por Monique y Pablo. Gratis, en tu correo.' },
+  sections: [],
+});
+
 export const productores = page({
   slug: 'productores',
   path: '/formaciones/experiencias/productores/',
@@ -678,7 +688,7 @@ export const productores = page({
     kicker: 'Para productores, escuelas y espacios',
     lede: 'Un seminario presencial de 2 días con Monique y Pablo, para 40 a 90 alumnos, con toda nuestra comunidad empujando la venta.',
     trazo: 'espiral',
-    facts: [{ label: 'Valor de la entrada', value: 'USD 200–250' }, { label: 'Alumnos por edición', value: '40 a 90' }, { label: 'Inscriptos para cubrir costos', value: '~22' }],
+    facts: [{ label: 'Alumnos por edición', value: '40 a 90' }],
   },
   cta: { text: 'Quiero producirlo', href: '#postula' },
   sections: [
@@ -686,17 +696,6 @@ export const productores = page({
       { t: 'heading', level: 2, text: 'Qué es Experiencias Geométricas' },
       { t: 'text', html: ps('Es el seminario presencial del Espacio de Geometría Sagrada. Durante dos días, Monique y Pablo llevan la geometría sagrada al cuerpo y a la vida cotidiana: experiencias corporales, juegos y desafíos en grupo, clases, meditación con sólidos y el recorrido del Laberinto de Chartres.', 'Está pensado para quienes nos siguen desde hace años y para quienes nos conocen por primera vez. Los alumnos se van con herramientas para aplicar en su vida y con una comunidad para seguir creciendo.', 'Después de 12 años, 6 ediciones y más de 500 personas en nuestras experiencias presenciales, ahora lo llevamos a otras ciudades de la mano de productores locales.') },
       { t: 'image', src: 'local:taller-grupo', alt: 'Grupo de estudiantes en un taller presencial' },
-    ] },
-    { kicker: 'Los números del seminario', blocks: [
-      { t: 'heading', level: 2, text: 'Así se ve el negocio para vos antes de hablar de nada más.' },
-      { t: 'stats', items: [
-        { value: 'USD 200–250', label: 'valor de la entrada' },
-        { value: '40 a 90', label: 'alumnos por edición' },
-        { value: '~22', label: 'inscriptos para cubrir costos' },
-        { value: '~USD 13.500', label: 'recaudación con 60 alumnos' },
-      ] },
-      { t: 'calculator' },
-      { t: 'text', html: `<p class="text-small">Estimación con una inversión total de producción de USD 4.500 a 5.000 (honorarios, viajes, alojamiento, sala y publicidad). Los valores finales se definen en el acuerdo.</p>` },
     ] },
     { kicker: 'Quién pone qué', blocks: [
       { t: 'heading', level: 2, text: 'Vos conocés tu ciudad. Nosotros traemos el seminario y a nuestra comunidad.' },
@@ -739,7 +738,7 @@ export const productores = page({
 /* ------------------------------------------------------------------ */
 /* Libro (libro.espaciodegeometriasagrada.com/promo-lanzamiento)       */
 /* ------------------------------------------------------------------ */
-const MUNDO: [string, string, string][] = [
+export const MUNDO: [string, string, string][] = [
   ['Brasil', 'América', 'https://www.bookdelivery.com/br-en/book-geometria-sagrada/9789878380483/p/67594643?afiliado=de917514529683c42f4b'],
   ['Canadá', 'América', 'https://www.bookdelivery.com/ca-en/book-geometria-sagrada/9789878380483/p/67594643?afiliado=de917514529683c42f4b'],
   ['Chile', 'América', 'https://www.buscalibre.cl/libro-geometria-sagrada/9789878380483/p/67594643?afiliado=de917514529683c42f4b'],
@@ -988,4 +987,4 @@ export const tuRecomendacion = page({ slug: 'tu-recomendacion', path: '/tu-recom
 // Zona de lectores del libro (22/12/2026). Sin indexar: se entra con el QR y la palabra clave. Diseño en src/pages/Lectores.tsx.
 const lectores = [['', 'Recursos para lectores del libro'], ['bienvenida', 'Te damos la bienvenida'], ...CAPITULOS.map((c) => [c.id, c.t])]
   .map(([id, t]) => page({ slug: `lectores${id ? `-${id}` : ''}`, path: `/lectores/${id ? `${id}/` : ''}`, title: t, source: 'libro.espaciodegeometriasagrada.com', seo: { title: `${t} · Zona de lectores`, description: '' }, sections: [], noindex: true }));
-export const externas = [...lectores, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];
+export const externas = [...lectores, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, newsletter, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

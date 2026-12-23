@@ -246,5 +246,57 @@
   "lectores-comunidad": {
     "w": 1080,
     "h": 1080
+  },
+  "qh-prop-clases": {
+    "w": 1200,
+    "h": 1500
+  },
+  "qh-prop-ebooks": {
+    "w": 1200,
+    "h": 1500
+  },
+  "qh-prop-cursos": {
+    "w": 1200,
+    "h": 1500
+  },
+  "qh-prop-formacion": {
+    "w": 1200,
+    "h": 1500
+  },
+  "prog-circulo": {
+    "w": 1200,
+    "h": 1500
+  },
+  "prog-aureo": {
+    "w": 1110,
+    "h": 1388
+  },
+  "prog-domo": {
+    "w": 740,
+    "h": 925
+  },
+  "prog-edificio": {
+    "w": 710,
+    "h": 887
+  },
+  "prog-laberinto": {
+    "w": 1200,
+    "h": 1500
+  },
+  "prog-boveda": {
+    "w": 1200,
+    "h": 1500
+  },
+  "prog-camilla": {
+    "w": 865,
+    "h": 1080
+  },
+  "prog-alquimista": {
+    "w": 1125,
+    "h": 1406
+  },
+  "prog-varillas": {
+    "w": 800,
+    "h": 1000
   }
 }

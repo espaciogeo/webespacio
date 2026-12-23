@@ -14,7 +14,7 @@ const PROPUESTAS = [
 
 export default function PostulaEspacio(_: { page: PageData }) {
   return (
-    <section className="wrap grid grid-cols-12 items-start gap-x-10 gap-y-10 pb-[var(--section-y)] pt-32 sm:pt-36">
+    <section className="wrap grid grid-cols-12 items-start gap-x-10 gap-y-10 pb-[var(--section-y)] tope">
       <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-6">
         <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Experiencias · Postulá tu espacio</span></p>
         <MaskTitle text="¿Tenés un espacio para cursos y talleres?" lineas={['¿Tenés un espacio', 'para cursos y talleres?']} className="display mt-6" style={{ fontSize: 'clamp(34px, 3.6vw, 60px)', lineHeight: 1.02 }} />

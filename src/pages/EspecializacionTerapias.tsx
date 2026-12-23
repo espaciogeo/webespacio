@@ -3,12 +3,15 @@
 // "Especialización Terapias – Geómetra Avanzado", "Cliente ideal" y el resumen curricular.
 // Sin precios, links de pago, bonos ni cupos. Clases en vivo: 2.º y 4.º sábado. Sin garantía.
 import { ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { PageData } from '../types';
 import { MaskTitle, Video } from '../components/site/Bits';
 import { Cifras } from '../components/Cifras';
 import { Img } from '../lib/Img';
+import { Check } from 'lucide-react';
+import { Abanico, TarjetasFinas, type Hoja } from '../components/site/Programa';
 import { links } from '../content';
-import { FlorFondo, h2, SecTestimonios, SecExperiencia, SecFormadores, SecDudas } from './FormacionProfesional';
+import { FranjaFlor, h2, SecTestimonios, SecExperiencia, SecFormadores, SecDudas, SecCierre } from './FormacionProfesional';
 
 const ENTREVISTA = links.admision + '?programa=terapias#agenda';
 
@@ -16,16 +19,16 @@ function BtnEntrevista({ texto = 'Solicitá tu entrevista' }: { texto?: string }
   return <a href={ENTREVISTA} className="btn btn-primary mt-8 inline-flex">{texto} <ArrowRight size={18} aria-hidden /></a>;
 }
 
-// La Especialización: negrita solo en las cifras, como en Formación Profesional
+// Negrita en lo importante y negrita cursiva en los nombres propios (Pablo, 22/12/2026)
 const LISTA = '<ul>'
-  + '<li>Compuesta por <strong>7 módulos</strong> y un curso final.</li>'
-  + '<li>Duración total: <strong>9 meses</strong>, más 3 meses de prórroga sin costo.</li>'
-  + '<li>100% online. Clases pregrabadas disponibles las 24 horas y material descargable, para que avances a tu ritmo.</li>'
-  + '<li>Clases de acompañamiento el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, a cargo de formadores del equipo.</li>'
-  + '<li>2 sesiones individuales con un mentor, para adaptar lo aprendido a tu especialidad.</li>'
-  + '<li>2 sesiones como consultante, para vivir la terapia desde el otro lado de la camilla.</li>'
-  + '<li>Prácticas de prueba para ganar confianza antes de trabajar con tus consultantes.</li>'
-  + '<li>Al terminar, una mentoría para vender tu servicio.</li>'
+  + '<li>Compuesta por <strong>7 módulos</strong> y un <strong>módulo final</strong>.</li>'
+  + '<li>Duración total: <strong>9 meses</strong>, más <strong>3 meses de prórroga</strong> sin costo.</li>'
+  + '<li><strong>100% online.</strong> Clases pregrabadas disponibles las 24 horas y material descargable, para que avances <strong>a tu ritmo</strong>.</li>'
+  + '<li><strong>Clases de acompañamiento</strong> el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, a cargo de formadores del equipo.</li>'
+  + '<li><strong>2 sesiones individuales con un mentor</strong>, para adaptar lo aprendido a tu especialidad.</li>'
+  + '<li><strong>2 sesiones como consultante</strong>, para vivir la terapia desde el otro lado de la camilla.</li>'
+  + '<li><strong>Prácticas de prueba</strong> para ganar confianza antes de trabajar con tus consultantes.</li>'
+  + '<li>Al terminar, una <strong>mentoría para vender tu servicio</strong>.</li>'
   + '</ul>';
 
 const SALIDAS = [
@@ -37,28 +40,31 @@ const SALIDAS = [
   { t: 'Ofrecer y vender tu servicio', x: 'Con la mentoría final para comunicar y ofrecer tus terapias con Geometría Sagrada.', img: 'pablo-icosaedro' },
 ];
 
-const MODULOS = [
-  { t: 'Trazos: re-conociendo tu campo energético', x: 'De la Vesica Piscis a la Flor de la Vida. Lectura de trazos, los 9 sectores y el significado de los colores.' },
-  { t: 'Los Sólidos Platónicos y la Estrella Madre', x: 'El Cubo de Metatrón, los 5 sólidos y su anidación en la Estrella Madre, construidos paso a paso.' },
-  { t: 'Trazos de símbolos sagrados', x: 'Los laberintos cretense, de Chartres y Hopi, la Chakana y los 7 chakras, con una meditación guiada.' },
-  { t: 'El Vector de Equilibrio', x: 'La construcción del vector con sus 64 tetraedros, el tetraedro elevado y el cubo elevado.' },
-  { t: 'Armonización de tu consultorio', x: 'Los elementos, su relación con los Sólidos Platónicos y plantillas para armonizar tu lugar de trabajo.' },
-  { t: 'Aplicaciones de terapias con Geometría Sagrada', x: 'Medicina de las Formas: péndulo, sonidos y vibraciones, biogeometrías, terapias con sólidos y limpieza del cuerpo físico.' },
-  { t: 'Profundización de terapias con Geometría Sagrada', x: 'El nivel avanzado de la Medicina de las Formas, con práctica de sesión.' },
+// Cantidad de clases: mapa de la plataforma (content/programas.ts, planilla de Serena). PENDIENTE: que la confirme Pablo.
+const clases = (n: number) => `${n} clases · Se aprueba con un trabajo práctico`;
+const MODULOS: Hoja[] = [
+  { sobre: 'Módulo 1', corto: 'Trazos', breve: 'Leer un trazo', foto: 'prog-circulo', t: 'Trazos: re-conociendo tu campo energético', tag: clases(14), items: ['De la Vesica Piscis a la Flor de la Vida', <>La <b>lectura de trazos</b>: los 9 sectores y el significado de los colores</>], para: 'Leer lo que muestra un trazo, el tuyo y el de tu consultante.' },
+  { sobre: 'Módulo 2', corto: 'Sólidos Platónicos', breve: 'Sólidos en 3D', foto: 'construccion-manos', t: 'Los Sólidos Platónicos y la Estrella Madre', tag: clases(17), items: ['El Cubo de Metatrón', <><b>Los 5 sólidos</b> y su anidación en la Estrella Madre, construidos paso a paso</>], para: 'Construir con tus manos las herramientas que vas a usar en cada sesión.' },
+  { sobre: 'Módulo 3', corto: 'Símbolos sagrados', breve: 'Laberintos y chakras', foto: 'trazo-toro', t: 'Trazos de símbolos sagrados', tag: clases(5), items: [<><b>Los laberintos</b> cretense, de Chartres y Hopi</>, 'La Chakana', 'Los 7 chakras, con una meditación guiada'], para: 'Sumar recorridos y meditaciones a tus sesiones.' },
+  { sobre: 'Módulo 4', corto: 'Vector de Equilibrio', breve: '64 tetraedros', foto: 'taller-octaedros', t: 'El Vector de Equilibrio', tag: clases(4), items: [<>La construcción del vector, con sus <b>64 tetraedros</b></>, 'El tetraedro elevado y el cubo elevado'], para: 'Tener la construcción más completa, la que contiene a los demás sólidos.' },
+  { sobre: 'Módulo 5', corto: 'Tu consultorio', breve: 'Tu lugar de trabajo', foto: 'fp-armonizacion', t: 'Armonización de tu consultorio', tag: clases(5), items: ['Los elementos y su relación con los Sólidos Platónicos', <><b>Plantillas</b> para armonizar tu lugar de trabajo</>], para: 'Que tu espacio de trabajo acompañe cada terapia.' },
+  { sobre: 'Módulo 6', corto: 'Medicina de las Formas', breve: 'Protocolos y práctica', foto: 'home-pilar-medicina', t: 'Aplicaciones de terapias con Geometría Sagrada', tag: clases(10), items: ['Péndulo, sonidos y vibraciones', <><b>Biogeometrías</b> y terapias con sólidos</>, 'Limpieza del cuerpo físico'], para: 'Conocer los protocolos e integrarlos a lo que ya hacés.' },
+  { sobre: 'Módulo 7', corto: 'Profundización', breve: 'Nivel avanzado', foto: 'prog-camilla', t: 'Profundización de terapias con Geometría Sagrada', tag: clases(5), items: ['El nivel avanzado de la Medicina de las Formas', <><b>Práctica de sesión</b></>], para: 'Ganar confianza antes de trabajar con tus consultantes.' },
+  { sobre: 'Cierre', corto: 'Módulo final y mentoría', breve: 'Vender tu servicio', foto: 'pablo-icosaedro', t: 'Módulo final y mentoría para vender tu servicio', tag: 'Al terminar los 7 módulos', items: ['Integrás todo lo aprendido', <>Salís con <b>un plan para ofrecer tus terapias</b> con Geometría Sagrada</>], para: 'Empezar a ofrecer tu servicio.' },
 ];
 
-const INCLUYE = [
-  'Acceso completo a la plataforma de estudios',
-  'Grupo privado de estudiantes',
-  'Acceso permanente al Club de Geómetras',
-  '3 entrevistas individuales con formadores',
-  'Una entrevista final con Monique o Pablo',
-  'Soporte por correo, con respuesta en menos de 48 horas hábiles',
-  'Clase especial “Geometría Sagrada para potenciar tu emprendimiento”',
-  'Newsletter semanal exclusivo e invitaciones a MasterClass',
-  'Invitaciones a experiencias exclusivas en congresos',
-  'Invitación al seminario “Activando tu Campo de Potencial”',
+const INCLUYE: ReactNode[] = [
+  <>Acceso completo a la <b>plataforma de estudios</b></>,
+  <>Acceso permanente al <b><i>Club de Geómetras</i></b></>,
+  <>Entrevistas finales con <b>Monique y Pablo</b></>,
+  <>Clase especial <b><i>“Geometría Sagrada para potenciar tu emprendimiento”</i></b></>,
+  <><b><i>Grupo privado de estudiantes</i></b></>,
+  <><b><i>3 entrevistas individuales con formadores</i></b></>,
+  <><b><i>Soporte por correo, con respuesta en menos de 48 horas hábiles</i></b></>,
 ];
+const REGALOS = ['Newsletter semanal exclusivo e invitaciones a MasterClass', 'Invitaciones a experiencias exclusivas en congresos', 'Invitación al seminario “Activando tu Campo de Potencial”'];
+// Quiénes están a cargo (Pablo, 22/12/2026)
+const A_CARGO = ['Patricia Altamir', 'Liliana Colman', 'Marisa Balducci', 'Zunilda Brussa', 'Nancy Pujadas', 'Sandra Oliva Pires'];
 
 const EXPERIENCIA = 'El <strong>Espacio de Geometría Sagrada</strong> cuenta ya con más de 12 años difundiendo este conocimiento en todo el mundo a través de sus Cursos, Talleres y Seminarios presenciales y online.';
 const DUDAS = '<p>Completá el formulario para que podamos enviarte el programa de la Especialización y los medios de pago habilitados en tu país. También podés escribirnos a <strong><a href="mailto:info@espaciodegeometriasagrada.com">info@espaciodegeometriasagrada.com</a>. Te respondemos en menos de 48 hs.</strong></p>';
@@ -67,7 +73,7 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
   return (
     <>
       {/* Hero: texto a la izquierda, foto a la derecha (no hay video de presentación) */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] pt-28 sm:pt-32 lg:min-h-[78svh] lg:pt-36">
+      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Pilar Medicina de las Formas</span></p>
@@ -84,23 +90,16 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
       </section>
 
       {/* Fondo azul con flor de la vida: la clave de la Especialización */}
-      <section className="sec-azul relative overflow-hidden py-[var(--section-y)]">
-        <FlorFondo />
-        <div className="wrap relative grid grid-cols-12 gap-x-6 gap-y-8" data-rv>
-          <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Protocolos de Geometría Sagrada para tus terapias</h2>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
-            <p className="kicker">Para todas las personas que quieran aprender</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">La Especialización en Terapias Complementarias con Geometría Sagrada te enseña a aplicar los protocolos de la Medicina de las Formas e integrarlos a lo que ya hacés, sin dejarlo. Está pensada para médicos, psicólogos, psiquiatras, terapeutas de Reiki, flores de Bach, biodescodificación o péndulo hebreo, y para todas las personas que quieran aprender.</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">No se trata de diagnosticar, sino de acompañar al consultante para que encuentre sus propias respuestas.</p>
-          </div>
-        </div>
-      </section>
+      <FranjaFlor titulo="Protocolos de Geometría Sagrada para tus terapias" kicker="Para todas las personas que quieran aprender">
+        <p>La <b><i>Especialización en Terapias Complementarias con Geometría Sagrada</i></b> te enseña a aplicar los protocolos de la <b>Medicina de las Formas</b> e <b>integrarlos a lo que ya hacés</b>, sin dejarlo. Está pensada para médicos, psicólogos, psiquiatras, terapeutas de Reiki, flores de Bach, biodescodificación o péndulo hebreo, y para todas las personas que quieran aprender.</p>
+        <p>No se trata de diagnosticar, sino de <b>acompañar al consultante</b> para que encuentre sus propias respuestas.</p>
+      </FranjaFlor>
 
       {/* La Especialización + botón entrevista; la foto toma el alto del texto */}
       <section className="wrap grid grid-cols-12 gap-x-6 gap-y-10 py-[var(--section-y)]" data-rv>
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>La Especialización</h2>
-          <div className="prose-egs mt-6" dangerouslySetInnerHTML={{ __html: LISTA }} />
+          <div className="prose-egs egs-neg mt-6" dangerouslySetInnerHTML={{ __html: LISTA }} />
           <BtnEntrevista />
         </div>
         {/* PENDIENTE: Pablo pasa la foto de la Especialización */}
@@ -112,80 +111,40 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
       </section>
 
       {/* Con tu certificación podrás: 6 cajas con imagen, 3 y 3 */}
-      <section className="bg-[var(--paper-2)] py-[var(--section-y)]">
-        <div className="wrap">
-          <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv>Con tu certificación en Terapias con Geometría Sagrada, podrás</h2>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SALIDAS.map((x, i) => (
-              <li key={x.t} data-rv className="rv fp-card group overflow-hidden rounded-[22px] bg-paper shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)]" style={{ ['--d' as string]: `${(i % 3) * 110}ms` }}>
-                <div className="aspect-[16/10] overflow-hidden">
-                  <Img name={x.img} alt="" sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-[21px] font-medium leading-tight text-ink">{x.t}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{x.x}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+      <section className="wrap border-t hairline py-[var(--section-y)]">
+        <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv><b className="font-semibold italic">Con tu certificación en Terapias con Geometría Sagrada, podrás:</b></h2>
+        <TarjetasFinas items={SALIDAS} />
+      </section>
+
+      {/* El programa: los módulos se abren al tocarlos, igual que en el Club */}
+      <section id="programa" className="sec-azul scroll-mt-24 py-[var(--section-y)]">
+        <div className="wrap egs-neg">
+          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>El programa: 7 módulos y un módulo final</h2>
+          <p className="mt-4 max-w-[70ch] text-reading leading-relaxed text-white/85">Mirá el temario. Cada módulo se aprueba con <b>un trabajo práctico</b> que entregás en la plataforma. Al completarlos, recibís <b>tu certificación</b>.</p>
+          <Abanico hojas={MODULOS} porFila={4} />
+          <BtnEntrevista />
         </div>
       </section>
 
-      {/* El programa, en azul (el lugar del Dossier en Formación Profesional) */}
-      <section id="programa" className="sec-azul relative scroll-mt-24 overflow-hidden py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10" data-rv>
-          <div className="col-span-12 min-w-0 lg:col-span-4">
-            <h2 className="font-display font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(30px, 3.4vw, 52px)', lineHeight: 1.05 }}>El programa: 7 módulos y un curso final</h2>
-            <p className="mt-5 text-reading leading-relaxed text-ink-2">Cada módulo se aprueba con un trabajo práctico que entregás en la plataforma. Al completarlos, recibís tu certificación.</p>
-            <BtnEntrevista />
-          </div>
-          <ol className="col-span-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-8">
-            {MODULOS.map((m, i) => (
-              <li key={m.t} data-rv className="rv" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }}>
-                <p className="mono text-[13px] text-[#66cc99]">Módulo {i + 1}</p>
-                <h3 className="mt-1 font-display text-[20px] font-medium leading-tight">{m.t}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-ink-2">{m.x}</p>
-              </li>
-            ))}
-            <li data-rv className="rv">
-              <p className="mono text-[13px] text-[#66cc99]">Cierre</p>
-              <h3 className="mt-1 font-display text-[20px] font-medium leading-tight">Curso final y mentoría para vender tu servicio</h3>
-              <p className="mt-2 text-[16px] leading-relaxed text-ink-2">Integrás todo lo aprendido y salís con un plan para ofrecer tus terapias con Geometría Sagrada.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* También incluye: acompañamiento en cajas + regalos en azul */}
-      <section className="wrap py-[var(--section-y)]" data-rv>
+      {/* También incluye */}
+      <section className="wrap egs-neg py-[var(--section-y)]" data-rv>
         <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>También incluye</h2>
-        <div className="mt-10 grid grid-cols-12 gap-6">
-          <ul className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {INCLUYE.slice(0, 7).map((x, i) => (
-              <li key={x} data-rv className="rv flex items-start gap-4 rounded-[20px] bg-[var(--paper-2)] p-5" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }}>
-                <span aria-hidden className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white text-[#094372] shadow-[inset_0_0_0_1.5px_#66cc99]">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
-                </span>
-                <span className="pt-1.5 text-[17px] leading-snug text-ink">{x}</span>
+        <div className="mt-8 grid gap-x-12 lg:grid-cols-12">
+          <ul className="grid content-start lg:col-span-7">
+            {INCLUYE.map((x, i) => (
+              <li key={i} className="flex items-center gap-4 border-t hairline py-3.5 text-[17px] leading-snug text-ink-2 last:border-b">
+                <span aria-hidden className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[#66cc99]/20 text-[#094372]"><Check size={17} /></span><span>{x}</span>
               </li>
             ))}
           </ul>
-          <div className="sec-azul relative col-span-12 overflow-hidden rounded-[24px] p-7 lg:col-span-4">
-            <FlorFondo />
-            <p className="kicker relative !text-white/70">De regalo</p>
-            <ul className="relative mt-5 grid gap-5">
-              {INCLUYE.slice(7).map((x) => (
-                <li key={x} className="border-t border-white/20 pt-4 font-display text-[20px] font-medium leading-snug">{x}</li>
-              ))}
-            </ul>
+          <div className="mt-8 rounded-[22px] p-6 shadow-[inset_0_0_0_1px_var(--line-2)] sm:p-7 lg:col-span-5 lg:mt-0">
+            <p className="font-display text-[21px] font-semibold text-ink">De regalo</p>
+            <ul className="mt-4 grid gap-4">{REGALOS.map((x) => <li key={x} className="flex gap-3 text-[17px] leading-snug text-ink-2"><span aria-hidden="true" className="mt-2 h-2 w-2 flex-none rounded-full bg-[#66CC99]" />{x}</li>)}</ul>
           </div>
         </div>
       </section>
 
       <SecTestimonios entrevista={ENTREVISTA} />
-
-      {/* El Espacio en números */}
-      <Cifras />
 
       {/* Inscripción: entrevista de admisión */}
       <section id="inscripcion" className="wrap grid scroll-mt-24 grid-cols-12 gap-x-6 gap-y-8 py-[var(--section-y)]" data-rv>
@@ -200,9 +159,12 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
         </div>
       </section>
 
-      <SecExperiencia html={EXPERIENCIA} />
-      <SecFormadores />
+      {/* Mismo orden que Formación profesional (Pablo, 22/12/2026) */}
+      <SecFormadores intro="Esta especialización está a cargo de:" nombres={A_CARGO} />
       <SecDudas html={DUDAS} />
+      <Cifras />
+      <SecExperiencia html={EXPERIENCIA} />
+      <SecCierre entrevista={ENTREVISTA} />
     </>
   );
 }

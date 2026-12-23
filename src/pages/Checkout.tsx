@@ -3,6 +3,7 @@
 // El email sí: viaja precargado al medio de pago, así no lo escribe dos veces.
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Lock } from 'lucide-react';
+import { esBonoFundador, useBonosClub } from '../lib/bonosClub';
 import { PROVINCIAS, costoEnvio, type ModoEnvio } from '../content/envios';
 import { PRODUCTOS, TRANSFERENCIA, MONEDA, regiones, bumpsDe, formatoPrecio, type Region } from '../content/productos';
 
@@ -38,6 +39,7 @@ export default function Checkout() {
   }, []);
   const p = id ? PRODUCTOS[id] : undefined;
 
+  const { vencidos } = useBonosClub(false); // si a la persona se le vencieron los bonos del Club, tampoco se le prometen acá
   const [provincia, setProvincia] = useState('');
   const [cp, setCp] = useState('');
   const [modo, setModo] = useState<ModoEnvio>('domicilio');
@@ -54,13 +56,13 @@ export default function Checkout() {
   const envio = p?.envio ? costoEnvio({ provincia, cp, modo }) : 0;
   const total = p ? (p.precios.base[moneda] ?? 0) + (envio ?? 0) + sel.reduce((s, b) => s + b.monto, 0) : 0;
   // Lo que se sigue cobrando después de hoy: el producto (si es suscripción y no va por link fijo) + bumps con suscripción.
-  const baseCada = p && p.precios.base.cada && !(region === 'ar' && p.linkAR) ? [{ producto: p.id, nombre: p.nombre, monto: p.precios.base[moneda] ?? 0, cada: p.precios.base.cada }] : [];
+  const baseCada = p && p.precios.base.cada && !(region === 'ar' && (p.linkAR || p.primerMesAR)) ? [{ producto: p.id, nombre: p.nombre, monto: p.precios.base[moneda] ?? 0, cada: p.precios.base.cada }] : [];
   const recurrentes = [...baseCada, ...sel.filter((b) => b.cada)];
   const datosTransf = region !== 'usd' ? TRANSFERENCIA[region] : undefined;
 
-  if (id === null) return <section className="wrap min-h-[60svh] pt-40" />;
+  if (id === null) return <section className="wrap min-h-[60svh] tope" />;
   if (!p) return (
-    <section className="wrap min-h-[60svh] pt-40">
+    <section className="wrap min-h-[60svh] tope">
       <h1 className="display" style={{ fontSize: 'clamp(30px,3.4vw,48px)' }}>No encontramos ese producto</h1>
       <a href="/" className="btn btn-primary mt-8 inline-flex">Volver al inicio</a>
     </section>
@@ -83,7 +85,7 @@ export default function Checkout() {
   };
 
   return (
-    <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[10svh] pt-32 lg:pt-40">
+    <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[10svh] tope">
       {/* Izquierda: producto + order bumps */}
       <div className="col-span-12 lg:col-span-6">
         <p className="kicker">Estás comprando</p>
@@ -93,10 +95,11 @@ export default function Checkout() {
             <h1 className="font-display text-[clamp(20px,1.8vw,26px)] font-bold leading-tight text-ink">{p.nombre}</h1>
             <p className="mt-2 font-display text-[22px] font-bold text-[#094372]">{formatoPrecio(p.precios.base[moneda]!, moneda, p.precios.base.cada)}</p>
             {p.detalle && <p className="mt-1 text-small text-ink-2">{p.detalle}</p>}
+            {p.primerMesAR && region === 'ar' && <p className="mt-1 text-small text-ink-2">Hoy pagás el primer mes. Después te escribimos para que sigas si querés.</p>}
           </div>
         </div>
         <ul className="mt-5 grid gap-2 text-body text-ink-2">
-          {p.incluye.map((x) => <li key={x} className="flex gap-2"><Check size={18} aria-hidden className="mt-1 flex-none text-[#66CC99]" /><span><Rico t={x} /></span></li>)}
+          {p.incluye.filter((x) => !(vencidos && p.id === 'club-anual' && esBonoFundador(x))).map((x) => <li key={x} className="flex gap-2"><Check size={18} aria-hidden className="mt-1 flex-none text-[#66CC99]" /><span><Rico t={x} /></span></li>)}
         </ul>
         {bumpsDisp.map((b) => (
           <label key={b.producto} className="mt-5 flex cursor-pointer items-start gap-3 rounded-[20px] border-2 border-[#66CC99] bg-[#eafff4] p-4">

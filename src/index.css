@@ -44,6 +44,8 @@ a { color: inherit; }
 
 /* Entramado de flor de la vida que cubre toda la sección (reemplaza la grilla) */
 .flor-bg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110.851'%3E%3Cg fill='none' stroke='%23094372' stroke-opacity='0.09' stroke-width='1'%3E%3Ccircle cx='-64' cy='0.0' r='64'/%3E%3Ccircle cx='-64' cy='110.85' r='64'/%3E%3Ccircle cx='0' cy='0.0' r='64'/%3E%3Ccircle cx='0' cy='110.85' r='64'/%3E%3Ccircle cx='64' cy='0.0' r='64'/%3E%3Ccircle cx='64' cy='110.85' r='64'/%3E%3Ccircle cx='128' cy='0.0' r='64'/%3E%3Ccircle cx='128' cy='110.85' r='64'/%3E%3Ccircle cx='-32.0' cy='-55.43' r='64'/%3E%3Ccircle cx='-32.0' cy='55.43' r='64'/%3E%3Ccircle cx='-32.0' cy='166.28' r='64'/%3E%3Ccircle cx='32.0' cy='-55.43' r='64'/%3E%3Ccircle cx='32.0' cy='55.43' r='64'/%3E%3Ccircle cx='32.0' cy='166.28' r='64'/%3E%3Ccircle cx='96.0' cy='-55.43' r='64'/%3E%3Ccircle cx='96.0' cy='55.43' r='64'/%3E%3Ccircle cx='96.0' cy='166.28' r='64'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat; background-size: 64px 110.851px; background-position: center top; }
+/* Manifiesto de la home: el mismo entramado, apenas visible (Pablo, 22/12/2026) */
+.flor-tenue { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110.851'%3E%3Cg fill='none' stroke='%23094372' stroke-opacity='0.03' stroke-width='1'%3E%3Ccircle cx='-64' cy='0.0' r='64'/%3E%3Ccircle cx='-64' cy='110.85' r='64'/%3E%3Ccircle cx='0' cy='0.0' r='64'/%3E%3Ccircle cx='0' cy='110.85' r='64'/%3E%3Ccircle cx='64' cy='0.0' r='64'/%3E%3Ccircle cx='64' cy='110.85' r='64'/%3E%3Ccircle cx='128' cy='0.0' r='64'/%3E%3Ccircle cx='128' cy='110.85' r='64'/%3E%3Ccircle cx='-32.0' cy='-55.43' r='64'/%3E%3Ccircle cx='-32.0' cy='55.43' r='64'/%3E%3Ccircle cx='-32.0' cy='166.28' r='64'/%3E%3Ccircle cx='32.0' cy='-55.43' r='64'/%3E%3Ccircle cx='32.0' cy='55.43' r='64'/%3E%3Ccircle cx='32.0' cy='166.28' r='64'/%3E%3Ccircle cx='96.0' cy='-55.43' r='64'/%3E%3Ccircle cx='96.0' cy='55.43' r='64'/%3E%3Ccircle cx='96.0' cy='166.28' r='64'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat; background-size: 64px 110.851px; background-position: center top; }
 .flor-bg-sm { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='62.354'%3E%3Cg fill='none' stroke='%23094372' stroke-opacity='0.09' stroke-width='1'%3E%3Ccircle cx='-36' cy='0.0' r='36'/%3E%3Ccircle cx='-36' cy='62.35' r='36'/%3E%3Ccircle cx='0' cy='0.0' r='36'/%3E%3Ccircle cx='0' cy='62.35' r='36'/%3E%3Ccircle cx='36' cy='0.0' r='36'/%3E%3Ccircle cx='36' cy='62.35' r='36'/%3E%3Ccircle cx='72' cy='0.0' r='36'/%3E%3Ccircle cx='72' cy='62.35' r='36'/%3E%3Ccircle cx='-18.0' cy='-31.18' r='36'/%3E%3Ccircle cx='-18.0' cy='31.18' r='36'/%3E%3Ccircle cx='-18.0' cy='93.53' r='36'/%3E%3Ccircle cx='18.0' cy='-31.18' r='36'/%3E%3Ccircle cx='18.0' cy='31.18' r='36'/%3E%3Ccircle cx='18.0' cy='93.53' r='36'/%3E%3Ccircle cx='54.0' cy='-31.18' r='36'/%3E%3Ccircle cx='54.0' cy='31.18' r='36'/%3E%3Ccircle cx='54.0' cy='93.53' r='36'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat; background-size: 36px 62.354px; background-position: center; }
 
 /* Grilla técnica (ya no se usa) */
@@ -60,6 +62,10 @@ a { color: inherit; }
 .kicker b { color: var(--ink); }
 
 .wrap { padding-left: var(--gutter); padding-right: var(--gutter); max-width: 1680px; margin-left: auto; margin-right: auto; }
+
+/* Espacio entre el menú y el título en todas las páginas internas (Pablo, 22/12/2026: primero la mitad, después 10% menos). Menú: 72 px, 80 en compu. */
+.tope { padding-top: 94px; }
+@media (min-width: 1024px) { .tope { padding-top: 108px; } }
 
 .display { font-weight: 600; letter-spacing: -0.035em; line-height: 0.9; }
 /* Montserrat para títulos y cifras; Roboto para el texto corrido */
@@ -309,3 +315,58 @@ img, video, canvas, iframe, svg { max-width: 100%; }
   .grid-cols-12:is(.gap-x-6, .gap-x-8, .gap-x-10, .gap-x-12, .gap-x-14) { column-gap: 0.75rem; }
   main a.btn { max-width: 100%; white-space: normal; text-align: center; }
 }
+
+/* Formadoras y Formadores: tarjetas que se abren a lo ancho y apilan a las demás a los costados (solo compu) */
+@media (min-width: 1024px) {
+  .fe-fila { --alto: calc(108vw / var(--n, 6)); }
+  .fe-fila.hay { --alto: max(calc(108vw / var(--n, 6)), 400px); }
+  .fe-fila:not(.hay) .fe-card { max-width: calc((100% - (var(--n, 6) - 1) * 16px) / var(--n, 6)); }
+  .fe-card { position: relative; flex: 1 1 0; width: auto; min-width: 0; margin-left: 16px; transition: flex .65s cubic-bezier(.3, .8, .25, 1), margin .65s cubic-bezier(.3, .8, .25, 1); }
+  .fe-card:first-child { margin-left: 0; }
+  .fe-fila.hay .fe-card:not(:first-child) { margin-left: -26px; }
+  .fe-fila.hay .fe-card.on:not(:first-child), .fe-fila.hay .fe-card.on + .fe-card { margin-left: 16px; }
+  .fe-fila.hay .fe-card.on { flex: 0 0 62%; }
+  .fe-caja { display: flex; height: var(--alto); border-radius: 16px; overflow: hidden; transition: height .65s cubic-bezier(.3, .8, .25, 1), box-shadow .4s; }
+  .fe-fila.hay .fe-caja { box-shadow: 0 0 0 3px #fff; }
+  .fe-foto { aspect-ratio: auto; height: 100%; flex: 1 1 100%; min-width: 0; }
+  .fe-card.on .fe-foto { flex: 0 0 38%; }
+  .fe-foto { transition: flex .65s cubic-bezier(.3, .8, .25, 1); }
+  .fe-card.on .fe-caja { background: #eff5f9; }
+  .fe-card.on .fe-foto { border-radius: 16px 0 0 16px; }
+  .fe-panel { flex: 0 0 0; min-width: 0; overflow: hidden; opacity: 0; transition: flex .65s cubic-bezier(.3, .8, .25, 1), opacity .2s; }
+  .fe-card.on .fe-panel { flex: 0 0 62%; opacity: 1; transition: flex .65s cubic-bezier(.3, .8, .25, 1), opacity .4s .3s; }
+  .fe-cont { container-type: inline-size; }
+  .fe-texto { width: 38.4cqw; padding: 24px 26px; }
+  .fe-pie { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s, opacity .25s; }
+  .fe-pie > * { overflow: hidden; min-width: 0; }
+  .fe-fila.hay .fe-pie { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+  .fe-fila.hay .fe-pie > * { margin-top: 0; }
+}
+
+/* Club de Geómetras (22/12/2026, Pablo): todo más fino y un solo tipo de resaltado: negrita, sin cursiva, del color de la marca */
+.club-pag { --fs-h2: clamp(30px, 3.3vw, 52px); --fs-article: clamp(38px, 4.3vw, 68px); --section-y: clamp(56px, 10svh, 100px); --fs-reading: clamp(17px, 1.35vw, 20px); }
+.club-pag p b, .club-pag li b, .club-pag blockquote b { font-weight: 600; font-style: normal; color: #094372; }
+.club-pag .sec-azul p b, .club-pag .sec-azul li b { color: #fff; }
+.club-pag .club-claro p b, .club-pag .club-claro li b, .club-pag .bg-white li b { color: #094372; }
+.club-claro { --ink: #094372; --ink-2: #666; --c-ink: 9 67 114; --c-gray: 102 102 102; --line: rgb(9 67 114 / 0.14); --line-2: rgb(9 67 114 / 0.2); --hair: rgb(9 67 114 / 0.14); }
+.sec-azul .club-claro .kicker { color: #666; }
+@media (min-width: 1024px) {
+  .cu-card { display: flex; flex: 1 1 0; min-width: 0; height: 410px; transition: flex .65s cubic-bezier(.3, .8, .25, 1); }
+  .cu-fila { container-type: inline-size; }
+  .cu-fila.hay .cu-card.on { flex: 0 0 56%; }
+  .cu-foto { height: 100%; flex: 1 1 100%; min-width: 0; transition: flex .65s cubic-bezier(.3, .8, .25, 1); }
+  .cu-card.on .cu-foto { flex: 0 0 30%; }
+  .cu-panel { flex: 0 0 0; min-width: 0; overflow: hidden; opacity: 0; transition: flex .65s cubic-bezier(.3, .8, .25, 1), opacity .2s; }
+  .cu-card.on .cu-panel { flex: 0 0 70%; opacity: 1; transition: flex .65s cubic-bezier(.3, .8, .25, 1), opacity .4s .3s; }
+  .cu-texto { width: 39cqw; padding: 22px 24px; }
+  .cu-fila.hay .cu-card:not(.on) .cu-corto { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 18px; margin-top: 10px; }
+  .cu-fila.hay .cu-card:not(.on) .cu-breve, .cu-card.on .cu-flecha { display: none; }
+  .cu-fila.hay .cu-card:not(.on) .cu-flecha { right: 50%; transform: translateX(50%); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .cu-card { height: 500px; } }
+
+/* Resaltado de las páginas de formaciones: negrita del color de la marca; los nombres propios, en negrita cursiva (Pablo, 22/12/2026) */
+.egs-neg b, .egs-neg strong, .cu-card b { font-weight: 600; color: var(--ink); text-decoration: none; }
+.egs-neg b i, .egs-neg strong i { font-style: italic; }
+.carrusel { scrollbar-width: none; scroll-snap-type: x proximity; }
+.carrusel::-webkit-scrollbar { display: none; }

@@ -185,7 +185,7 @@ export default function QuienesSomos(_props: { page?: PageData }) {
     <div className="home-white">
 
       {/* 1 · Monique y Pablo a la izquierda (juntos, sin espacio a la izquierda) y el texto de la fundación a la derecha */}
-      <section className="wrap pt-28 pb-[8svh] lg:pt-32" aria-label="Monique Dumoulin y Pablo Pettinaroli">
+      <section className="wrap tope pb-[8svh]" aria-label="Monique Dumoulin y Pablo Pettinaroli">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
           <Fundadores />
           <div className="space-y-6 text-[20px] leading-relaxed text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">

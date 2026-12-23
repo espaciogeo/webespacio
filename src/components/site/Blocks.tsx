@@ -31,17 +31,20 @@ export function Segmented({ options, value, onChange, label }: { options: { id: 
 /* ---------- Embed (formularios, encuestas y calendarios de GoHighLevel, playlists) ---------- */
 export function Embed({ src, title, height, options }: B<'embed'>) {
   const [sel, setSel] = useState(options?.[0]?.id ?? '');
+  // Si la persona llega desde un programa, ya viene elegido y no se le vuelve a preguntar (Pablo, 22/12/2026)
+  const [fijo, setFijo] = useState<string | null>(null);
   useEffect(() => {
     if (!options) return;
     const q = new URLSearchParams(location.search).get('programa');
-    const hit = options.find((o) => o.id === q || (q === 'terapias' && o.id === 'formacion'));
-    if (hit) setSel(hit.id);
+    const hit = options.find((o) => o.id === q);
+    if (hit) { setSel(hit.id); setFijo(hit.label); }
   }, [options]);
   const cur = options?.find((o) => o.id === sel);
   const url = cur?.src ?? src;
   return (
     <div className="grid gap-5">
-      {options && <Segmented label="Programa" options={options.map((o) => ({ id: o.id, label: o.label }))} value={sel} onChange={setSel} />}
+      {fijo && <p className="font-display text-[22px] font-semibold leading-tight text-ink">Tu entrevista: {fijo}</p>}
+      {options && !fijo && <Segmented label="Programa" options={options.map((o) => ({ id: o.id, label: o.label }))} value={sel} onChange={setSel} />}
       {cur?.note && <p className="max-w-[62ch] text-body text-ink-2">{cur.note}</p>}
       <div className="embed-box" style={height ? { ['--h' as string]: `${height}px` } : undefined} data-ratio={height ? undefined : 'video'}>
         <iframe key={url} src={url} title={title} loading="lazy" allow="payment; fullscreen" />

@@ -11,6 +11,18 @@ import { MediaImgLocal } from './shared';
 
 const fecha = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 
+// Créditos de las fotos: de quién es cada una, sea nuestra o de internet (Pablo, 23/12/2026). Se cargan en `fotos` de cada artículo.
+function Fotos({ titulo, fotos }: { titulo?: string; fotos: string[] }) {
+  return (
+    <>
+      <p className="kicker mb-3">{titulo || 'Fotos'}</p>
+      <ol className="grid gap-2.5 text-[14px] leading-snug text-ink-3">
+        {fotos.map((f, i) => <li key={i} className="flex gap-2"><span className="mono text-ink">{i + 1}.</span><span className="[&_a]:text-ink [&_a]:underline [&_a]:decoration-[var(--ochre)] [&_a]:underline-offset-2 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: f }} /></li>)}
+      </ol>
+    </>
+  );
+}
+
 type Full = PostCard & { html: string; toc: TocItem[]; modified: string; subtitle?: string; aboutBook?: boolean; substackUrl?: string; imageTint?: boolean; imageEntera?: boolean; fotos?: string[]; trazo?: string; creditosTitulo?: string; tema?: { titulo: string; artista: string; youtube: string } };
 const nn = (n?: number) => String(n ?? 0).padStart(2, '0');
 // Título del artículo a lo ancho: renglones de hasta ~30 letras (el genérico corta cada 16)
@@ -74,7 +86,7 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
     <>
       <div className="fixed inset-x-0 top-0 z-[55] h-[3px]" aria-hidden="true"><div ref={bar} className="h-full origin-left scale-x-0 bg-[var(--ochre)]" /></div>
       <article>
-        <header className="wrap relative grid grid-cols-12 gap-x-4 pb-10 pt-32 lg:pt-40">
+        <header className="wrap relative grid grid-cols-12 gap-x-4 pb-10 tope">
           {/* Dibujo de la cabecera según el tema del artículo (campo trazo en news-index.json) */}
           <Trazo tipo={(post.trazo as TrazoTipo) || (post.kind === 'news' ? 'vesica' : 'semilla')} className="pointer-events-none absolute right-[var(--gutter)] top-24 hidden w-40 opacity-90 lg:block xl:w-44" />
           <div className="col-span-12 lg:col-span-10 lg:col-start-2">
@@ -107,12 +119,7 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
             <aside className="col-span-3 col-start-9 hidden lg:block">
               {/* Primero las fotos, que pasan con el texto; el índice queda a la vista y, si no entra en la pantalla, se desliza solo. */}
               {(post.fotos?.length ?? 0) > 0 && (
-                <div className="mb-4 rounded-[20px] bg-[#EEF4F9] px-6 py-7">
-                  <p className="kicker mb-3">{post.creditosTitulo || 'Fotos'}</p>
-                  <ol className="grid gap-2.5 text-[13px] leading-snug text-ink-3">
-                    {post.fotos!.map((f, i) => <li key={i} className="flex gap-2"><span className="mono text-ink">{i + 1}.</span><span className="[&_a]:text-ink [&_a]:underline [&_a]:decoration-[var(--ochre)] [&_a]:underline-offset-2 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: f }} /></li>)}
-                  </ol>
-                </div>
+                <div className="mb-4 rounded-[20px] bg-[#EEF4F9] px-6 py-7"><Fotos titulo={post.creditosTitulo} fotos={post.fotos!} /></div>
               )}
               {(post.toc.length > 1 || post.tema) && (
                 <div data-lenis-prevent className="sticky top-28 max-h-[calc(100svh-8.5rem)] overflow-y-auto rounded-[20px] bg-[#EEF4F9] px-6 py-7">
@@ -122,6 +129,8 @@ export default function Article({ post, related, prev, next }: { post: Full; rel
               )}
             </aside>
           )}
+          {/* En el celular no hay columna: los créditos de las fotos van al final del texto */}
+          {(post.fotos?.length ?? 0) > 0 && <div className="col-span-12 mt-10 rounded-[20px] bg-[#EEF4F9] px-6 py-7 lg:hidden"><Fotos titulo={post.creditosTitulo} fotos={post.fotos!} /></div>}
           <div data-article-end />
         </div>
 

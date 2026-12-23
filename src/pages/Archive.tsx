@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { PostCard, RouteData } from '../types';
 import { MaskTitle, MediaImg } from '../components/site/Bits';
 import { Figura } from '../components/Blog';
@@ -39,7 +39,7 @@ export default function Archive({ data }: { data: Data }) {
   for (let i = 0; i < rest.length; i += 3) rows.push(rest.slice(i, i + 3));
   return (
     <>
-      <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-8 pb-10 pt-32 lg:pt-40">
+      <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-8 pb-10 tope">
         <div className="col-span-12 lg:col-span-7">
           <p className="kicker">{data.kicker}{data.page > 1 && ` · página ${data.page} de ${data.pages}`}</p>
           <MaskTitle text={data.title} className="display mt-4" style={{ fontSize: 'var(--fs-hero)', lineHeight: 0.95 }} />
@@ -56,7 +56,7 @@ export default function Archive({ data }: { data: Data }) {
               ))}
             </nav>
           )}
-          <a href={links.blog} className="btn btn-ghost">Suscribite al newsletter <ArrowUpRight size={18} aria-hidden /></a>
+          <a href={links.blog} className="btn btn-ghost">Suscribite al newsletter <ArrowRight size={18} aria-hidden /></a>
         </div>
       </section>
 

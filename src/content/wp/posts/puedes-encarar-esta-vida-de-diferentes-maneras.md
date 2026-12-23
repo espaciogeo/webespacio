@@ -1,4 +1,4 @@
-Permíteme que incluya una visión de cómo solemos “estar” veamos esta imagen de Alex Grey.
+Permíteme que incluya una visión de cómo solemos “estar” veamos esta imagen.
 
 Puedes encarar esta vida de diferentes maneras, creyéndote el involucrado en la obra de teatro actuando tu papel a la perfección hasta el punto de creer que eres el personaje, a veces como víctima o como victimario, casi siempre sintiendo que debes encajar para ser re-conocido y la mayoría de las veces terminas siendo a imagen y semejanza de los que te rodean buscando su aceptación.
 

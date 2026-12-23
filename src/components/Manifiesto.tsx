@@ -69,7 +69,7 @@ export function Manifiesto() {
   }, [scrollYProgress, tokens]);
 
   return (
-    <section ref={wrap} aria-label="Manifiesto" className="flor-bg relative bg-paper">
+    <section ref={wrap} aria-label="Manifiesto" className="flor-tenue relative bg-paper">
       <div className="wrap grid grid-cols-12 items-center gap-x-8 gap-y-10 py-[9svh]">
         <div className="col-span-12 lg:col-span-7">
           <p className="kicker">{manifiesto.kicker}</p>

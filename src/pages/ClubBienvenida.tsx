@@ -7,7 +7,7 @@ import { FORM_CLUB } from '../content/formularios';
 
 export default function ClubBienvenida() {
   return (
-    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 pt-36">
+    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 tope">
       <div className="col-span-12 lg:sticky lg:top-32 lg:col-span-5">
         <p className="kicker">Club de Geómetras</p>
         <MaskTitle text="Te damos la bienvenida al Club" className="display mt-5" style={{ fontSize: 'var(--fs-article)' }} />

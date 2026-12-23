@@ -24,8 +24,6 @@ La persona - lo llamaré “F” para respetar su privacidad- nos dio las llaves
 
 (Aprovecho para decir: Gracias “F”!!!! se que me estas leyendo, y haz tenido un gesto hermoso para con mi familia)
 
-{{figure:substack:news-21-1|Los Vivos Geométricos, nuestras transmisiones en YouTube}}
-
 **Lo que la mudanza destapó**
 
 Lo que vino después fue lo más interesante.

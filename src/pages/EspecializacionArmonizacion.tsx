@@ -2,14 +2,15 @@
 // Formación profesional (pedido de Pablo, 23/10/2026). Muestra solo el camino 2 o el 3 con un selector:
 // arquitectos → camino 3, el resto → camino 2. Textos del PDF del programa (formaciones.ts). Sin valores,
 // cupos, bonos ni garantía. El camino 1 (compra directa) no se muestra acá.
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ArrowRight, Check, Play } from 'lucide-react';
 import type { PageData } from '../types';
 import { MaskTitle, Video } from '../components/site/Bits';
 import { Cifras } from '../components/Cifras';
 import { Img } from '../lib/Img';
+import { Abanico, TarjetasFinas, type Hoja } from '../components/site/Programa';
 import { links } from '../content';
-import { FlorFondo, h2, SecTestimonios, SecExperiencia, SecFormadores, SecDudas } from './FormacionProfesional';
+import { FranjaFlor, h2, SecTestimonios, SecExperiencia, SecFormadores, SecDudas, SecCierre } from './FormacionProfesional';
 
 const ENTREVISTA = links.admision + '?programa=armonizacion#agenda';
 
@@ -19,40 +20,42 @@ function BtnEntrevista({ texto = 'Solicitá tu entrevista' }: { texto?: string }
 
 type Camino = 'especialista' | 'arquitectos';
 // Negrita solo en las cifras, como en Formación profesional
-const CAMINOS: Record<Camino, { nombre: string; para: string; logro: string; lista: string }> = {
+const CAMINOS: Record<Camino, { nombre: string; para: ReactNode; logro: ReactNode; claves: string[]; lista: string }> = {
   especialista: {
     nombre: 'Especialización en Armonización de Espacios',
-    para: 'Interioristas, decoradores y todas las personas con ganas de ampliar sus conocimientos y sumar la Armonización de Espacios a su actividad, en proyectos propios y de terceros.',
-    logro: 'Certificarte como Especialista y salir con un plan y mentoría en grupo para conseguir tus primeros clientes pagos, sin tener que resolver sola o solo cómo venderlo.',
+    para: <><b>Interioristas, decoradores</b> y todas las personas con ganas de ampliar sus conocimientos y <b>sumar la Armonización de Espacios a su actividad</b>, en proyectos propios y de terceros.</>,
+    logro: <><b>Certificarte como Especialista</b> y salir con <b>un plan y mentoría en grupo</b> para conseguir tus primeros clientes pagos, sin tener que resolver sola o solo cómo venderlo.</>,
+    claves: ['9 meses, 100% online', '3 sesiones 1:1 con tu Formador o Formadora', '6 sesiones grupales con Pablo', 'Certificación como Especialista'],
     lista: '<ul>'
       + '<li>Compuesta por <strong>7 módulos</strong> completos.</li>'
       + '<li>Duración total: <strong>9 meses</strong>.</li>'
-      + '<li>100% online. Videos pregrabados, cuadernillos y plantillas.</li>'
-      + '<li>Clases de acompañamiento el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, por Zoom.</li>'
-      + '<li>3 sesiones 1:1 de refuerzo académico con un Formador o Formadora asignado.</li>'
-      + '<li>6 sesiones grupales con Pablo para entender cómo monetizar tu aprendizaje.</li>'
-      + '<li>Trabajos prácticos por escrito, con devolución en 5 días hábiles.</li>'
-      + '<li>Soporte por correo en 24 horas hábiles y comunidad de estudiantes por WhatsApp.</li>'
-      + '<li>Certificación como Especialista en Armonización de Espacios con Geometría Sagrada.</li>'
-      + '<li>El libro “Geometría Sagrada” de regalo en tu casa.</li>'
+      + '<li><strong>100% online.</strong> Videos pregrabados, cuadernillos y plantillas.</li>'
+      + '<li><strong>Clases de acompañamiento</strong> el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, por Zoom.</li>'
+      + '<li><strong>3 sesiones 1:1</strong> de refuerzo académico con un Formador o Formadora asignado.</li>'
+      + '<li><strong>6 sesiones grupales con Pablo</strong> para entender cómo monetizar tu aprendizaje.</li>'
+      + '<li><strong>Trabajos prácticos</strong> por escrito, con <strong>devolución en 5 días hábiles</strong>.</li>'
+      + '<li><strong>Soporte por correo</strong> en 24 horas hábiles y comunidad de estudiantes por WhatsApp.</li>'
+      + '<li>Certificación como <b><i>Especialista en Armonización de Espacios con Geometría Sagrada</i></b>.</li>'
+      + '<li>El libro <b><i>“Geometría Sagrada”</i></b> de regalo en tu casa.</li>'
       + '</ul>',
   },
   arquitectos: {
-    nombre: 'Especialización en Armonización de Espacios, ideal para arquitectos',
-    para: 'Tenés estudio y cartera de clientes. No te falta teoría: te falta un servicio que nadie más ofrece y una forma de venderlo sin devaluar tu marca.',
-    logro: 'Sumar un servicio premium a tu estudio, con mentoría 1:1 diseñada para tu negocio, para dejar de competir por precio y subir tu ticket.',
+    nombre: 'Especialización en Armonización de Espacios, Arquitectura y Urbanismo',
+    para: <><b>Tenés estudio y cartera de clientes.</b> No te falta teoría: te falta <b>un servicio que nadie más ofrece</b> y una forma de venderlo sin devaluar tu marca.</>,
+    logro: <><b>Sumar un servicio premium a tu estudio</b>, con <b>mentoría 1:1</b> diseñada para tu negocio, para dejar de competir por precio y subir tu ticket.</>,
+    claves: ['9 meses, 100% online', '8 sesiones 1:1, 2 de ellas con Monique', '6 sesiones 1:1 con Pablo', 'Urbanismo, paisajismo y Arquitectura Consciente'],
     lista: '<ul>'
       + '<li>Compuesta por <strong>7 módulos</strong> completos y clases especiales.</li>'
       + '<li>Duración total: <strong>9 meses</strong>.</li>'
-      + '<li>100% online. Videos pregrabados, cuadernillos y plantillas.</li>'
-      + '<li>Clases de acompañamiento el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, por Zoom.</li>'
-      + '<li>8 sesiones 1:1 de refuerzo académico: 6 con un Formador o Formadora y 2 con Monique.</li>'
-      + '<li>6 sesiones 1:1 con Pablo para sumar una propuesta de valor aplicada a tu profesión.</li>'
-      + '<li>Trabajos prácticos con devolución personalizada en las mentorías 1:1.</li>'
-      + '<li>Soporte por correo en 24 horas hábiles y comunidad de estudiantes por WhatsApp.</li>'
-      + '<li>Urbanismo, paisajismo y Arquitectura Consciente aplicados a proyectos reales.</li>'
-      + '<li>Certificación como Especialista en Armonización de Espacios con Geometría Sagrada.</li>'
-      + '<li>El libro “Geometría Sagrada” de regalo en tu casa.</li>'
+      + '<li><strong>100% online.</strong> Videos pregrabados, cuadernillos y plantillas.</li>'
+      + '<li><strong>Clases de acompañamiento</strong> el 2.º y 4.º sábado de cada mes, a las 11 h de Argentina, por Zoom.</li>'
+      + '<li><strong>8 sesiones 1:1</strong> de refuerzo académico: 6 con un Formador o Formadora y 2 con Monique.</li>'
+      + '<li><strong>6 sesiones 1:1 con Pablo</strong> para sumar una propuesta de valor aplicada a tu profesión.</li>'
+      + '<li><strong>Trabajos prácticos</strong> con devolución personalizada en las mentorías 1:1.</li>'
+      + '<li><strong>Soporte por correo</strong> en 24 horas hábiles y comunidad de estudiantes por WhatsApp.</li>'
+      + '<li><b><i>Urbanismo, paisajismo y Arquitectura Consciente</i></b> aplicados a proyectos reales.</li>'
+      + '<li>Certificación como <b><i>Especialista en Armonización de Espacios con Geometría Sagrada</i></b>.</li>'
+      + '<li>El libro <b><i>“Geometría Sagrada”</i></b> de regalo en tu casa.</li>'
       + '</ul>',
   },
 };
@@ -64,137 +67,108 @@ const LOGROS = [
   { t: 'Aplicar Feng Shui y Arquitectura Consciente', x: 'Para convertir un proyecto propio o de un cliente en un espacio que funciona y se vive distinto.', img: 'trazo-toro' },
 ];
 
-const MODULOS = [
-  { t: 'Fundamentos de Geometría Sagrada', x: 'Los trazos paso a paso, proporción y simbolismo aplicados a planos, y las culturas que los usaron en sus construcciones.' },
-  { t: 'Sólidos Platónicos en 2D y 3D', x: 'Su construcción y aplicación práctica en la Armonización de Espacios.' },
-  { t: 'Estrella Madre y Vector de Equilibrio', x: 'La construcción de las dos herramientas para activar y equilibrar un espacio.' },
-  { t: 'Ambientes geométricos y Geobiología', x: 'Líneas de Hartmann, Curry y fallas geológicas, detectadas con varillas, péndulo y testeo muscular.' },
-  { t: 'Vivienda y espacio de trabajo', x: 'La Geometría Sagrada aplicada mediante principios del Feng Shui y la neuroarquitectura.' },
-  { t: 'Ambientación energética de espacios', x: 'Del diagnóstico a la intervención.' },
-  { t: 'Urbanismo, paisajismo y Arquitectura Consciente', x: 'Aplicados a proyectos reales.' },
+// PENDIENTE: cantidad de clases por módulo (los módulos de esta página no coinciden uno a uno con los cursos de la plataforma).
+const MODULOS: Hoja[] = [
+  { sobre: 'Módulo 1', corto: 'Fundamentos', breve: 'Trazos aplicados a planos', foto: 'prog-circulo', t: 'Fundamentos de Geometría Sagrada', items: [<><b>Los trazos paso a paso</b>, con proporción y simbolismo aplicados a planos</>, 'Las culturas que los usaron en sus construcciones'], para: 'Mirar un plano y reconocer su orden.' },
+  { sobre: 'Módulo 2', corto: 'Sólidos Platónicos', breve: 'En 2D y 3D', foto: 'construccion-manos', t: 'Sólidos Platónicos en 2D y 3D', items: [<><b>Su construcción</b>, del papel a la tercera dimensión</>, 'Su aplicación práctica en la Armonización de Espacios'], para: 'Construir las piezas que después ubicás en cada ambiente.' },
+  { sobre: 'Módulo 3', corto: 'Estrella Madre y Vector', breve: 'Activar un espacio', foto: 'octaedros', t: 'Estrella Madre y Vector de Equilibrio', items: [<>La construcción de <b>las dos herramientas</b></>], para: 'Activar y equilibrar un espacio.' },
+  { sobre: 'Módulo 4', corto: 'Geobiología', breve: 'Varillas y péndulo', foto: 'prog-varillas', t: 'Ambientes geométricos y Geobiología', items: ['Líneas de Hartmann, Curry y fallas geológicas', <>Detectadas con <b>varillas, péndulo y testeo muscular</b></>], para: 'Encontrar en el terreno lo que la casa no explica.' },
+  { sobre: 'Módulo 5', corto: 'Vivienda y trabajo', breve: 'Con Feng Shui', foto: 'prog-domo', t: 'Vivienda y espacio de trabajo', items: [<>La Geometría Sagrada aplicada con principios del <b>Feng Shui</b> y la <b>neuroarquitectura</b></>], para: 'Ordenar una casa o una oficina según quienes la usan.' },
+  { sobre: 'Módulo 6', corto: 'Ambientación energética', breve: 'Del diagnóstico al cambio', foto: 'prog-boveda', t: 'Ambientación energética de espacios', items: [<><b>Del diagnóstico a la intervención</b></>], para: 'Tener un recorrido claro para trabajar en cada espacio.' },
+  { sobre: 'Módulo 7', corto: 'Arquitectura Consciente', breve: 'Proyectos reales', foto: 'prog-laberinto', t: 'Urbanismo, paisajismo y Arquitectura Consciente', items: [<>Aplicados a <b>proyectos reales</b></>], para: 'Llevar lo aprendido a un proyecto propio o de un cliente.' },
 ];
+const PARA_ARQUITECTOS: Hoja = { sobre: 'Para arquitectos', corto: 'Clases y mentoría 1:1', breve: 'Para tu estudio', foto: 'prog-edificio', t: 'Clases especiales y mentoría 1:1', items: ['Clases especiales con el equipo', <><b>6 sesiones 1:1 con Pablo</b></>], para: 'Sumar el servicio a tu estudio.' };
+// Quiénes están a cargo (Pablo, 22/12/2026)
+const A_CARGO = ['Javier Stocco', 'Silvia Gagliesi Lund', 'Marisa Balducci', 'Graciela Castro', 'Nancy Pujadas', 'Romina Gayo Streinzer'];
 
 const EXPERIENCIA = 'El <strong>Espacio de Geometría Sagrada</strong> cuenta ya con más de 12 años enseñando a leer y armonizar espacios, y formó a miles de personas en más de 30 países a través de sus Cursos, Talleres y Seminarios presenciales y online.';
 const DUDAS = '<p>Completá el formulario y te ayudamos a elegir el camino que mejor se ajusta a vos, con el programa y los medios de pago habilitados en tu país. También podés escribirnos a <strong><a href="mailto:info@espaciodegeometriasagrada.com">info@espaciodegeometriasagrada.com</a>. Te respondemos en menos de 48 hs.</strong></p>';
 
 export default function EspecializacionArmonizacion(_: { page: PageData }) {
-  const [camino, setCamino] = useState<Camino>('especialista');
+  // Sin elegir todavía se ve el video; al tocar una opción, su camino aparece ahí mismo, al lado (Pablo, 22/12/2026).
+  const [elegido, setElegido] = useState<Camino | null>(null);
+  const camino = elegido ?? 'especialista';
   const c = CAMINOS[camino];
   const opcion = (id: Camino, texto: string) => (
-    <button type="button" role="radio" aria-checked={camino === id} onClick={() => setCamino(id)}
-      className={`min-h-[48px] rounded-full px-6 text-[16px] font-medium transition-colors ${camino === id ? 'bg-[#094372] text-white' : 'bg-white text-[#094372] shadow-[inset_0_0_0_1.5px_#094372]'}`}>{texto}</button>
+    <button type="button" aria-pressed={elegido === id} onClick={() => setElegido(id)}
+      className={`flex min-h-[54px] w-full items-center justify-between gap-3 rounded-full px-6 text-left font-display text-[16px] font-medium leading-tight transition-colors ${elegido === id ? 'bg-[#094372] text-white' : 'bg-white text-[#094372] shadow-[inset_0_0_0_1.5px_#094372] hover:bg-[#eff5f9]'}`}>
+      {texto}{elegido === id ? <Check size={18} className="flex-none text-[#66cc99]" aria-hidden /> : <ArrowRight size={18} className="flex-none" aria-hidden />}
+    </button>
   );
 
   return (
     <>
       {/* Hero */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] pt-28 sm:pt-32 lg:min-h-[78svh] lg:pt-36">
+      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">12 años formando Especialistas</span></p>
           <MaskTitle text="Armonización de Espacios" className="display mt-6" style={{ fontSize: 'min(var(--fs-hero), clamp(40px, 4.6vw, 80px))', lineHeight: 0.98 }} />
-          <p className="mt-6 max-w-[44ch] text-reading leading-relaxed text-ink-2">Leé, diagnosticá y armonizá espacios con Geometría Sagrada, Feng Shui y Geobiología. 100% Online. 9 meses. Certificación.</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#camino" className="btn btn-primary mt-8">Elegí tu camino</a>
-            <a href={ENTREVISTA} className="btn btn-ghost mt-8">Solicitá tu entrevista</a>
+          <p className="egs-neg mt-6 max-w-[46ch] text-reading leading-relaxed text-ink-2">Leé, diagnosticá y armonizá espacios con <b>Geometría Sagrada</b>, aplicando principios de <b>Feng Shui, Geobiología y Radiestesia</b>. <b>100% online. 9 meses. Certificación.</b></p>
+          <div className="mt-7 grid max-w-[440px] gap-3">
+            {opcion('arquitectos', 'Soy arquitecto o arquitecta')}
+            {opcion('especialista', 'Soy decorador/a o diseñador/a de interiores')}
+            <a href={ENTREVISTA} className="btn btn-primary min-h-[54px] justify-center">Solicitá tu entrevista <ArrowRight size={18} aria-hidden /></a>
           </div>
         </div>
-        {/* Video de presentación de la Formación (pedido de Pablo, 23/10) */}
-        <div className="col-span-12 min-w-0 lg:col-span-6">
-          <Video provider="youtube" id="BiBSGnFBoNY" title="Presentación de la Especialización en Armonización de Espacios" />
+        <div className="col-span-12 min-w-0 lg:col-span-6" aria-live="polite">
+          {elegido ? (
+            <div key={elegido} className="fc-abre egs-neg rounded-[24px] bg-[#eff5f9] p-6 sm:p-8">
+              <p className="kicker">Tu camino</p>
+              <h2 className="mt-3 font-display text-[clamp(23px,2.1vw,31px)] font-semibold leading-tight tracking-[-0.02em]">{c.nombre}</h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-ink-2">{c.para}</p>
+              <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{c.logro}</p>
+              <ul className="mt-5 grid gap-x-5 gap-y-2.5 text-[15px] leading-snug text-ink sm:grid-cols-2">{c.claves.map((x) => <li key={x} className="flex gap-2"><Check size={17} aria-hidden className="mt-0.5 flex-none text-[#66CC99]" />{x}</li>)}</ul>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href={ENTREVISTA} className="btn btn-primary inline-flex">Solicitá tu entrevista <ArrowRight size={18} aria-hidden /></a>
+                <button type="button" onClick={() => setElegido(null)} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink underline underline-offset-4"><Play size={15} aria-hidden /> Ver el video</button>
+              </div>
+            </div>
+          ) : <Video provider="youtube" id="BiBSGnFBoNY" title="Presentación de la Especialización en Armonización de Espacios" />}
         </div>
       </section>
 
       {/* Fondo azul */}
-      <section className="sec-azul relative overflow-hidden py-[var(--section-y)]">
-        <FlorFondo />
-        <div className="wrap relative grid grid-cols-12 gap-x-6 gap-y-8" data-rv>
-          <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Hace más de 12 años enseñamos a leer y armonizar espacios</h2>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
-            <p className="kicker">Geometría Sagrada, Feng Shui y Geobiología</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">Enseñamos a leer y armonizar espacios a partir de la Geometría Sagrada, aplicando conocimientos de Feng Shui y Geobiología. En este tiempo formamos a miles de personas en más de 30 países, muchas de las cuales hoy reinventaron su profesión.</p>
-          </div>
-        </div>
-      </section>
+      <FranjaFlor titulo="Hace más de 12 años enseñamos a leer y armonizar espacios" kicker="Geometría Sagrada, Feng Shui y Geobiología">
+        <p>Enseñamos a <b>leer y armonizar espacios</b> a partir de la <b><i>Geometría Sagrada</i></b>, aplicando conocimientos de <b>Feng Shui</b> y <b>Geobiología</b>. En este tiempo formamos a miles de personas en <b>más de 30 países</b>, muchas de las cuales hoy reinventaron su profesión.</p>
+      </FranjaFlor>
 
-      {/* Selector de camino + La Especialización */}
+      {/* La Especialización: el detalle del camino elegido arriba */}
       <section id="camino" className="wrap scroll-mt-24 py-[var(--section-y)]" data-rv>
-        <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Elegí tu camino</h2>
-        <p className="mt-4 text-reading text-ink-2">¿Sos arquitecto o arquitecta?</p>
-        <div role="radiogroup" aria-label="¿Sos arquitecto o arquitecta?" className="mt-4 flex flex-wrap gap-3">
-          {opcion('arquitectos', 'Sí, soy arquitecto/a')}
-          {opcion('especialista', 'No')}
-        </div>
-        <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-10">
-          <div className="col-span-12 min-w-0 lg:col-span-6" aria-live="polite">
-            <p className="kicker">Tu camino</p>
-            <h3 className="mt-3 font-display text-[clamp(26px,2.6vw,38px)] font-medium leading-tight tracking-[-0.02em]">{c.nombre}</h3>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2"><b className="font-semibold text-ink">Para quién es:</b> {c.para}</p>
-            <p className="mt-3 text-reading leading-relaxed text-ink-2"><b className="font-semibold text-ink">Qué vas a lograr:</b> {c.logro}</p>
-            <div className="prose-egs mt-6" dangerouslySetInnerHTML={{ __html: c.lista }} />
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10">
+          <div className="col-span-12 min-w-0 lg:col-span-6">
+            <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>La Especialización</h2>
+            {elegido === 'arquitectos' && <p className="mt-3 font-display text-[20px] font-semibold italic leading-snug text-ink">Arquitectura y Urbanismo</p>}
+            <div className="prose-egs egs-neg mt-6" dangerouslySetInnerHTML={{ __html: c.lista }} />
             <p className="mt-4 text-[15px] text-ink-3">Varillas, péndulo y demás materiales de práctica se adquieren por separado.</p>
             <BtnEntrevista texto="Solicitá tu entrevista de admisión" />
           </div>
-          {/* PENDIENTE: Pablo pasa la foto de la Especialización */}
+          {/* PENDIENTE: fotos nuevas de Armonización (las pide Pablo a su equipo) */}
           <div className="col-span-12 min-w-0 lg:col-span-6">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-full lg:[&_img]:absolute lg:[&_img]:inset-0">
-              <Img name={camino === 'arquitectos' ? 'monique-taller' : 'construccion-manos'} alt={camino === 'arquitectos' ? 'Monique Dumoulin, arquitecta, en un taller' : 'Manos construyendo un sólido platónico'} sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
+              <Img name={camino === 'arquitectos' ? 'monique-taller' : 'home-pilar-armonizacion'} alt={camino === 'arquitectos' ? 'Monique Dumoulin, arquitecta, en un taller' : 'Medición de un ambiente con varillas'} sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Al finalizar vas a poder */}
-      <section className="bg-[var(--paper-2)] py-[var(--section-y)]">
-        <div className="wrap">
-          <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv>Al finalizar, vas a poder</h2>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {LOGROS.map((x, i) => (
-              <li key={x.t} data-rv className="rv fp-card group overflow-hidden rounded-[22px] bg-paper shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)]" style={{ ['--d' as string]: `${i * 110}ms` }}>
-                <div className="aspect-[16/10] overflow-hidden">
-                  <Img name={x.img} alt="" sizes="(min-width:1024px) 24vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-[21px] font-medium leading-tight text-ink">{x.t}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{x.x}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="wrap border-t hairline py-[var(--section-y)]">
+        <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv><b className="font-semibold italic">Al finalizar, vas a poder:</b></h2>
+        <TarjetasFinas items={LOGROS} columnas={4} />
       </section>
 
-      {/* El programa, en azul */}
-      <section id="programa" className="sec-azul relative scroll-mt-24 overflow-hidden py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10" data-rv>
-          <div className="col-span-12 min-w-0 lg:col-span-4">
-            <h2 className="font-display font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(30px, 3.4vw, 52px)', lineHeight: 1.05 }}>El programa: 7 módulos</h2>
-            <p className="mt-5 text-reading leading-relaxed text-ink-2">{camino === 'arquitectos' ? 'En tu camino se suman clases especiales con el equipo.' : 'Los 7 módulos completos, con trabajos prácticos y devolución.'}</p>
-            <BtnEntrevista />
-          </div>
-          <ol className="col-span-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-8">
-            {MODULOS.map((m, i) => (
-              <li key={m.t} data-rv className="rv" style={{ ['--d' as string]: `${(i % 2) * 90}ms` }}>
-                <p className="mono text-[13px] text-[#66cc99]">Módulo {i + 1}</p>
-                <h3 className="mt-1 font-display text-[20px] font-medium leading-tight">{m.t}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-ink-2">{m.x}</p>
-              </li>
-            ))}
-            {camino === 'arquitectos' && (
-              <li className="rv">
-                <p className="mono text-[13px] text-[#66cc99]">Para arquitectos</p>
-                <h3 className="mt-1 font-display text-[20px] font-medium leading-tight">Clases especiales y mentoría 1:1</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-ink-2">Clases especiales con el equipo y 6 sesiones 1:1 con Pablo para sumar el servicio a tu estudio.</p>
-              </li>
-            )}
-          </ol>
+      {/* El programa: los módulos se abren al tocarlos */}
+      <section id="programa" className="sec-azul scroll-mt-24 py-[var(--section-y)]">
+        <div className="wrap egs-neg">
+          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>El programa: 7 módulos</h2>
+          <p className="mt-4 max-w-[70ch] text-reading leading-relaxed text-white/85">{camino === 'arquitectos' ? 'En tu camino se suman clases especiales con el equipo.' : <>Los 7 módulos completos, con <b>trabajos prácticos y devolución</b>.</>} Tocá cada uno para ver qué vas a aprender.</p>
+          <Abanico hojas={camino === 'arquitectos' ? [...MODULOS, PARA_ARQUITECTOS] : MODULOS} porFila={4} />
+          <BtnEntrevista />
         </div>
       </section>
 
       <SecTestimonios entrevista={ENTREVISTA} />
-
-      {/* El Espacio en números */}
-      <Cifras />
 
       {/* Inscripción */}
       <section id="inscripcion" className="wrap grid scroll-mt-24 grid-cols-12 gap-x-6 gap-y-8 py-[var(--section-y)]" data-rv>
@@ -208,9 +182,12 @@ export default function EspecializacionArmonizacion(_: { page: PageData }) {
         </div>
       </section>
 
-      <SecExperiencia html={EXPERIENCIA} />
-      <SecFormadores />
+      {/* Mismo orden que Formación profesional (Pablo, 22/12/2026) */}
+      <SecFormadores intro="Esta especialización está a cargo de:" nombres={A_CARGO} />
       <SecDudas html={DUDAS} />
+      <Cifras />
+      <SecExperiencia html={EXPERIENCIA} />
+      <SecCierre entrevista={ENTREVISTA} />
     </>
   );
 }

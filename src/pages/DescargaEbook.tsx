@@ -2,6 +2,7 @@
 // Es la página a la que vuelven Stripe y Mercado Pago después del pago. No se indexa ni aparece en el menú.
 // Archivos en Drive ("cualquier persona con el enlace"). Para otro ebook: copiar este archivo y cambiar los datos de arriba.
 import { useEffect, useState } from 'react';
+import { MONEDA, PRODUCTOS, formatoPrecio, type Region } from '../content/productos';
 import { ArrowRight, Check, Download, Headphones, Video } from 'lucide-react';
 
 const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
@@ -87,6 +88,43 @@ function ClaseClub() {
   );
 }
 
+// Oferta del Club después de pagar (Pablo, 23/12/2026): las dos opciones, una al lado de la otra. Precios: content/productos.ts.
+function OfertaClub() {
+  const [region, setRegion] = useState<Region>('ar');
+  useEffect(() => { if (!/Argentina|Buenos_Aires/.test(Intl.DateTimeFormat().resolvedOptions().timeZone ?? '')) setRegion('usd'); }, []);
+  const m = MONEDA[region];
+  const precio = (id: string) => formatoPrecio(PRODUCTOS[id].precios.base[m]!, m);
+  const plan = 'flex flex-col rounded-[24px] bg-white p-7 text-[#094372] sm:p-8';
+  const item = (x: string) => <li key={x} className="flex gap-2.5"><Check size={19} aria-hidden className="mt-0.5 flex-none text-[#66CC99]" /><span>{x}</span></li>;
+  return (
+    <section className="wrap pb-[var(--section-y)]">
+      <div className="rounded-[28px] bg-[#094372] p-6 text-white sm:p-10 lg:p-12">
+        <h2 className="font-display font-bold tracking-[-0.03em] text-white" style={h2}>Seguí trazando con Monique en el Club</h2>
+        <p className="mt-4 max-w-[60ch] text-[18px] leading-relaxed text-white">Todos los jueves trazás en vivo y avanzás con los cursos de los 4 pilares. Por haber comprado tu eBook, tenés un precio especial.</p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <article className={plan}>
+            <h3 className="font-display text-[22px] font-bold">Mes a mes</h3>
+            <p className="mt-4 text-[17px] text-[#666]"><s>{precio('club-geometras')}</s></p>
+            <p className="font-display text-[clamp(34px,3.4vw,52px)] font-bold leading-none tracking-[-0.03em]">Solo {precio('club-mensual-ebook')}</p>
+            <p className="mt-2 text-[16px] text-[#444]">por mes</p>
+            <ul className="mb-7 mt-6 grid gap-2.5 text-[17px] leading-snug text-[#444]">{['Una clase en vivo todos los jueves, con grabación', 'Un curso nuevo cada 2 meses', 'Cancelás cuando quieras'].map(item)}</ul>
+            <a href={`/checkout/?p=club-mensual-ebook&r=${region}`} className="btn btn-primary mt-auto self-start">Quiero el mensual <ArrowRight size={18} aria-hidden /></a>
+          </article>
+          <article className={plan}>
+            <h3 className="font-display text-[22px] font-bold">El año completo</h3>
+            <p className="mt-4 text-[17px] text-[#666]">15 meses de Club</p>
+            <p className="font-display text-[clamp(34px,3.4vw,52px)] font-bold leading-none tracking-[-0.03em]">{precio('club-anual')}</p>
+            <p className="mt-2 text-[16px] text-[#444]">{region === 'ar' ? 'hasta 6 cuotas sin interés' : 'pago único'}</p>
+            <ul className="mb-7 mt-6 grid gap-2.5 text-[17px] leading-snug text-[#444]">{['Una clase en vivo todos los jueves, con grabación', 'Los 6 cursos habilitados desde el primer día', '3 meses extra sin costo'].map(item)}</ul>
+            <a href={`/checkout/?p=club-anual&r=${region}`} className="btn btn-primary mt-auto self-start">Quiero el año completo <ArrowRight size={18} aria-hidden /></a>
+          </article>
+        </div>
+        <button type="button" onClick={() => setRegion(region === 'ar' ? 'usd' : 'ar')} className="mt-5 min-h-[44px] text-[16px] text-white underline underline-offset-4">{region === 'ar' ? 'Ver los precios en dólares' : 'Ver los precios en pesos argentinos'}</button>
+      </div>
+    </section>
+  );
+}
+
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
 const caja = 'flex flex-col rounded-[22px] border hairline bg-white p-6 text-[#094372]';
 
@@ -104,7 +142,7 @@ export default function DescargaEbook() {
   return (
     <>
       {club && (
-        <div className="wrap pt-28">
+        <div className="wrap tope">
           <div className="flex flex-col gap-4 rounded-[22px] bg-[#eafff4] p-6 text-[#094372] sm:flex-row sm:items-center sm:justify-between">
             <p className="text-reading"><b>¡Te damos la bienvenida al Club de Geómetras!</b> Completá tu ingreso para que te demos acceso a las clases y los cursos.</p>
             <a href={club} className="btn btn-primary inline-flex flex-none">Completar mi ingreso al Club <ArrowRight size={18} aria-hidden /></a>
@@ -112,7 +150,7 @@ export default function DescargaEbook() {
         </div>
       )}
       {/* 1 · Gracias + descarga + todo lo que incluye */}
-      <section className={`wrap grid grid-cols-12 items-center gap-x-4 gap-y-10 pb-[8svh] ${club ? 'pt-12' : 'pt-32 lg:pt-40'}`}>
+      <section className={`wrap grid grid-cols-12 items-center gap-x-4 gap-y-10 pb-[8svh] ${club ? 'pt-12' : 'tope'}`}>
         <div className="col-span-12 min-w-0 lg:col-span-7">
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Compra confirmada</span></p>
           <h1 className="display mt-6" style={{ fontSize: 'clamp(34px, 4.2vw, 64px)', lineHeight: 1.02 }}>¡Gracias! Tu ebook ya es tuyo</h1>
@@ -132,6 +170,8 @@ export default function DescargaEbook() {
           <img src={EBOOK.img} alt={`Tapa del ebook ${EBOOK.t}`} className="mx-auto w-full max-w-[320px] rounded-[6px] shadow-[0_34px_60px_-30px_rgb(9_67_114/0.65)]" />
         </div>
       </section>
+
+      {!club && <OfertaClub />}
 
       {/* 2 · Regalos: fondo blanco, línea arriba, cajas una al lado de la otra */}
       <section className="wrap pb-[var(--section-y)]">

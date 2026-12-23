@@ -24,12 +24,14 @@ Con cariño,
 
 **Lo que hace un formador por vos**
 
-Hoy le toca a **Nancy Pujadas**
+Hoy les toca a **Nancy Pujadas** y **Javier Stocco**
 
-{{formadores:Nancy Pujadas}}
+{{formadores:Nancy Pujadas|Javier Stocco}}
 
 **Nancy** es **Formadora** del **Espacio de Geometría Sagrada** en el **pilar de Armonización de Espacios**, y acompaña como mentora a quienes estudian Armonización.
 
 No está en redes: su trabajo se ve en cada estudiante que acompaña.
 
-Gracias, **Nancy**, por "ponerte la camiseta". En 2027, te contamos más. Cada persona con su forma de **compartir y multiplicar.**
+**Javier** es **Formador** en **Construcciones y Armonización de Espacios**.
+
+Gracias, **Nancy** y **Javier**, por "ponerte la camiseta". En 2027, te contamos más. Cada persona con su forma de **compartir y multiplicar.**

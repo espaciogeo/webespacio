@@ -21,7 +21,7 @@ export const Footer = forwardRef<HTMLElement, { reveal: boolean }>(function Foot
             <ul className="mt-3 space-y-1">
               <li><a href={links.quienesSomos} className="inline-block py-1.5 text-[17px] hover:underline">Nosotros</a></li>
               {nav.map((n) => <li key={n.label}><a href={n.href} className="inline-block py-1.5 text-[17px] hover:underline">{n.label}</a></li>)}
-              <li><a href={links.blog} className="inline-block py-1.5 text-[17px] hover:underline">Suscribite al newsletter ↗</a></li>
+              <li><a href={links.blog} className="inline-block py-1.5 text-[17px] hover:underline">Suscribite al newsletter</a></li>
             </ul>
           </nav>
           <nav aria-label="Propuestas" className="col-span-6 sm:col-span-4 lg:col-span-2">

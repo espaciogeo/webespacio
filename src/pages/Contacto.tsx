@@ -8,7 +8,7 @@ export default function Contacto({ page }: { page: PageData }) {
   const texto = bloques.find((b) => b.t === 'text') as Extract<Block, { t: 'text' }> | undefined;
   const form = bloques.find((b) => b.t === 'form') as Extract<Block, { t: 'form' }> | undefined;
   return (
-    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-[10svh] pt-32 lg:pt-40">
+    <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-[10svh] tope">
       <div className="col-span-12 lg:col-span-6">
         <h1 className="display" style={{ fontSize: 'clamp(40px, 5vw, 84px)', lineHeight: 0.98 }}>Contactanos</h1>
         {texto && <div className="prose-egs mt-8 max-w-[54ch]" dangerouslySetInnerHTML={{ __html: texto.html }} />}

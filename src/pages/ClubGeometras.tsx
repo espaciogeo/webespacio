@@ -1,91 +1,111 @@
 // /club-de-geometras/ · oferta del Club de Geómetras (texto de Pablo, 26/11/2026; precios y links confirmados por Pablo el 04/12 y 05/12/2026).
 // Fuera del menú. Las fotos marcadas quedan como recuadros hasta que lleguen.
-import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, Check, Minus, Plus, Mail, Video as VideoIcon, Layers, BookOpen, Clock } from 'lucide-react';
+import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
+import { ArrowRight, Check, Minus, Mail, Video as VideoIcon, Layers, BookOpen, Clock } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { testimonios } from '../content';
 import { Accordion, Video } from '../components/site/Bits';
 import { Img } from '../lib/Img';
+import { useBonosClub } from '../lib/bonosClub';
 import { Segmented } from '../components/site/Blocks';
+import { Abanico } from '../components/site/Programa';
 import { Torbellino } from '../components/site/Torbellino';
 import type { PageData } from '../types';
 
 const CTA = '#precios';
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
-const FOTO = 'flex items-center justify-center rounded-[18px] border-2 border-dashed hairline p-6 text-center text-small text-ink-3';
-const lista = 'mt-5 grid gap-3 text-body leading-relaxed text-ink-2';
+const lista = 'mt-5 grid gap-2.5 text-[17px] leading-relaxed text-ink-2';
 
 const CURSOS = [
-  { t: 'Curso 1 · Trazos: Re-conociendo tu Campo de Potencial', tag: 'La base, todos empiezan acá', img: '/img/curso-trazos-reconociendo-800.webp', optativo: false,
+  { corto: 'Trazos I', foto: 'trazo-compas', t: 'Curso 1 · Trazos: Re-conociendo tu Campo de Potencial', tag: 'La base, todos empiezan acá', img: '/img/curso-trazos-reconociendo-800.webp', optativo: false,
     items: [
-      <><b className="italic">Trazás los polígonos paso a paso, sin medir</b>, solo con compás y regla, a partir de la Vesica Piscis.</>,
-      <><b className="italic">Conocés el significado de cada número y cada figura.</b></>,
-      <><b className="italic">Creás tus propios mandalas.</b></>,
-      <><b className="italic">Aprendés a leer tus trazos</b>: qué dicen de vos las formas, los colores y las cantidades.</>,
+      <><b>Trazás los polígonos paso a paso, sin medir</b>, solo con compás y regla, a partir de la Vesica Piscis.</>,
+      <><b>Conocés el significado de cada número y cada figura.</b></>,
+      <><b>Creás tus propios mandalas.</b></>,
+      <><b>Aprendés a leer tus trazos</b>: qué dicen de vos las formas, los colores y las cantidades.</>,
     ],
-    para: <>tener una práctica propia que <b className="italic">te devuelve al centro</b>, y <b className="italic">ver lo que te pasa a través de lo que trazás.</b></> },
-  { t: 'Curso 2 · Construcciones: Los Sólidos Platónicos y la Estrella Madre', tag: '', img: '/img/curso-solidos-platonicos-estrella-madre-800.webp', optativo: false,
+    para: <>tener una práctica propia que <b>te devuelve al centro</b>, y <b>ver lo que te pasa a través de lo que trazás.</b></> },
+  { corto: 'Construcciones', foto: 'construccion-manos', t: 'Curso 2 · Construcciones: Los Sólidos Platónicos y la Estrella Madre', tag: '', img: '/img/curso-solidos-platonicos-estrella-madre-800.webp', optativo: false,
     items: [
-      <><b className="italic">Construís los 5 sólidos platónicos en 2D y en 3D</b>, y <b className="italic">su relación con fuego, tierra, aire, agua y éter.</b></>,
-      <><b className="italic">Trazás el cubo de Metatrón</b> y <b className="italic">construís la estrella madre.</b></>,
+      <><b>Construís los 5 sólidos platónicos en 2D y en 3D</b>, y <b>su relación con fuego, tierra, aire, agua y éter.</b></>,
+      <><b>Trazás el cubo de Metatrón</b> y <b>construís la estrella madre.</b></>,
     ],
-    para: <>construir con las manos es <b className="italic">una meditación activa</b>, y <b className="italic">estas figuras son las herramientas que vas a usar en tu casa y en tu energía.</b></> },
-  { t: 'Curso 3 · Trazos: Expandiendo tu Campo Energético', tag: 'Optativo', img: '/img/curso-trazos-expandiendo-800.webp', optativo: true,
+    para: <>construir con las manos es <b>una meditación activa</b>, y <b>estas figuras son las herramientas que vas a usar en tu casa y en tu energía.</b></> },
+  { corto: 'Trazos II', foto: 'trazo-toro', t: 'Curso 3 · Trazos: Expandiendo tu Campo Energético', tag: 'Optativo', img: '/img/curso-trazos-expandiendo-800.webp', optativo: true,
     items: [
-      <><b className="italic">La proporción áurea</b>: en la naturaleza, en el cuerpo y en el arte, y cómo trazarla.</>,
-      <>Construcciones más complejas, como el <b className="italic">Laberinto de Chartres.</b></>,
+      <><b>La proporción áurea</b>: en la naturaleza, en el cuerpo y en el arte, y cómo trazarla.</>,
+      <>Construcciones más complejas, como el <b>Laberinto de Chartres.</b></>,
     ],
-    para: <>llevar tu práctica más profundo y <b className="italic">entender el orden que se repite en todo lo vivo.</b></> },
-  { t: 'Curso 4 · Construcciones: Construyendo el Vector Equilibrio', tag: 'Optativo', img: '/img/curso-construyendo-vector-equilibrio-800.webp', optativo: true,
+    para: <>llevar tu práctica más profundo y <b>entender el orden que se repite en todo lo vivo.</b></> },
+  { corto: 'Vector Equilibrio', foto: 'taller-octaedros', t: 'Curso 4 · Construcciones: Construyendo el Vector Equilibrio', tag: 'Optativo', img: '/img/curso-construyendo-vector-equilibrio-800.webp', optativo: true,
     items: [
-      <><b className="italic">Construís el Vector Equilibrio</b>, que contiene a todos los sólidos.</>,
+      <><b>Construís el Vector Equilibrio</b>, que contiene a todos los sólidos.</>,
       <>Entendés su movimiento y su relación con el toroide.</>,
     ],
-    para: <>dominar la construcción más completa y <b className="italic">entender cómo se relacionan todas las formas.</b></> },
-  { t: 'Curso 5 · Armonización de Espacios', tag: 'Optativo', img: '/img/curso-armonizacion-de-espacios-800.webp', optativo: true,
+    para: <>dominar la construcción más completa y <b>entender cómo se relacionan todas las formas.</b></> },
+  { corto: 'Armonización de Espacios', foto: 'home-pilar-armonizacion', t: 'Curso 5 · Armonización de Espacios', tag: 'Optativo', img: '/img/curso-armonizacion-de-espacios-800.webp', optativo: true,
     items: [
-      <><b className="italic">Aprendés a leer los espacios</b> donde vivís y trabajás.</>,
+      <><b>Aprendés a leer los espacios</b> donde vivís y trabajás.</>,
       <>Ves principios de arquitectura sagrada, radiaciones telúricas y Feng Shui aplicados a tu casa.</>,
-      <>Aprendés dónde y cómo ubicar las construcciones para <b className="italic">activar o calmar un ambiente.</b></>,
+      <>Aprendés dónde y cómo ubicar las construcciones para <b>activar o calmar un ambiente.</b></>,
     ],
-    para: <>entender por qué un lugar de tu casa "no fluye" y <b className="italic">saber qué hacer.</b></> },
-  { t: 'Curso 6 · Medicina de las Formas', tag: 'Optativo', img: '/img/curso-medicina-de-las-formas-800.webp', optativo: true,
+    para: <>entender por qué un lugar de tu casa "no fluye" y <b>saber qué hacer.</b></> },
+  { corto: 'Medicina de las Formas', foto: 'home-pilar-medicina', t: 'Curso 6 · Medicina de las Formas', tag: 'Optativo', img: '/img/curso-medicina-de-las-formas-800.webp', optativo: true,
     items: [
-      <><b className="italic">Conocés tus 3 cuerpos de energía</b>: electromagnético, gravitacional y de potencial.</>,
+      <><b>Conocés tus 3 cuerpos de energía</b>: electromagnético, gravitacional y de potencial.</>,
       <>Trabajás los centros de energía con sus formas, colores y sonidos.</>,
     ],
-    para: <>tener <b className="italic">herramientas propias que cuiden tu energía y la de los tuyos.</b> Es un complemento para tu bienestar y no reemplaza ninguna consulta médica.</> },
+    para: <>tener <b>herramientas propias que cuiden tu energía y la de los tuyos.</b> Es un complemento para tu bienestar y no reemplaza ninguna consulta médica.</> },
 ];
 
 const DIFERENCIAS: { Ic: LucideIcon; txt: ReactNode }[] = [
-  { Ic: VideoIcon, txt: <><b className="italic">Acompañamiento en vivo:</b> cada semana trazás con Monique, y además tenés los 6 cursos grabados para avanzar a tu ritmo.</> },
-  { Ic: Mail, txt: <><b className="italic">Respuestas cuando te trabás:</b> escribís por correo y te responde nuestro equipo de formadores.</> },
-  { Ic: Layers, txt: <><b className="italic">Un camino completo:</b> 4 pilares en 6 cursos, de tu centro a tu cabeza, a tu casa y a tu energía.</> },
-  { Ic: BookOpen, txt: <><b className="italic">Conocimiento con fundamento:</b> sabiduría ancestral, enseñada en orden desde 2014.</> },
-  { Ic: Clock, txt: <><b className="italic">Una práctica semanal</b> que se vuelve parte de tu vida.</> },
-  { Ic: Check, txt: <><b className="italic">Por lo que cuesta un solo curso grabado de dibujo,</b> acá tenés las clases en vivo y los 6 cursos.</> },
+  { Ic: VideoIcon, txt: <><b>Acompañamiento en vivo:</b> cada semana trazás con Monique, y además tenés los 6 cursos grabados para avanzar a tu ritmo.</> },
+  { Ic: Mail, txt: <><b>Respuestas cuando te trabás:</b> escribís por correo y te responde nuestro equipo de formadores.</> },
+  { Ic: Layers, txt: <><b>Un camino completo:</b> 4 pilares en 6 cursos, de tu centro a tu cabeza, a tu casa y a tu energía.</> },
+  { Ic: BookOpen, txt: <><b>Conocimiento con fundamento:</b> sabiduría ancestral, enseñada en orden desde 2014.</> },
+  { Ic: Clock, txt: <><b>Una práctica semanal</b> que se vuelve parte de tu vida.</> },
+  { Ic: Check, txt: <><b>Por lo que cuesta un solo curso grabado de dibujo,</b> acá tenés las clases en vivo y los 6 cursos.</> },
 ];
 
+function Bono({ children }: { children: ReactNode }) { return <>{children}</>; }
+const esBono = (x: ReactElement) => x.type === Bono;
+
+// Reloj de los bonos: días, horas, minutos y segundos que le quedan a esta persona
+function Reloj({ ms }: { ms: number }) {
+  const s = Math.floor(ms / 1000);
+  const n: [number, string][] = [[Math.floor(s / 86400), 'días'], [Math.floor(s / 3600) % 24, 'horas'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'seg']];
+  return (
+    <div role="timer" aria-label={`Quedan ${n[0][0]} días y ${n[1][0]} horas`} className="flex flex-none gap-2">
+      {n.map(([v, t]) => (
+        <span key={t} aria-hidden className="grid w-[58px] justify-items-center rounded-[14px] bg-[#094372] py-2 text-white">
+          <b className="font-display text-[24px] font-bold leading-none tabular-nums">{String(v).padStart(2, '0')}</b><span className="mt-1 text-[12px]">{t}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 const ITEMS_MENSUAL = [
-  <>Trazás <b className="italic">en vivo con Monique</b> todos los jueves, con grabación</>,
-  <>Arrancás con <b className="font-bold">Trazos I</b> y <b className="italic">cada 2 meses</b> se habilita el siguiente curso de tu camino</>,
+  <>Trazás <b>en vivo con Monique</b> todos los jueves, con grabación</>,
+  <>Arrancás con <b>Trazos I</b> y <b>cada 2 meses</b> se habilita el siguiente curso de tu camino</>,
   <>La Travesía de regalo el primer mes</>,
   <>Comunidad de geómetras, grupo privado de WhatsApp</>,
   <>Pagás de a poco, mes a mes</>,
   <>Cancelás cuando quieras</>,
 ];
 
+// Los marcados con key="bono" son de miembro fundador: se van cuando a la persona se le vencen sus 4 días (lib/bonosClub.ts)
 const ITEMS_ANUAL = [
-  <><b className="italic">Todo lo del plan mensual</b>, con <b className="italic">La Travesía</b> incluida</>,
-  <><b className="italic">Los 6 cursos habilitados desde el primer día</b></>,
-  <><b className="italic">Seminario virtual en vivo "Activando tu Campo de Potencial" de regalo</b></>,
-  <><b className="italic">3 meses extra sin costo</b>: 15 meses de Club, sin aumentos</>,
-  <><b className="font-bold underline">Primeras 10 personas:</b> <b className="italic underline">el libro Geometría Sagrada</b> de regalo, con envío gratis a cualquier parte del mundo</>,
+  <><b>Todo lo del plan mensual</b>, con <b>La Travesía</b> incluida</>,
+  <><b>Los 6 cursos habilitados desde el primer día</b></>,
+  <Bono key="bono-seminario"><b>Seminario virtual en vivo "Activando tu Campo de Potencial" de regalo</b></Bono>,
+  <><b>3 meses extra sin costo</b>: 15 meses de Club, sin aumentos</>,
+  <Bono key="bono-libro"><b>Primeras 10 personas:</b> <b>el libro Geometría Sagrada</b> de regalo, con envío gratis a cualquier parte del mundo</Bono>,
 ];
 
 const ITEMS_CLASE = [
-  <><b className="italic">Una clase en vivo del Club</b>, un jueves a las 16 hs (Argentina)</>,
-  <>Trazás <b className="italic">paso a paso con Monique</b>, con tu compás y tu papel</>,
+  <><b>Una clase en vivo del Club</b>, un jueves a las 16 hs (Argentina)</>,
+  <>Trazás <b>paso a paso con Monique</b>, con tu compás y tu papel</>,
   <>Si te gusta, seguís con el mensual o el anual</>,
 ];
 
@@ -124,6 +144,17 @@ function codigoPais(lugar: string) {
 
 // Testimonios extra del Club: se intercalan con los de la home (caja azul y caja blanca alternadas).
 const TESTIMONIOS_EXTRA = [
+  // De la encuesta "Mi año con la Geometría Sagrada" (21/12/2026): todas las personas dieron permiso; firma como la pidió cada una.
+  { texto: 'Antes de la Formación yo me estaba apagando; hoy volví a tener confianza.', nombre: 'Paola G. Pastrana', lugar: 'Argentina' },
+  { texto: 'Estaba perdida, no sabía bien quién era. Hoy sé quién soy, qué quiero y qué me da alegría.', nombre: 'Andrea Garay', lugar: 'Argentina' },
+  { texto: 'Antes vivía en automático y actuaba según lo que opinaban los demás. Hoy vivo en el presente y tomo decisiones según lo que yo siento.', nombre: 'S. T.', lugar: 'Argentina' },
+  { texto: 'Hoy estoy en calma, feliz y vislumbrando un maravilloso futuro. En mi casa llegó la calma y el diálogo sincero.', nombre: 'Graciela Noemí Pérez', lugar: 'Argentina' },
+  { texto: 'Antes leía sobre geometría sagrada; hoy la aplico en protocolos de sesiones, armonización de espacios, terapia holística y talleres vivenciales.', nombre: 'Marcela Fernández', lugar: 'Argentina' },
+  { texto: 'Antes tenía muchos miedos. Hoy confío en mí y me atrevo.', nombre: 'Zunilda', lugar: 'Argentina' },
+  { texto: 'Admiro la perseverancia, la innovación y la seriedad con que se tratan todos los temas.', nombre: 'M. G.', lugar: 'Argentina' },
+  { texto: 'Las explicaciones son excelentes, y el acompañamiento y los cambios que se van dando en nuestras vidas son maravillosos.', nombre: 'L. F.', lugar: 'Colombia' },
+  { texto: 'Antes vivía estresada; hoy estoy más centrada. Lo hacéis cercano, pero profundo.', nombre: 'M. C. G. M.', lugar: 'España' },
+  { texto: 'Aprendemos a mirar con otros ojos y a relacionarnos con nuestro entorno, con las personas y con nosotros mismos con mayor conciencia y presencia.', nombre: 'Leticia Cabrera Tapia', lugar: 'México' },
   { texto: 'Siento que estoy recordando algo que ya sabía. Me llena de alegría ver cada video y sentarme a armar las figuras yo misma.', nombre: 'Helena', lugar: 'España' },
   { texto: 'Me sorprende la profundidad de cada módulo. Es muy valioso su aporte y la cercanía que se siente.', nombre: 'Gabriela', lugar: 'Argentina' },
   { texto: 'La Geometría Sagrada se ha vuelto mi compañera de vida. Estoy súper agradecida y emocionada de seguir este camino.', nombre: 'Rebeca', lugar: 'México' },
@@ -197,13 +228,13 @@ function CarruselClub() {
 }
 
 // Horarios: se calculan en el navegador con Intl, así que siempre salen con la hora real y el horario de verano vigente.
-const ZONAS: [string, string][] = [
-  ['Arg', 'America/Argentina/Buenos_Aires'], ['Uru', 'America/Montevideo'], ['Par', 'America/Asuncion'], ['Bra', 'America/Sao_Paulo'],
-  ['Chi', 'America/Santiago'], ['Bol', 'America/La_Paz'], ['Ven', 'America/Caracas'], ['Col', 'America/Bogota'], ['Per', 'America/Lima'],
-  ['Ecu', 'America/Guayaquil'], ['Pan', 'America/Panama'], ['C. Rica', 'America/Costa_Rica'], ['Gua', 'America/Guatemala'], ['Méx', 'America/Mexico_City'],
-  ['Rep. Dom.', 'America/Santo_Domingo'], ['Puerto Rico', 'America/Puerto_Rico'], ['Can', 'America/Toronto'],
-  ['EE. UU. E', 'America/New_York'], ['EE. UU. C', 'America/Chicago'], ['EE. UU. M', 'America/Denver'], ['EE. UU. O', 'America/Los_Angeles'],
-  ['Por', 'Europe/Lisbon'], ['R. Unido', 'Europe/London'], ['Esp', 'Europe/Madrid'], ['Fra', 'Europe/Paris'], ['Ita', 'Europe/Rome'], ['Ale', 'Europe/Berlin'],
+const ZONAS: [string, string, string][] = [
+  ['Argentina', 'ar', 'America/Argentina/Buenos_Aires'], ['Uruguay', 'uy', 'America/Montevideo'], ['Paraguay', 'py', 'America/Asuncion'], ['Brasil', 'br', 'America/Sao_Paulo'],
+  ['Chile', 'cl', 'America/Santiago'], ['Bolivia', 'bo', 'America/La_Paz'], ['Venezuela', 've', 'America/Caracas'], ['Colombia', 'co', 'America/Bogota'], ['Perú', 'pe', 'America/Lima'],
+  ['Ecuador', 'ec', 'America/Guayaquil'], ['Panamá', 'pa', 'America/Panama'], ['Costa Rica', 'cr', 'America/Costa_Rica'], ['Guatemala', 'gt', 'America/Guatemala'], ['México', 'mx', 'America/Mexico_City'],
+  ['Rep. Dom.', 'do', 'America/Santo_Domingo'], ['Puerto Rico', 'pr', 'America/Puerto_Rico'], ['Canadá', 'ca', 'America/Toronto'],
+  ['EE. UU. este', 'us', 'America/New_York'], ['EE. UU. centro', 'us', 'America/Chicago'], ['EE. UU. montaña', 'us', 'America/Denver'], ['EE. UU. oeste', 'us', 'America/Los_Angeles'],
+  ['Portugal', 'pt', 'Europe/Lisbon'], ['Reino Unido', 'gb', 'Europe/London'], ['España', 'es', 'Europe/Madrid'], ['Francia', 'fr', 'Europe/Paris'], ['Italia', 'it', 'Europe/Rome'], ['Alemania', 'de', 'Europe/Berlin'],
 ];
 
 // Próximo jueves a las 16:00 de Buenos Aires (sin horario de verano: 19:00 UTC).
@@ -214,39 +245,104 @@ function proximoJueves16BA(desde: Date): Date {
   return d;
 }
 
+// Ordenados de la hora más temprana a la más tarde, con las banderitas (Pablo, 22/12/2026).
 function HorariosClub() {
-  const [grupos, setGrupos] = useState<[string, string[]][]>([]);
+  const [grupos, setGrupos] = useState<[string, [string, string][]][]>([]);
   useEffect(() => {
     const calc = () => {
       const fecha = proximoJueves16BA(new Date());
-      const mapa = new Map<string, string[]>();
-      for (const [pais, zona] of ZONAS) {
-        const dia = new Intl.DateTimeFormat('es', { timeZone: zona, weekday: 'short' }).format(fecha);
+      const mapa = new Map<string, [string, string][]>();
+      for (const [pais, cod, zona] of ZONAS) {
         const hora = new Intl.DateTimeFormat('es', { timeZone: zona, hour: '2-digit', minute: '2-digit', hour12: false }).format(fecha);
-        const k = `${dia} ${hora}`;
-        mapa.set(k, [...(mapa.get(k) ?? []), pais]);
+        mapa.set(hora, [...(mapa.get(hora) ?? []), [pais, cod]]);
       }
-      setGrupos([...mapa.entries()]);
+      setGrupos([...mapa.entries()].sort(([a], [b]) => a.localeCompare(b)));
     };
     calc();
     const t = setInterval(calc, 5 * 60 * 1000);
     return () => clearInterval(t);
   }, []);
   return (
-    <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[12px] leading-snug text-ink-3">
-      {grupos.map(([k, paises]) => <li key={k}><b className="text-ink-2">{k}</b> · {paises.join(', ')}</li>)}
+    <ul className="mt-3 text-[14px] leading-snug text-white/85">
+      {grupos.map(([h, paises]) => (
+        <li key={h} className="flex gap-4 border-t border-white/15 py-2">
+          <span className="w-[46px] flex-none font-display text-[15px] font-semibold text-white">{h}</span>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">{paises.map(([p, c]) => <span key={p} className="inline-flex items-center gap-1.5 whitespace-nowrap"><img src={`https://flagcdn.com/w40/${c}.png`} alt="" width={18} height={12} loading="lazy" className="h-3 w-[18px] rounded-[2px] object-cover" />{p}</span>)}</span>
+        </li>
+      ))}
     </ul>
   );
 }
 
-// Ítem con check para listas de tarjetas.
-function Item({ children }: { children: ReactNode }) {
-  return <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-ink" /><span>{children}</span></li>;
+// Opiniones de la encuesta "Mi año con la Geometría Sagrada" (21/12/2026), debajo de la clase de los jueves.
+const OPINIONES = [
+  { texto: '¡Animate! Es una formación íntegra, profesional y amorosa. Todo está cuidado; hay una comunidad que quiere transmitir este conocimiento de manera muy clara, con sabiduría y con alegría.', nombre: 'Cecilia Vigliano', lugar: 'Argentina', quien: 'Socia del Club' },
+  { texto: 'Me gusta la calidez del equipo y la seriedad. Se nota la dedicación y el trabajo. Muy bueno el acompañamiento, el Club de Geómetras y cómo se renuevan.', nombre: 'Graciela Duret', lugar: 'Argentina', quien: 'Alumna de la Formación' },
+  { texto: 'Antes de la Formación buscaba incesantemente afuera. Hoy entiendo que todas las respuestas ya están adentro.', nombre: 'Andrea Sessler', lugar: 'Chile', quien: 'Alumna de la Formación' },
+  { texto: 'Antes estaba a merced del afuera; hoy puedo sostenerme y verme con más claridad.', nombre: 'Alejandra Selvaggi', lugar: 'Argentina', quien: 'Formadora certificada' },
+];
+
+// "Elegí por dónde empezar": según lo que toca la persona aparece su camino, el tiempo y lo que se lleva.
+// Cada curso dura 2 meses; las clases en vivo son una por semana (se cuentan 4 por mes).
+const CAMINOS: { t: string; cursos: number[]; lograr: ReactNode; tiempo: string }[] = [
+  { t: 'Ordenar mis pensamientos', cursos: [0, 2], lograr: <><b>Tenés tu propia práctica de trazo</b> para bajar el ruido cuando lo necesitás, y aprendés a leer en tus mandalas lo que te está pasando.</>, tiempo: '2 meses para crear tu práctica de trazo y 2 para llevarla más profundo.' },
+  { t: 'Que mi casa me descanse', cursos: [0, 1, 4], lograr: <><b>Aprendés a leer tu casa</b>: por qué un ambiente no fluye y dónde ubicar cada construcción para activarlo o calmarlo.</>, tiempo: '2 meses para integrar la Geometría Sagrada en tu vida, 2 para aprender a construirla y 2 para aplicarla en tu casa.' },
+  { t: 'Cuidar mi energía y la de los míos', cursos: [0, 1, 5], lograr: <><b>Cuidás tu energía y la de los tuyos</b> con herramientas propias.</>, tiempo: '2 meses para integrar la Geometría Sagrada en tu vida, 2 para aprender a construirla y 2 para aplicarla en tu energía y la de los tuyos.' },
+  { t: 'Todo', cursos: [0, 1, 2, 3, 4, 5], lograr: <><b>Recorrés los 4 pilares completos</b>: tu práctica de trazo, tu casa y tu energía.</>, tiempo: '2 meses por cada uno de los 6 cursos.' },
+];
+function Caminos() {
+  const [k, setK] = useState(0);
+  const c = CAMINOS[k], meses = c.cursos.length * 2;
+  return (
+    <div className="mt-9">
+      <div role="radiogroup" aria-label="Qué querés lograr" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {CAMINOS.map((x, i) => (
+          <button key={x.t} type="button" role="radio" aria-checked={k === i} onClick={() => setK(i)}
+            className={`flex min-h-[64px] items-center gap-3 rounded-[18px] px-5 py-3 text-left font-display text-[17px] font-semibold leading-tight transition-colors ${k === i ? 'bg-[#66CC99] text-[#094372]' : 'text-white ring-1 ring-inset ring-white/35 hover:bg-white/10'}`}>
+            <span className={`grid h-5 w-5 flex-none place-items-center rounded-full ring-2 ring-inset ${k === i ? 'ring-[#094372]' : 'ring-white/60'}`} aria-hidden="true">{k === i && <i className="h-2 w-2 rounded-full bg-[#094372]" />}</span>{x.t}
+          </button>
+        ))}
+      </div>
+      <div key={k} className="fc-abre club-claro mt-4 rounded-[24px] bg-white p-6 text-ink sm:p-9" aria-live="polite">
+        <p className="kicker">Tu camino</p>
+        <ol className={`mt-4 grid gap-3 ${c.cursos.length > 3 ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-6' : c.cursos.length === 2 ? 'sm:grid-cols-2 lg:max-w-[66%]' : 'sm:grid-cols-3'}`}>
+          {c.cursos.map((n, i) => (
+            <li key={n} className="relative">
+              <img src={CURSOS[n].img} alt="" className="aspect-video w-full rounded-[14px] object-cover" />
+              <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#094372]">Meses {i * 2 + 1} y {i * 2 + 2}</span>
+              <p className="mt-2 font-display text-[16px] font-semibold leading-tight text-ink">{CURSOS[n].corto}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 grid gap-7 border-t hairline pt-7 md:grid-cols-3">
+          <div><p className="font-display text-[18px] font-semibold text-ink">Qué vas a lograr</p><p className="mt-2 text-[16px] leading-relaxed text-ink-2">{c.lograr}</p></div>
+          <div><p className="font-display text-[18px] font-semibold text-ink">Tiempo estimado: {meses} meses</p><p className="mt-2 text-[16px] leading-relaxed text-ink-2">{c.tiempo}</p></div>
+          <div>
+            <p className="font-display text-[18px] font-semibold text-ink">Lo que te llevás en ese tiempo</p>
+            <ul className="mt-2 grid gap-1.5 text-[16px] leading-snug text-ink-2">
+              {[`${c.cursos.length} cursos completos, con sus cuadernillos`, `Unas ${meses * 4} clases en vivo con Monique`, `${meses} experiencias, una nueva cada mes`, 'La comunidad de geómetras'].map((x) => <li key={x} className="flex gap-2"><Check size={17} aria-hidden className="mt-0.5 flex-none text-[#66CC99]" />{x}</li>)}
+            </ul>
+          </div>
+        </div>
+        <a href={CTA} className="btn btn-primary mt-8 inline-flex">Quiero este camino <ArrowRight size={18} aria-hidden /></a>
+      </div>
+    </div>
+  );
 }
 
-// Ítem con un "+" dentro de un círculo para la lista de bonos.
-function ItemMas({ children }: { children: ReactNode }) {
-  return <li className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 border-ink text-ink"><Plus size={14} aria-hidden /></span><span>{children}</span></li>;
+// Bonos apilados: imagen, qué es y su valor (solo los valores confirmados). Van debajo de la imagen del paquete completo.
+// PENDIENTE: valor en dinero de los cursos, La Travesía y el seminario. Los pasa Pablo.
+const BONOS: { img: string; t: string; x: string; para: string }[] = [
+  { img: 'curso-trazos-reconociendo', t: 'Los 6 cursos de nuestra formación', x: 'Los tenés mientras seas parte del Club.', para: 'Adentro del Club' },
+  { img: 'home-manifiesto', t: 'La Travesía: 4 encuentros en vivo con Pablo', x: 'Por Zoom, los miércoles a las 19:30 (hora Argentina). Para cerrar el 2026 y proyectar tu 2027 con intención. Quedan grabados.', para: 'De regalo' },
+  { img: 'libro-presentacion', t: 'Nuestro libro Geometría Sagrada', x: 'Para las primeras 10 personas que elijan el plan anual, con envío gratis a cualquier parte del mundo.', para: 'De regalo, plan anual' },
+  { img: 'taller-monique', t: 'Experiencias presenciales', x: 'Descuento en nuestros talleres y retiros.', para: '25% de descuento' },
+  { img: 'home-pilar-medicina', t: 'Si después querés seguir con la formación', x: 'Descontás parte de lo que pagaste en el Club.', para: 'Se descuenta' },
+];
+
+// Ítem con check para listas de tarjetas.
+function Item({ children }: { children: ReactNode }) {
+  return <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-[#66CC99]" /><span>{children}</span></li>;
 }
 
 // Checkout propio (21/12/2026). La carta (/club-de-geometras/carta/) sigue con los links de pago directos: Pablo la dejó como está.
@@ -254,21 +350,23 @@ const PRODUCTO_POR_PLAN = ['club-clase', 'club-geometras', 'club-anual'];
 
 export default function ClubGeometras({ carta = false }: { page?: PageData; carta?: boolean }) {
   const [moneda, setMoneda] = useState<'ARS' | 'USD'>('ARS');
-  const planes = PRECIOS[moneda].map((pl, i) => (carta ? pl : { ...pl, href: `/checkout/?p=${PRODUCTO_POR_PLAN[i]}&r=${moneda === 'ARS' ? 'ar' : 'usd'}` }));
+  const { resta, vencidos } = useBonosClub();
+  const planes = PRECIOS[moneda].map((p) => (vencidos ? { ...p, items: p.items.filter((x) => !esBono(x)) } : p)).map((pl, i) => (carta ? pl : { ...pl, href: `/checkout/?p=${PRODUCTO_POR_PLAN[i]}&r=${moneda === 'ARS' ? 'ar' : 'usd'}` }));
   return (
-    <>
+    <div className="club-pag">
       {/* 1 · Inicio */}
-      <section className="wrap pb-[8svh] pt-32 lg:pt-40">
+      <section className="wrap pb-[8svh] tope">
         <div className="grid grid-cols-12 items-start gap-x-6 gap-y-10">
           <div className="col-span-12 lg:col-span-7">
             <p className="kicker">Aprendé Geometría Sagrada, en vivo, por Zoom y con Monique Dumoulin, y el equipo.</p>
-            <h1 className="display mt-5" style={{ fontSize: 'var(--fs-article)', lineHeight: 1.02 }}>La <i>Geometría Sagrada</i> te devuelve<br />a tu <i>centro</i>.</h1>
+            <h1 className="display mt-5" style={{ fontSize: 'var(--fs-article)', lineHeight: 1.02, textWrap: 'balance' }}>La Geometría Sagrada te devuelve a tu centro.</h1>
             <p className="mt-4 text-reading italic text-ink-2">Y desde tu centro, todo se ordena.</p>
             <p className="mt-6 font-bold text-[#094372]">Desde $57.000 / USD 57 por mes, con La Travesía de regalo</p>
             <a href={CTA} className="btn btn-primary mt-4 inline-flex">Quiero volver a mi centro <ArrowRight size={18} aria-hidden /></a>
           </div>
           <div className="col-span-12 flex flex-col items-center text-center lg:col-span-5">
-            <div className={`aspect-video w-full ${FOTO}`}>Video de venta, de 5 a 7 minutos (pendiente). Miniatura: Monique con el compás, texto "Por qué todo empieza en el centro".</div>
+            {/* PENDIENTE: video de venta, de 5 a 7 minutos. Mientras tanto va una foto. */}
+            <div className="aspect-video w-full overflow-hidden rounded-[22px]"><Img name="taller-monique" alt="Monique Dumoulin en un taller" eager sizes="(min-width:1024px) 40vw, 100vw" className="h-full w-full object-cover object-[50%_30%]" /></div>
             <p className="mt-6 text-small text-ink-3">Pioneros desde 2014 en enseñar Geometría Sagrada online en español · Más de 10.000 estudiantes en más de 30 países · Más de 30 formadores certificados · Autores del libro Geometría Sagrada, #1 en ventas en España</p>
           </div>
         </div>
@@ -276,20 +374,20 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
           <div className="flex flex-col items-center gap-3 text-center">
             <img src="/img/dibujo-cabeza-800.webp" alt="" aria-hidden="true" width={800} height={800} loading="lazy" className="h-28 w-28 object-contain" />
             <p className="text-reading leading-relaxed text-ink-2">Tu cabeza baja el ruido.</p>
-            <p className="text-reading leading-relaxed text-ink">Todos los jueves a las <b>16 horas</b> (Argentina) <b className="italic">trazás en vivo con Monique</b>, paso a paso, con tu compás y tu papel. <a href="#horarios" className="text-small text-ink-3 underline underline-offset-4">Ver aquí los horarios</a></p>
+            <p className="text-reading leading-relaxed text-ink">Todos los jueves a las <b>16 horas</b> (Argentina) <b>trazás en vivo con Monique</b>, paso a paso, con tu compás y tu papel. <a href="#horarios" className="text-small text-ink-3 underline underline-offset-4">Ver aquí los horarios</a></p>
           </div>
           <div className="flex flex-col items-center gap-3 text-center">
             <img src="/img/dibujo-casa-800.webp" alt="" aria-hidden="true" width={800} height={800} loading="lazy" className="h-28 w-28 object-contain" />
             <p className="text-reading leading-relaxed text-ink-2">Tu casa deja de agotarte.</p>
-            <p className="text-reading leading-relaxed text-ink">Además, tenés <b className="italic">los 6 cursos</b> <b className="italic">que te acompañan</b> en nuestros <b className="italic">4 pilares</b>: <b className="italic">Trazos</b>, <b className="italic">Construcciones</b>, <b className="italic">Armonización de Espacios</b> y <b className="italic">Medicina de las Formas</b>.</p>
+            <p className="text-reading leading-relaxed text-ink">Además, tenés <b>los 6 cursos</b> <b>que te acompañan</b> en nuestros <b>4 pilares</b>: <b>Trazos</b>, <b>Construcciones</b>, <b>Armonización de Espacios</b> y <b>Medicina de las Formas</b>.</p>
           </div>
           <div className="flex flex-col items-center gap-3 text-center">
             <img src="/img/dibujo-energia-800.webp" alt="" aria-hidden="true" width={800} height={800} loading="lazy" className="h-28 w-28 object-contain" />
             <p className="text-reading leading-relaxed text-ink-2">Tu energía deja de vaciarse.</p>
-            <p className="text-reading leading-relaxed text-ink">No necesitás <b className="italic">saber dibujar</b>, <b className="italic">saber matemática</b> ni <b className="italic">tener experiencia previa del tema</b>. Tampoco es necesario que seas una persona hábil con las manos. <b className="italic">Lo único que importa son tus ganas de aprender.</b></p>
+            <p className="text-reading leading-relaxed text-ink">No necesitás <b>saber dibujar</b>, <b>saber matemática</b> ni <b>tener experiencia previa del tema</b>. Tampoco es necesario que seas una persona hábil con las manos. <b>Lo único que importa son tus ganas de aprender.</b></p>
           </div>
         </div>
-        <p className="mt-12 text-center text-[28px] leading-relaxed text-ink md:text-[30px]"><b className="italic">Y por primera vez, algo que empezás no se te cae a la semana: lo sostenés.</b></p>
+        <p className="mt-12 text-center text-[22px] leading-relaxed text-ink md:text-[25px]"><b>Y por primera vez, algo que empezás no se te cae a la semana: lo sostenés.</b></p>
         <CarruselClub />
       </section>
 
@@ -298,8 +396,8 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
         <div className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-8 text-white">
           <h2 className="col-span-12 font-display font-bold tracking-[-0.03em]" style={h2}>Vivís para afuera.<br />Y en algún momento te quedaste sin centro.</h2>
           <div className="col-span-12 text-reading leading-relaxed text-white/85 lg:col-span-6">
-            <p>Abrís los ojos y lo primero que mirás es <b className="italic text-white">el celular.</b><br /><b className="italic text-white">La cabeza arranca antes que vos.</b> <b className="italic text-white">Y no frena ni cuando querés dormir.</b><br /><b className="italic text-white">Tu casa, que tendría que sostenerte, te cansa.</b><br />Das, resolvés, acompañás. <b className="italic text-white">A la noche no queda nada para vos.</b></p>
-            <p className="mt-6">Entonces <b className="italic text-white">buscás</b> <i className="text-white">un curso, un taller, una técnica nueva, un video a la medianoche.</i> Te entusiasmás unos días de la semana y <b className="italic text-white">todo vuelve a ser como antes.</b></p>
+            <p>Abrís los ojos y lo primero que mirás es <b>el celular.</b><br /><b>La cabeza arranca antes que vos.</b> <b>Y no frena ni cuando querés dormir.</b><br /><b>Tu casa, que tendría que sostenerte, te cansa.</b><br />Das, resolvés, acompañás. <b>A la noche no queda nada para vos.</b></p>
+            <p className="mt-6">Entonces <b>buscás</b> <i className="text-white">un curso, un taller, una técnica nueva, un video a la medianoche.</i> Te entusiasmás unos días de la semana y <b>todo vuelve a ser como antes.</b></p>
             <p className="mt-6">No es falta de voluntad, <i className="text-white">estás buscando afuera lo que se te desordenó adentro.</i></p>
             <div className="mt-6 h-px w-1/3 max-w-[260px] bg-white/40" />
             <p className="mt-6">Le pusimos nombre:</p>
@@ -316,11 +414,11 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
       <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[var(--section-y)]">
         <div className="col-span-12 lg:col-span-7">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Todo empieza en el centro.</h2>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2">Toda Geometría Sagrada empieza igual: <b className="italic text-ink">apoyás la punta del compás en un punto.</b> Ese punto es el centro.</p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">De ahí sale el primer círculo, y del primer círculo, todo lo demás.</b></p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2">Cuando trazás, a vos te pasa lo mismo. <b className="text-ink">La atención vuelve a un solo punto.</b> La respiración baja. El ruido se aleja, círculo por círculo.</p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2">Y lo que queda en el papel <b className="italic text-ink">te muestra algo de vos</b>:<br />en las formas, en los colores, en las cantidades.</p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2">Es lo que en el <b className="text-[#094372]">Espacio</b> llamamos <b className="text-ink">Geometría Sagrada</b> <i className="text-ink">Aplicada</i>: un conocimiento de miles de años, el mismo que está en los templos, en las catedrales y en la naturaleza, <b className="italic text-ink">ordenado paso a paso</b>, <b className="italic text-ink">para que lo aprendas haciendo</b>, <b className="italic text-ink">con personas reales que te acompañan</b>.</p>
+          <p className="mt-6 text-reading leading-relaxed text-ink-2">Toda Geometría Sagrada empieza igual: <b>apoyás la punta del compás en un punto.</b> Ese punto es el centro.</p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2"><b>De ahí sale el primer círculo, y del primer círculo, todo lo demás.</b></p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2">Cuando trazás, a vos te pasa lo mismo. <b>La atención vuelve a un solo punto.</b> La respiración baja. El ruido se aleja, círculo por círculo.</p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2">Y lo que queda en el papel <b>te muestra algo de vos</b>:<br />en las formas, en los colores, en las cantidades.</p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2">Es lo que en el <b>Espacio</b> llamamos <b>Geometría Sagrada</b> <i className="text-ink">Aplicada</i>: un conocimiento de miles de años, el mismo que está en los templos, en las catedrales y en la naturaleza, <b>ordenado paso a paso</b>, <b>para que lo aprendas haciendo</b>, <b>con personas reales que te acompañan</b>.</p>
           <p className="mt-4 font-display text-reading font-bold text-ink"><i>En un mundo cada vez más artificial, es algo real, hecho por vos, sobre papel.</i></p>
         </div>
         <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:self-center">
@@ -331,91 +429,76 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
       {/* 5 · Lo que cambia */}
       <section className="wrap border-t hairline py-[var(--section-y)]">
         <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Lo que cambia cuando volvés a tu centro</h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          <article className="rounded-[22px] border hairline bg-[var(--ux-surface)] p-6">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-[14px]"><Img name="trazo-compas" alt="Trazo de geometría sagrada con compás" sizes="(min-width:768px) 30vw, 100vw" className="h-full w-full object-cover" /></div>
-            <ul className="mt-4 grid gap-3 text-body leading-relaxed text-ink-2">
-              <Item><b className="italic">Una hora por semana</b> que <b className="italic">te baja el ritmo</b> y <b className="italic">te devuelve la concentración.</b></Item>
-              <Item><b className="italic">Ves en el papel lo que te está pasando</b>, y <b className="italic">lo ordenás.</b></Item>
-            </ul>
-          </article>
-          <article className="rounded-[22px] border hairline bg-[var(--ux-surface)] p-6">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-[14px]"><Img name="fp-armonizacion" alt="Armonización de un espacio con geometría sagrada" sizes="(min-width:768px) 30vw, 100vw" className="h-full w-full object-cover" /></div>
-            <ul className="mt-4 grid gap-3 text-body leading-relaxed text-ink-2">
-              <Item><b className="italic">Entendés por qué hay un cuarto donde no descansás</b> o <b className="italic">un rincón donde nadie se queda.</b></Item>
-              <Item><b className="italic">Sabés qué hacer para que tu casa te sostenga en lugar de agotarte.</b></Item>
-            </ul>
-          </article>
-          <article className="rounded-[22px] border hairline bg-[var(--ux-surface)] p-6">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-[14px]"><Img name="octaedros" alt="Sólidos platónicos construidos a mano" sizes="(min-width:768px) 30vw, 100vw" className="h-full w-full object-cover" /></div>
-            <ul className="mt-4 grid gap-3 text-body leading-relaxed text-ink-2">
-              <Item><b className="italic">Herramientas propias para cuidar tus cuerpos de energía en el día a día</b>, y <b className="italic">para usarlas con las personas que querés.</b></Item>
-            </ul>
-          </article>
+        <div className="mt-9 grid gap-5 md:grid-cols-3">
+          {([
+            ['trazo-compas', 'dibujo-cabeza', 'Tu cabeza', [<><b>Una hora por semana</b> que te baja el ritmo y te devuelve la concentración.</>, <>Ves en el papel <b>lo que te está pasando</b>, y lo ordenás.</>]],
+            ['fp-armonizacion', 'dibujo-casa', 'Tu casa', [<>Entendés <b>por qué hay un cuarto donde no descansás</b> o un rincón donde nadie se queda.</>, <>Sabés qué hacer para que tu casa <b>te sostenga en lugar de agotarte.</b></>]],
+            ['octaedros', 'dibujo-energia', 'Tu energía', [<><b>Herramientas propias</b> para cuidar tus cuerpos de energía en el día a día, y para usarlas con las personas que querés.</>]],
+          ] as [string, string, string, ReactNode[]][]).map(([img, dib, t, xs]) => (
+            <article key={t} className="overflow-hidden rounded-[22px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
+              <div className="relative aspect-[16/8]">
+                <Img name={img} alt="" sizes="(min-width:768px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute -bottom-9 left-6 grid h-[72px] w-[72px] place-items-center rounded-full bg-paper shadow-[0_6px_20px_rgb(9_67_114/0.18)]"><img src={`/img/${dib}-800.webp`} alt="" className="h-14 w-14 object-contain" /></span>
+              </div>
+              <div className="p-6 pt-12">
+                <h3 className="font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">{t}</h3>
+                <ul className="mt-3 grid gap-2 text-[16px] leading-relaxed text-ink-2">{xs.map((x, i) => <Item key={i}>{x}</Item>)}</ul>
+              </div>
+            </article>
+          ))}
         </div>
         <p className="mt-8 font-display text-reading font-bold text-ink">Y lo más importante: esta vez lo sostenés. Un día fijo por semana, Monique guiándote y un camino claro.</p>
       </section>
 
-      {/* 6 · Qué es el Club */}
-      <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[var(--section-y)]">
-        <div className="col-span-12 lg:col-span-6">
-          <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Tu jueves con Monique, el equipo y los 4 pilares en tus manos.</h2>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">Todos los jueves nos juntamos a trazar en vivo con Monique y el equipo.</b></p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2">Te conectás por Zoom <b className="italic text-ink">a las 16 horas de Argentina.</b></p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">¿No podés ese día?</b><br /><b className="italic text-ink">La clase queda grabada</b> para que la traces cuando quieras.</p>
-          <ul className={lista}>
-            <Item><b className="italic">Los 6 cursos que te enseñan nuestros 4 pilares</b>, con sus cuadernillos. <b className="italic">Son la base sobre la que se forman nuestros geómetras</b>, abiertos para que los apliques en vos, en tu casa y en tu energía.</Item>
-            <Item><b className="italic">Una experiencia nueva cada mes</b>, con su material de trabajo.</Item>
-            <Item><b className="italic">Una comunidad de geómetras</b> de distintos países que practica con vos.</Item>
-          </ul>
-          <p className="mt-6 text-small text-ink-3 italic">Todo es online. La práctica es tuya, en papel y con tus manos.</p>
-        </div>
-        <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-          <Video provider="youtube" id="xtPz5DKA6Tc" title="Encuentro abierto del Club de Geómetras" />
-          <div className="mt-6">
-            <p className="font-display text-reading font-bold text-ink">Mirá la grabación de una de nuestras clases.</p>
-            <p className="mt-1 text-small text-ink-2">Lo mismo, pero por Zoom.</p>
-            <p className="mt-3 text-small text-ink-3">4 opiniones de ese curso (pendientes de pasar).</p>
+      {/* 6 · Qué es el Club (fondo azul) */}
+      <section className="sec-azul py-[var(--section-y)]">
+        <div className="wrap">
+          <div className="grid grid-cols-12 items-start gap-x-4 gap-y-10">
+            <div className="col-span-12 lg:col-span-6">
+              <h2 className="font-display font-bold tracking-[-0.03em] text-white" style={h2}>Tu jueves con Monique, el equipo y los 4 pilares en tus manos.</h2>
+              <p className="mt-6 text-reading leading-relaxed text-white/85"><b>Todos los jueves nos juntamos a trazar en vivo con Monique y el equipo.</b> Te conectás por Zoom a las 16 horas de Argentina.</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-white/70">¿No podés ese día? La clase queda grabada para que la traces cuando quieras.</p>
+              <ul className="mt-6 grid gap-3 text-[17px] leading-relaxed text-white/85">
+                <Item><b>Los 6 cursos que te enseñan nuestros 4 pilares</b>, con sus cuadernillos. Son la base sobre la que se forman nuestros geómetras, abiertos para que los apliques en vos, en tu casa y en tu energía.</Item>
+                <Item><b>Una experiencia nueva cada mes</b>, con su material de trabajo.</Item>
+                <Item><b>Una comunidad de geómetras</b> de distintos países que practica con vos.</Item>
+              </ul>
+              <p className="mt-6 text-[15px] text-white/70">Todo es online. La práctica es tuya, en papel y con tus manos.</p>
+            </div>
+            <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+              <p className="font-display text-[21px] font-semibold leading-tight text-white">Mirá la grabación de una de nuestras clases</p>
+              <p className="mb-4 mt-1 text-[16px] text-white/75">Lo mismo, pero por Zoom.</p>
+              <Video provider="youtube" id="xtPz5DKA6Tc" title="Encuentro abierto del Club de Geómetras" />
+              <div id="horarios" className="mt-8 scroll-mt-24">
+                <p className="font-display text-[17px] font-semibold text-white">A qué hora es los jueves en tu país</p>
+                <HorariosClub />
+              </div>
+            </div>
           </div>
-          <div id="horarios" className="mt-8 scroll-mt-24">
-            <p className="font-bold text-ink">Horarios de la clase de los jueves:</p>
-            <HorariosClub />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {OPINIONES.map((t) => (
+              <figure key={t.nombre} className="m-0 flex flex-col rounded-[20px] bg-white/10 p-5 ring-1 ring-white/15">
+                <blockquote className="m-0 text-[15px] leading-relaxed text-white/90">“{t.texto}”</blockquote>
+                <figcaption className="mt-auto pt-4 text-[13px] text-white/70"><span className="flex items-center gap-1.5 font-display text-[15px] font-semibold text-white"><img src={`https://flagcdn.com/w40/${codigoPais(t.lugar)}.png`} alt={t.lugar} width={18} height={12} loading="lazy" className="h-3 w-[18px] rounded-[2px] object-cover" />{t.nombre}</span>{t.quien}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 7 · Los 6 cursos */}
-      <section className="wrap border-t hairline py-[var(--section-y)]">
+      <section className="wrap py-[var(--section-y)]">
         <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Los 4 pilares, en 6 cursos</h2>
-        <p className="mt-5 max-w-[60ch] text-reading leading-relaxed text-ink-2"><b className="italic text-ink">Cada curso dura 2 meses</b> y te deja una práctica que seguís aplicando.</p>
-        <div className="mt-16 grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
-          {CURSOS.map((c) => (
-            <article key={c.t} className="flex flex-col rounded-[16px] border hairline bg-[var(--ux-surface)] p-4">
-              <img src={c.img} alt="" loading="lazy" className="aspect-video w-full rounded-[10px] object-cover" />
-              {c.tag && <p className="mt-3 text-[12px] text-ink-3">{c.tag}</p>}
-              <h3 className="mt-1 font-display text-[16px] font-bold leading-tight">{c.t}</h3>
-              <ul className="mt-3 grid gap-2 text-[13px] leading-snug text-ink-2">{c.items.map((x, i) => <li key={i} className="flex gap-2"><Check size={14} aria-hidden className="mt-0.5 flex-none text-ink" /><span>{x}</span></li>)}</ul>
-              <p className="mt-3 text-[13px] leading-snug text-ink-2"><b className="text-ink">Para qué te sirve:</b> {c.para}</p>
-            </article>
-          ))}
-        </div>
+        <p className="mt-4 max-w-[60ch] text-reading leading-relaxed text-ink-2"><b>Cada curso dura 2 meses</b> y te deja una práctica que seguís aplicando. Tocá cada uno para ver para qué te sirve.</p>
+        <Abanico hojas={CURSOS.map((c, i) => ({ sobre: `Curso ${i + 1}`, corto: c.corto, breve: ['La base de todo', 'Sólidos en 3D', 'Espirales y laberintos', 'La forma en equilibrio', 'Leer y equilibrar espacios', 'Terapias complementarias'][i], foto: c.foto, t: c.t, tag: c.tag, items: c.items, para: c.para }))} />
       </section>
 
       {/* 8 · Tu camino (fondo azul) */}
-      <section className="sec-azul border-t hairline py-[var(--section-y)]">
-        <div className="wrap text-white">
+      <section className="sec-azul py-[var(--section-y)]">
+        <div className="wrap">
           <h2 className="font-display font-bold tracking-[-0.03em] text-white" style={h2}>Elegí por dónde empezar</h2>
-          <p className="mt-5 max-w-[70ch] text-reading leading-relaxed text-white/85">Todos los caminos salen del centro: <b className="italic text-white">Re-conociendo tu Campo de Potencial</b> y <b className="italic text-white">Construcciones</b>. <b className="italic text-white">Expandiendo tu Campo Energético</b> y <b className="italic text-white">Vector Equilibrio</b> se suman cuando quieras.</p>
-          <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-body text-white/90">
-              <thead><tr className="border-b border-white/30"><th className="py-3 pr-4 font-display text-white">Si querés…</th><th className="py-3 pr-4 font-display text-white">Tu camino</th><th className="py-3 pr-4 font-display text-white">Qué vas a lograr</th><th className="py-3 font-display text-white">Tiempo estimado</th></tr></thead>
-              <tbody>
-                <tr className="border-b border-white/20 align-top"><td className="py-4 pr-4 font-bold text-white">Ordenar tus pensamientos</td><td className="py-4 pr-4">Re-conociendo tu Campo de Potencial → Expandiendo tu Campo Energético</td><td className="py-4 pr-4"><b className="italic text-white">Tenés tu propia práctica de trazo</b> para bajar el ruido cuando lo necesitás, y aprendés a leer en tus mandalas lo que te está pasando.</td><td className="py-4 min-w-[220px]">4 meses en total: 2 para crear tu práctica de trazo y 2 para llevarla más profundo.</td></tr>
-                <tr className="border-b border-white/20 align-top"><td className="py-4 pr-4 font-bold text-white">Que tu casa te descanse</td><td className="py-4 pr-4">Re-conociendo tu Campo de Potencial → Los Sólidos Platónicos y la Estrella Madre → Armonización de Espacios</td><td className="py-4 pr-4"><b className="italic text-white">Aprendés a leer tu casa</b>: por qué un ambiente no fluye y dónde ubicar cada construcción para activarlo o calmarlo.</td><td className="py-4 min-w-[220px]">6 meses en total: 2 para integrar la Geometría Sagrada en tu vida, 2 para aprender a construirla y 2 para aplicarla en tu casa.</td></tr>
-                <tr className="align-top"><td className="py-4 pr-4 font-bold text-white">Cuidar tu energía y la de los tuyos</td><td className="py-4 pr-4">Re-conociendo tu Campo de Potencial → Los Sólidos Platónicos y la Estrella Madre → Medicina de las Formas</td><td className="py-4 pr-4"><b className="italic text-white">Cuidás tu energía y la de los tuyos</b> con herramientas propias.</td><td className="py-4 min-w-[220px]">6 meses en total: 2 para integrar la Geometría Sagrada en tu vida, 2 para aprender a construirla y 2 para aplicarla en tu energía y la de los tuyos.</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p className="mt-4 max-w-[70ch] text-reading leading-relaxed text-white/85">Todos los caminos salen del centro. ¿Qué querés lograr?</p>
+          <Caminos />
         </div>
       </section>
 
@@ -423,13 +506,13 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
       <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[var(--section-y)]">
         <div className="col-span-12 lg:col-span-6">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Aprendé en la fuente.</h2>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2">En <b className="italic text-ink">2014</b>, <b className="italic text-ink">Monique Dumoulin</b>, <b className="text-ink">arquitecta de la UBA</b> y <b className="italic text-ink">Formadora Geómetra</b> con <span className="text-[#094372]">más de 20 años en este conocimiento</span>, fundó el <b className="text-[#094372]">Espacio de Geometría Sagrada</b> con una misión: <b className="italic text-[#094372]">compartir y multiplicar</b> <b className="italic text-[#094372]">la Geometría Sagrada.</b></p>
+          <p className="mt-6 text-reading leading-relaxed text-ink-2">En <b>2014</b>, <b>Monique Dumoulin</b>, <b>arquitecta de la UBA</b> y <b>Formadora Geómetra</b> con <span>más de 20 años en este conocimiento</span>, fundó el <b>Espacio de Geometría Sagrada</b> con una misión: <b>compartir y multiplicar</b> <b>la Geometría Sagrada.</b></p>
           <p className="mt-4 text-reading leading-relaxed text-ink-2">En ese momento casi no había voces que la enseñaran en español, así que decidimos empezar a enseñarla online, con orden, profundidad y fundamento. Pasamos de una mesa chiquita a una mesa virtual in-phi-nita, donde hoy trazan personas de más de 30 países.</p>
-          <p className="mt-4 text-reading leading-relaxed text-ink-2">Hoy, junto a <b className="italic text-ink">Pablo</b> Pettinaroli, diseñador multimedial y autor del podcast "Manual para Sobrevivientes", seguimos llevando la Geometría Sagrada cada vez a más personas.</p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2">Hoy, junto a <b>Pablo</b> Pettinaroli, diseñador multimedial y autor del podcast "Manual para Sobrevivientes", seguimos llevando la Geometría Sagrada cada vez a más personas.</p>
           <ul className={lista}>
-            <Item>Más de <b className="text-ink">10.000 estudiantes</b> en más de <b className="text-ink">30 países</b></Item>
-            <Item>Más de <b className="text-ink">30 formadores certificados</b></Item>
-            <Item>El libro <i>Geometría Sagrada. Un camino de redescubrimiento personal</i>, <b className="text-ink">#1 en ventas en España</b></Item>
+            <Item>Más de <b>10.000 estudiantes</b> en más de <b>30 países</b></Item>
+            <Item>Más de <b>30 formadores certificados</b></Item>
+            <Item>El libro <i>Geometría Sagrada. Un camino de redescubrimiento personal</i>, <b>#1 en ventas en España</b></Item>
           </ul>
           <p className="mt-6 font-display text-reading font-bold text-ink">Muchas de las personas que hoy enseñan Geometría Sagrada se formaron con nosotros. En el Club aprendés a ir a la fuente.</p>
         </div>
@@ -441,11 +524,11 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
       {/* 10 · Por qué es distinto */}
       <section className="wrap border-t hairline py-[var(--section-y)]">
         <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Todo lo que necesitás para que esta vez se sostenga.</h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {DIFERENCIAS.map(({ Ic, txt }, i) => (
-            <div key={i} className="flex flex-col items-center gap-4 rounded-[18px] bg-[#094372] p-6 text-center text-white">
-              <Ic size={28} aria-hidden className="flex-none text-white" />
-              <p className="text-reading leading-relaxed text-white">{txt}</p>
+            <div key={i} className="flex gap-4 rounded-[18px] bg-paper p-5 shadow-[inset_0_0_0_1px_var(--line-2)]">
+              <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#094372] text-white"><Ic size={20} aria-hidden /></span>
+              <p className="text-[16px] leading-relaxed text-ink-2">{txt}</p>
             </div>
           ))}
         </div>
@@ -453,48 +536,63 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
 
       {/* 11 · Para quién es (fondo azul) */}
       <section className="sec-azul border-t hairline py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 gap-x-4 gap-y-10 text-white">
-          <div className="col-span-12 lg:col-span-5">
-            <h2 className="text-center font-display font-bold tracking-[-0.03em] text-white" style={{ fontSize: 'var(--fs-h3, 28px)' }}>Es para vos si:</h2>
-            <ul className="mx-auto mt-6 grid max-w-[460px] gap-3 text-reading leading-relaxed text-white/90">
-              <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-white" /><span><b className="italic text-white">Sentís que vivís para afuera</b> y querés volver a tu centro.</span></li>
-              <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-white" /><span>Probaste muchas cosas y <b className="italic text-white">ninguna se sostuvo.</b></span></li>
-              <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-white" /><span>Querés <b className="italic text-white">un día fijo por semana que sea para vos.</b></span></li>
-              <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-white" /><span>Querés <b className="italic text-white">una práctica concreta, con tus manos.</b></span></li>
-              <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-white" /><span>Querés aprender Geometría Sagrada en serio, desde la base, y <b className="italic text-white">aplicarla en vos, en tu casa y con los tuyos.</b></span></li>
-            </ul>
+        <div className="wrap">
+          <div className="mx-auto grid max-w-[1060px] gap-5 lg:grid-cols-2">
+            <div className="club-claro rounded-[24px] bg-white p-7 sm:p-9">
+              <h2 className="font-display text-[clamp(24px,2vw,30px)] font-semibold tracking-[-0.02em] text-ink">Es para vos si:</h2>
+              <ul className="mt-5 grid gap-3 text-[17px] leading-relaxed text-ink-2">
+                <Item><b>Sentís que vivís para afuera</b> y querés volver a tu centro.</Item>
+                <Item>Probaste muchas cosas y <b>ninguna se sostuvo.</b></Item>
+                <Item>Querés <b>un día fijo por semana</b> que sea para vos.</Item>
+                <Item>Querés <b>una práctica concreta, con tus manos.</b></Item>
+                <Item>Querés aprender Geometría Sagrada en serio, desde la base, y <b>aplicarla en vos, en tu casa y con los tuyos.</b></Item>
+              </ul>
+            </div>
+            <div className="rounded-[24px] p-7 ring-1 ring-inset ring-white/40 sm:p-9">
+              <h2 className="font-display text-[clamp(24px,2vw,30px)] font-semibold tracking-[-0.02em] text-white">No es para vos si:</h2>
+              <ul className="mt-5 grid gap-3 text-[17px] leading-relaxed text-white/80">
+                {[<><b>Buscás certificarte para trabajar con otros</b> (eso lo dan nuestras Formaciones y Especializaciones).</>, <>Esperás <b>resultados sin practicar.</b></>, <>Buscás <b>solo teoría</b>, sin trazar con tus manos.</>, <>No podés ni querés <b>un día fijo por semana</b> para vos.</>, <>Querés <b>una solución rápida</b>, sin constancia.</>].map((x, i) => (
+                  <li key={i} className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/60" /><span>{x}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="hidden lg:col-span-2 lg:block" aria-hidden="true" />
-          <div className="col-span-12 lg:col-span-5">
-            <h2 className="text-center font-display font-bold tracking-[-0.03em] text-white" style={{ fontSize: 'var(--fs-h3, 28px)' }}>No es para vos si:</h2>
-            <ul className="mx-auto mt-6 grid max-w-[460px] gap-3 text-reading leading-relaxed text-white/90">
-              <li className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/70" /><span><b className="italic text-white">Buscás certificarte para trabajar con otros</b> (eso lo dan nuestras Formaciones y Especializaciones).</span></li>
-              <li className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/70" /><span><b className="italic text-white">Esperás resultados sin practicar.</b></span></li>
-              <li className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/70" /><span><b className="italic text-white">Buscás solo teoría</b>, sin trazar con tus manos.</span></li>
-              <li className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/70" /><span>No podés ni querés <b className="italic text-white">un día fijo por semana</b> para vos.</span></li>
-              <li className="flex gap-3"><Minus size={18} aria-hidden className="mt-1 flex-none text-white/70" /><span>Querés <b className="italic text-white">una solución rápida</b>, sin constancia.</span></li>
-            </ul>
-          </div>
-          <p className="col-span-12 text-center text-reading"><b className="italic text-white">Mirás los cursos, trazás los jueves y lo llevás a tu vida.</b></p>
+          <p className="mt-8 text-center text-reading text-white"><b>Mirás los cursos, trazás los jueves y lo llevás a tu vida.</b></p>
         </div>
       </section>
 
-      {/* 13 · Inscribite hoy */}
-      <section className="wrap grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline py-[var(--section-y)]">
-        <div className="col-span-12 lg:col-span-5">
+      {/* 13 · Inscribite hoy: la oferta apilada (imagen del paquete, cada bono con su foto y, al final, el total) */}
+      <section className="wrap py-[var(--section-y)]">
+        <div className="mx-auto max-w-[760px] text-center">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>Inscribite hoy, comenzá cuando quieras.</h2>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2">Con el anual asegurás hoy este precio y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
-          <p className="mt-6 text-reading leading-relaxed text-ink-2"><b className="italic text-ink">Esta es la inscripción por miembro fundador.</b> Cuando cierre, el precio sube y estos bonos ya no están.</p>
+          <p className="mt-4 text-reading leading-relaxed text-ink-2">Con el anual asegurás hoy este precio y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
         </div>
-        <div className="col-span-12 text-reading leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">
-          <p className="font-display font-bold leading-tight text-ink" style={{ fontSize: 'calc(var(--fs-h2) * 0.6)' }}><b className="italic">Además, si entrás como miembro fundador, tenés estos bonos:</b></p>
-          <ul className="mt-4 grid gap-4">
-            <ItemMas><b className="italic">Los 6 cursos de nuestra formación, adentro del Club.</b> Es la única vez que vas a poder acceder a ellos desde el Club.</ItemMas>
-            <ItemMas><b className="italic">La Travesía: 4 encuentros en vivo con Pablo por Zoom</b>, los miércoles a las 19:30 (hora Argentina). Son encuentros extra para cerrar el 2026 y empezar el 2027 usando la Geometría Sagrada para proyectar tu año con intención: qué querés dejar atrás, qué querés construir y cómo darle forma. Quedan grabados.</ItemMas>
-            <ItemMas><b className="italic">Nuestro libro Geometría Sagrada de regalo</b> para las primeras 10 personas que elijan el plan anual, con envío gratis a cualquier parte del mundo.</ItemMas>
-            <ItemMas><b className="italic">25% de descuento en nuestras experiencias presenciales.</b></ItemMas>
-            <ItemMas><b className="italic">Si después querés seguir con la formación,</b> podés descontar parte de lo que pagaste en el Club.</ItemMas>
-          </ul>
+        {!vencidos && <img src="/img/club-pack-1600.webp" srcSet="/img/club-pack-800.webp 800w, /img/club-pack-1600.webp 1600w" sizes="(min-width:1100px) 960px, 92vw" width={1600} height={608} loading="lazy" alt="Las clases en vivo, los 6 cursos, La Travesía y el libro" className="mx-auto mt-8 w-full max-w-[960px]" />}
+        <div className="mx-auto mt-8 max-w-[960px] overflow-hidden rounded-[24px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
+          {!vencidos && <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b hairline px-6 py-5 sm:px-8">
+            <div>
+              <p className="font-display text-[clamp(20px,1.7vw,25px)] font-semibold leading-tight text-ink">Si entrás como miembro fundador, tenés estos bonos</p>
+              <p className="mt-1.5 text-[16px] text-ink-2">Tenés 4 días desde tu primera visita.</p>
+            </div>
+            {resta !== null && <Reloj ms={resta} />}
+          </div>}
+          {!vencidos && <ul>
+            {BONOS.map((b) => (
+              <li key={b.t} className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b hairline px-6 py-4 sm:flex-nowrap sm:px-8">
+                <span className="relative h-[72px] w-[96px] flex-none overflow-hidden rounded-[12px]"><img src={`/img/${b.img}-800.webp`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
+                <span className="min-w-0 flex-1 basis-[180px]"><span className="block font-display text-[18px] font-semibold leading-tight text-ink">{b.t}</span><span className="mt-1 block text-[15px] leading-snug text-ink-2">{b.x}</span></span>
+                <span className="flex-none rounded-full bg-[#66CC99]/20 px-4 py-2 text-[14px] font-medium text-ink">{b.para}</span>
+              </li>
+            ))}
+          </ul>}
+          <div className="sec-azul flex flex-wrap items-center justify-between gap-x-8 gap-y-5 px-6 py-7 sm:px-8">
+            <div>
+              <p className="text-[16px] text-white/75">Plan anual: 15 meses de Club <s className="decoration-[var(--ochre)] decoration-2">{moneda === 'ARS' ? '$855.000' : 'USD 855'}</s></p>
+              <p className="mt-1 font-display text-[clamp(30px,3.2vw,46px)] font-bold leading-none tracking-[-0.04em] text-white">{moneda === 'ARS' ? '$597.000' : 'USD 597'}</p>
+              {!vencidos && <p className="mt-2 text-[16px] text-white">Cuando el reloj llega a cero, el libro, el seminario y los descuentos ya no están.</p>}
+            </div>
+            <a href={CTA} className="btn btn-primary !min-h-[60px] !px-8 !text-[18px]">Quiero mi lugar <ArrowRight size={20} aria-hidden /></a>
+          </div>
         </div>
       </section>
 
@@ -508,16 +606,16 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
               <Segmented label="Moneda" value={moneda} onChange={(v) => setMoneda(v as 'ARS' | 'USD')} options={[{ id: 'ARS', label: 'Argentina (ARS)' }, { id: 'USD', label: 'Resto del mundo (USD)' }]} />
             </div>
           </div>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-[1120px] gap-4 lg:grid-cols-3">
             {planes.map((pl) => (
               <article key={pl.n} className={`flex flex-col rounded-[22px] border-2 p-6 ${pl.badge ? 'border-white bg-[#094372] text-white' : 'border-[#094372] bg-white text-[#094372]'}`}>
                 {pl.badge && <span className="inline-flex w-fit rounded-full bg-white px-5 py-2 text-small font-bold text-[#094372]">{pl.badge}</span>}
                 <h3 className="mt-1 font-display text-h4 font-bold">{pl.n}</h3>
-                <p className="mt-4 font-display text-stat font-bold leading-none tracking-[-0.04em]">{pl.p}</p>
+                <p className="mt-4 font-display text-[clamp(38px,3.6vw,54px)] font-bold leading-none tracking-[-0.04em]">{pl.p}</p>
                 <p className="mt-1 text-small opacity-75">{pl.per}</p>
                 {'sub' in pl && <p className="mt-3 text-small font-bold">{pl.sub}</p>}
-                <ul className="mt-6 grid gap-3 text-body leading-relaxed">{pl.items.map((x, i) => <li key={i} className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none" /><span>{x}</span></li>)}</ul>
-                <a href={pl.href} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#66CC99] px-6 py-3 font-bold text-[#094372]">{pl.cta} <ArrowRight size={18} aria-hidden /></a>
+                <ul className="mt-6 grid gap-2.5 pb-8 text-[16px] leading-relaxed">{pl.items.map((x, i) => <li key={i} className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none" /><span>{x}</span></li>)}</ul>
+                <a href={pl.href} className="btn btn-primary mt-auto w-full justify-center">{pl.cta} <ArrowRight size={18} aria-hidden /></a>
               </article>
             ))}
           </div>
@@ -529,7 +627,7 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
         <div className="col-span-12 lg:col-span-5">
           <h2 className="font-display font-bold tracking-[-0.03em]" style={h2}>15 días para probarlo, sin riesgo</h2>
         </div>
-        <p className="col-span-12 text-reading leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">Entrá, mirá los cursos, sumate los jueves y trazás. Si en 15 días sentís que no es para vos, <b className="text-ink">te devolvemos el 100%.</b> Vale para los tres planes.</p>
+        <p className="col-span-12 text-reading leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">Entrá, mirá los cursos, sumate los jueves y trazás. Si en 15 días sentís que no es para vos, <b>te devolvemos el 100%.</b> Vale para el plan mensual y el anual. La clase de prueba no tiene devolución.</p>
       </section>
 
       {/* 16 · Preguntas frecuentes (mismo estilo que la home) */}
@@ -550,6 +648,6 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
           <div className="aspect-square w-full"><Torbellino /></div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

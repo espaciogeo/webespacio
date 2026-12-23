@@ -22,7 +22,7 @@ const MAX = { nombre: 120, email: 160, origen: 160, mensaje: 4000, campo: 600, c
 const TURNSTILE_SECRET_PRUEBA = '1x0000000000000000000000000000000AA';
 
 type Campo = { etiqueta: string; valor: string };
-const TIPOS = ['consulta', 'consulta-programa', 'pago', 'clase', 'clase-perfil', 'postulacion-espacio', 'postulacion-productor', 'inscripcion-retiro', 'club', 'encuesta', 'lectores'] as const;
+const TIPOS = ['consulta', 'consulta-programa', 'pago', 'clase', 'clase-perfil', 'postulacion-espacio', 'postulacion-productor', 'productor-numeros', 'newsletter', 'entrevista', 'inscripcion-retiro', 'club', 'encuesta', 'lectores'] as const;
 const PROGRAMAS = ['formacion-profesional', 'especializacion-en-terapias', 'armonizacion-de-espacios'] as const;
 // Kit (plan gratis, API v4): la clase gratuita da de alta a la persona en el formulario de Kit "Clase gratuita"
 // (sin mail de confirmación de Kit). El mail con la fecha lo manda el Apps Script desde info@. Clave: KIT_API_KEY.
@@ -194,6 +194,9 @@ export async function POST(req: Request): Promise<Response> {
     try { await altaEnKit(email, nombre, origen); } catch (err) { console.error('[contacto] Kit falló (quedó guardado igual)', err); }
   }
 
+  // El newsletter es propio (no va a Kit). La entrevista sigue en el calendario de FunnelUp, que avisa y confirma el turno.
+  if (tipo === 'newsletter' || tipo === 'entrevista') return json(200, { ok: true });
+
   // La encuesta de la home y los lectores del libro solo se guardan en Supabase (la encuesta, hasta que estén los
   // mails de resultado en el Apps Script).
   if (tipo === 'encuesta' || tipo === 'lectores') return json(200, { ok: true });
@@ -210,7 +213,8 @@ export async function POST(req: Request): Promise<Response> {
 
   // 7) Planilla + aviso a info@ + mail a la persona. Si falla, ya quedó guardado en Supabase.
   try {
-    await avisar({ fecha: creado, tipo, programa, origen, formulario, nombre, email, mensaje, campos, pagina, ...(tipo === 'clase' ? { clase: PROXIMA_CLASE_GRATUITA } : {}) });
+    // Quien pide los números de productores entra en la planilla y avisa a info@ como una consulta (el Apps Script no conoce ese tipo).
+    await avisar({ fecha: creado, tipo: tipo === 'productor-numeros' ? 'consulta' : tipo, programa, origen, formulario, nombre, email, mensaje, campos, pagina, ...(tipo === 'clase' ? { clase: PROXIMA_CLASE_GRATUITA } : {}) });
   } catch (err) {
     console.error('[contacto] Apps Script falló (quedó guardado igual)', err);
   }

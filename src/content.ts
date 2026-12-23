@@ -16,7 +16,7 @@ export const links = {
   ebooks: '/ebooks/',
   libro: '/libro/',
   admision: '/formaciones/admision/',
-  blog: 'https://espaciodegeometriasagrada.substack.com/',
+  blog: '/newsletter/', // formulario propio: queda en nuestro CRM, ya no va a Substack (Pablo, 22/12/2026)
   contacto: `${SITE}/contacto/`,
   acceso: '/ingresar/',
   quienesSomos: `${SITE}/quienes-somos/`,
@@ -176,7 +176,7 @@ export const propuestas = [
     meta: 'PDF · audios · MasterClass',
     cta: 'Ver los eBooks',
     href: links.ebooks,
-    img: 'home-ebooks-masterclass',
+    img: 'qh-prop-ebooks',
   },
   {
     id: 'experiencias',
@@ -194,7 +194,7 @@ export const propuestas = [
     meta: 'Entrevista de orientación sin compromiso',
     cta: 'Ver formaciones',
     href: links.formacion,
-    img: 'home-formaciones',
+    img: 'qh-prop-formacion',
   },
 ];
 
@@ -274,7 +274,7 @@ export const blog = {
 export const faq = [
   { q: '¿Necesito saber dibujar?', a: 'No. Ni el eBook ni el libro requieren conocimientos previos ni saber dibujar: solo compás, regla, lápiz y disposición a redescubrirte.' }, // [INVENTADO] pregunta + redacción
   { q: '¿Cuándo es la clase gratuita?', a: 'Un sábado al mes, en vivo y en directo desde nuestra web. Dejanos tu nombre y email y te avisamos la fecha.' }, // [INVENTADO] pregunta
-  { q: '¿Cómo es la Formación Profesional?', a: '11 cursos, desde 9 meses, 100% online, con Certificado Internacional. Las primeras 6 materias se cursan a tu ritmo y las 5 restantes en vivo.' }, // [INVENTADO] pregunta
+  { q: '¿Cómo es la Formación Profesional?', a: '11 módulos, desde 9 meses, 100% online, con Certificado Internacional. Los primeros 6 se cursan a tu ritmo y los otros 5, en vivo.' }, // [INVENTADO] pregunta
   { q: '¿Por dónde empiezo?', a: 'Por la clase gratuita y el eBook “7 trazos de Geometría Sagrada”: aprenderás los principios básicos y tus primeros trazos.' }, // [INVENTADO] pregunta + redacción
 ];
 

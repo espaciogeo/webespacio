@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { MaskTitle } from '../components/site/Bits';
+import { EntrevistaEncuesta } from '../components/site/EntrevistaEncuesta';
 import { AGENDA, type Programa } from '../content/formularios';
 
 // Número de WhatsApp del Espacio, solo dígitos con código de país (ej.: 5491112345678). PENDIENTE: Pablo lo pasa.
@@ -32,29 +33,27 @@ export default function ConsultaRecibida() {
   const tx = TEXTOS[tipo];
   const wa = WHATSAPP_NUMERO ? `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_TEXTO)}` : '';
 
-  // Consulta de un programa: a la izquierda "recibida" + invitación a la entrevista; a la derecha el calendario.
+  // Consulta de un programa: a la izquierda "recibida" + invitación a la entrevista; a la derecha las preguntas y el calendario.
   if (programa) {
     const ag = AGENDA[programa];
     return (
-      <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 pt-36">
+      <section className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-20 tope">
         <div className="col-span-12 lg:sticky lg:top-32 lg:col-span-5">
           <p className="kicker">Consulta recibida · {ag.nombre}</p>
           <MaskTitle text="Tu consulta ya fue recibida" className="display mt-5" style={{ fontSize: 'var(--fs-article)' }} />
           <p className="mt-6 max-w-[44ch] text-reading text-ink-2">En menos de 48 horas hábiles te responderemos.</p>
           <p className="mt-10 max-w-[30ch] text-[26px] font-semibold leading-snug text-ink">¿Querés agendar una entrevista y hablarlo con una persona?</p>
-          <p className="mt-3 text-reading text-ink-2">Elegí el horario que te quede cómodo.</p>
+          <p className="mt-3 text-reading text-ink-2">Respondé unas preguntas cortas y elegí el horario que te quede cómodo.</p>
         </div>
         <div className="col-span-12 lg:col-span-7">
-          <div className="overflow-hidden rounded-[24px] bg-white ring-1 ring-[var(--hair)]">
-            <iframe src={ag.calendario} title={`Agenda de entrevistas · ${ag.nombre}`} className="block min-h-[900px] w-full border-0" loading="lazy" />
-          </div>
+          <EntrevistaEncuesta programa={programa} />
         </div>
       </section>
     );
   }
 
   return (
-    <section className="wrap grid min-h-[80svh] grid-cols-12 items-center gap-x-4 gap-y-12 pb-20 pt-36">
+    <section className="wrap grid min-h-[80svh] grid-cols-12 items-center gap-x-4 gap-y-12 pb-20 tope">
       <div className="col-span-12 lg:col-span-6">
         <p className="kicker">{tx.kicker}</p>
         <MaskTitle text={tx.titulo} className="display mt-5" style={{ fontSize: 'var(--fs-hero)' }} />

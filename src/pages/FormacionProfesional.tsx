@@ -1,16 +1,18 @@
 // Formación profesional (/formaciones/formacion-profesional/): página propia, orden definido por Pablo (20/10/2026).
 // Textos tomados de la página vieja de WordPress y de admision.espaciodegeometriasagrada.com.
+import type { ReactNode } from 'react';
 import { FormadoresEquipo } from '../components/FormadoresEquipo';
+import { Carrusel } from '../components/site/Carrusel';
+import { Abanico, TarjetasFinas, type Hoja } from '../components/site/Programa';
 import { ArrowRight } from 'lucide-react';
 import type { Block, PageData } from '../types';
 import { MaskTitle, Video, WpForm } from '../components/site/Bits';
-import { Trazo } from '../components/site/Trazo';
 import { Cifras } from '../components/Cifras';
 import { Img } from '../lib/Img';
 import { SolidoGira } from './QuienesSomos';
 import { links } from '../content';
 
-const ENTREVISTA = links.admision + '#agenda';
+const ENTREVISTA = links.admision + '?programa=formacion#agenda';
 
 // Busca en la página vieja el bloque que corresponde (por texto), así los datos vienen del contenido real.
 function useBloques(page: PageData) {
@@ -26,15 +28,33 @@ function BtnEntrevista({ texto = 'Solicitá tu entrevista', claro = false }: { t
 
 export const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
 
-// La Formación: negrita solo en las cifras (pedido de Pablo, 23/10)
+// La Formación: negrita en lo importante y negrita cursiva en los nombres propios (Pablo, 22/12/2026)
 const LISTA_FORMACION = '<ul>'
-  + '<li>Compuesta por <strong>11 cursos</strong>.</li>'
+  + '<li>Compuesta por <strong>11 módulos</strong>.</li>'
   + '<li>Duración: <strong>desde 9 meses</strong> de cursada.</li>'
-  + '<li>100% online. Las primeras 6 materias se cursan al ritmo del estudiante, siguiendo videos y material de descarga. Las restantes 5 se cursan en vivo y directo, en diferentes horas y días de cursada.</li>'
-  + '<li>Clases de acompañamiento el 2.º y 4.º sábado de cada mes, a cargo de formadores del equipo.</li>'
-  + '<li>4 pilares: Trazos de Geometría Sagrada, Construcciones en 3D, Medicina de las Formas y Armonización de Espacios.</li>'
-  + '<li>Apoyo y orientación a cargo del Consejo Académico.</li>'
+  + '<li><strong>100% online.</strong> Los primeros 6 módulos se cursan <strong>a tu ritmo</strong>, con videos y material de descarga. Los otros 5 se cursan <strong>en vivo y en directo</strong>, en diferentes días y horarios.</li>'
+  + '<li><strong>Clases de acompañamiento</strong> el 2.º y 4.º sábado de cada mes, a cargo de formadores del equipo.</li>'
+  + '<li><strong>4 pilares:</strong> <b><i>Trazos de Geometría Sagrada</i></b>, <b><i>Construcciones en 3D</i></b>, <b><i>Medicina de las Formas</i></b> y <b><i>Armonización de Espacios</i></b>.</li>'
+  + '<li>Apoyo y orientación a cargo del <strong>Consejo Académico</strong>.</li>'
   + '</ul>';
+
+// Programa de estudios: temas del Dossier de la Formación (DOSSIER1.pdf) y orden de la plataforma (22/12/2026).
+// La cantidad de clases sale del mapa de la plataforma (content/programas.ts); el dossier viejo dice otras. PENDIENTE: que las confirme Pablo.
+const enVideo = (n: number) => `${n} clases en video, a tu ritmo`;
+const EN_VIVO = 'En vivo y en directo';
+const PROGRAMA: Hoja[] = [
+  { sobre: 'Módulo 1', corto: 'Trazos I', breve: 'Tu práctica de trazo', foto: 'prog-circulo', t: 'Re-conociendo tu campo energético', tag: enVideo(22), items: [<><b>Todas las formas, sin medir</b>, solo con compás y escuadra, a partir de la Vesica Piscis</>, 'Los 9 sectores de un mandala, los colores y los números', 'La Semilla, la Flor y el Árbol de la Vida'], para: 'Tener tu propia práctica de trazo y leer lo que te muestra.' },
+  { sobre: 'Módulo 2', corto: 'Construcciones', breve: 'Sólidos en 3D', foto: 'construccion-manos', t: 'Los Sólidos Platónicos y la Estrella Madre', tag: enVideo(17), items: [<><b>Los 5 Sólidos Platónicos</b>, sus plantillas y los 5 elementos</>, 'La Estrella Madre o Cubo de Metatrón, paso a paso', 'El toroide, del trazo a la tercera dimensión'], para: 'Construir con tus manos las herramientas que vas a usar en los demás módulos.' },
+  { sobre: 'Módulo 3', corto: 'Trazos II', breve: 'Espirales y laberintos', foto: 'prog-aureo', t: 'Expandiendo tu campo energético', tag: enVideo(14), items: [<><b>La proporción áurea</b>, el rectángulo y las espirales</>, 'El Sri Yantra, la Chakana y el corazón alado sufí', 'Los laberintos cretense, Hopi y de Chartres'], para: 'Llevar tus trazos más profundo y reconocer ese orden en la naturaleza y en el arte.' },
+  { sobre: 'Módulo 4', corto: 'Vector de Equilibrio', breve: 'La forma en equilibrio', foto: 'taller-octaedros', t: 'El Vector de Equilibrio', tag: enVideo(4), items: [<><b>El Vector de Equilibrio en 2D y en 3D</b>, paso a paso</>, 'La construcción del Flexor', 'Cómo anidan los Sólidos Platónicos en él'], para: 'Entender cómo se relacionan todas las formas.' },
+  { sobre: 'Módulo 5', corto: 'Armonización de Espacios', breve: 'Leer y equilibrar espacios', foto: 'home-pilar-armonizacion', t: 'Armonización de Espacios', tag: enVideo(10), items: [<><b>Los 9 sectores</b> y su relación con los elementos y las formas</>, 'Arquitectura, Geobiología y Feng Shui', 'Plantillas para encontrar las debilidades de un espacio'], para: 'Leer una casa o una oficina y saber qué hacer para equilibrarla.' },
+  { sobre: 'Módulo 6', corto: 'Medicina de las Formas', breve: 'Terapias complementarias', foto: 'home-pilar-medicina', t: 'Medicina de las Formas', tag: enVideo(10), items: [<><b>Terapias complementarias</b> con Sólidos Platónicos, sonidos y vibraciones</>, 'Péndulo, biogeometrías y laberintos', 'Cómo organizar tu consultorio, con videos de demostración'], para: 'Conocer los protocolos básicos y practicarlos.' },
+  { sobre: 'Módulo 7', corto: 'Profundización de Trazos', breve: 'Trazos avanzados', foto: 'vesica-lapiz', t: 'Profundización de Trazos de Geometría Sagrada', tag: EN_VIVO, items: ['Volvés sobre los trazos de los primeros módulos, con el equipo', 'Sumás trazos nuevos, como los círculos de cosecha y el Vector de Equilibrio'] },
+  { sobre: 'Módulo 8', corto: 'Profundización en 3D', breve: 'Construcciones avanzadas', foto: 'octaedros', t: 'Profundización en Construcciones en 3D', tag: EN_VIVO, items: ['El cubo y el tetraedro elevados', 'El cuboctaedro, el icosadodecaedro y los sólidos duales'] },
+  { sobre: 'Módulo 9', corto: 'Profundización en Armonización', breve: 'Un espacio real', foto: 'prog-domo', t: 'Profundización en Armonización de Espacios', tag: EN_VIVO, items: ['Un espacio real para estudiar, con su plano y su orientación', 'El diagnóstico completo y las soluciones que elegís'] },
+  { sobre: 'Módulo 10', corto: 'Profundización en Medicina', breve: 'Sesiones con biogeometrías', foto: 'prog-camilla', t: 'Profundización en Medicina de las Formas', tag: EN_VIVO, items: ['Sesiones con biogeometrías', 'Los Sólidos Platónicos en relación con el cuerpo'] },
+  { sobre: 'Módulo 11', corto: 'El Alquimista Interno', breve: 'Tu trabajo final', foto: 'prog-alquimista', t: 'Descubriendo el Alquimista Interno', tag: 'Módulo final', items: ['Integrás todo lo aprendido en un trabajo propio', 'Lo presentás y tenés una entrevista final'], para: 'Cerrar tu recorrido como Formador Geómetra.' },
+];
 
 // Testimonios de admision (F) + 6 testimonios en video de formacion.espaciodegeometriasagrada.com
 const TESTIMONIOS = [
@@ -68,21 +88,37 @@ export function FlorFondo() {
     pts.push([k * Math.cos(a0) + step * (Math.cos(a1) - Math.cos(a0)), k * Math.sin(a0) + step * (Math.sin(a1) - Math.sin(a0))]);
   }
   return (
-    <svg viewBox="-3.4 -3.4 6.8 6.8" className="fp-flor pointer-events-none absolute -right-[12%] top-1/2 h-[150%] -translate-y-1/2 opacity-[0.22] lg:-right-[4%]" aria-hidden="true">
-      <g className="fp-flor-g" fill="none" stroke="#fff" strokeWidth="0.018">
+    <svg viewBox="-3.4 -3.4 6.8 6.8" className="fp-flor pointer-events-none absolute -right-[60%] top-1/2 h-[120%] -translate-y-1/2 opacity-[0.14] sm:-right-[30%] lg:-right-[3%] lg:h-[118%] lg:opacity-[0.5]" aria-hidden="true">
+      <g className="fp-flor-g" fill="none" stroke="#fff" strokeWidth="0.009">
         <circle r={3.05} /><circle r={3.12} />
         {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} />)}
       </g>
     </svg>
   );
 }
+
+// Franja azul con la flor de la vida a la derecha: todo el texto va a la izquierda, uno debajo del otro (Pablo, 22/12/2026).
+export function FranjaFlor({ titulo, kicker, children }: { titulo: string; kicker: string; children: ReactNode }) {
+  return (
+    <section className="sec-azul relative overflow-hidden py-[var(--section-y)]">
+      <FlorFondo />
+      <div className="wrap relative egs-neg" data-rv>
+        <div className="max-w-[680px]">
+          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>{titulo}</h2>
+          <p className="kicker mt-7">{kicker}</p>
+          <div className="mt-4 grid gap-4 text-reading leading-relaxed text-white/85">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 const VIDEOS = ['6Sz_iQ3Al1g', 'AoXVntT4J5k', 'OChXAUjjsas', 'MCqYnVsQ5Do', 'foohKfmeD7M', 'JZGZVp04obw'];
 
-function Cita({ t, d }: { t: (typeof TESTIMONIOS)[number]; d: number }) {
+function Cita({ t }: { t: (typeof TESTIMONIOS)[number] }) {
   return (
-    <figure data-rv className="rv fp-card m-0 flex h-full flex-col rounded-[16px] bg-white p-5 text-[#094372] shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]" style={{ ['--d' as string]: `${d}ms` }}>
+    <figure className="fp-card m-0 flex h-full flex-col rounded-[16px] bg-white p-5 text-[#094372] shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]">
       <span aria-hidden className="block font-display text-[40px] leading-[0.6] text-[#66cc99]">“</span>
-      <blockquote className="m-0 mt-1 text-[15px] leading-relaxed">{t.texto}</blockquote>
+      <blockquote className="m-0 my-auto py-3 text-[17px] leading-relaxed">{t.texto}</blockquote>
       <figcaption className="mt-auto flex items-center gap-2.5 pt-4">
         {/* PENDIENTE: si llegan las fotos de cada persona, van acá en lugar de la bandera */}
         <span className="grid h-9 w-9 flex-none place-items-center overflow-hidden rounded-full bg-[#eef4f9] ring-2 ring-[#66cc99]/60">
@@ -96,9 +132,9 @@ function Cita({ t, d }: { t: (typeof TESTIMONIOS)[number]; d: number }) {
     </figure>
   );
 }
-function VideoCaja({ id, d }: { id: string; d: number }) {
+function VideoCaja({ id }: { id: string }) {
   return (
-    <div data-rv className="rv fp-card rounded-[16px] bg-white p-1.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]" style={{ ['--d' as string]: `${d}ms` }}>
+    <div className="fp-card rounded-[16px] bg-white p-1.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]">
       <Video provider="youtube" id={id} title="Testimonio en video" vertical chico />
     </div>
   );
@@ -114,7 +150,7 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
   return (
     <>
       {/* 1 · Hero: texto a la izquierda, video a la derecha */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] pt-28 sm:pt-32 lg:min-h-[78svh] lg:pt-36">
+      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-5">
           <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Inscripciones abiertas</span></p>
@@ -131,127 +167,88 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
       </section>
 
       {/* 3 + 2 · fondo azul con flor de la vida */}
-      <section className="sec-azul relative overflow-hidden py-[var(--section-y)]">
-        <FlorFondo />
-        <div className="wrap relative grid grid-cols-12 gap-x-6 gap-y-8" data-rv>
-          <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Te presentamos la primera Formación Profesional de Geometría Sagrada de habla hispana</h2>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
-            <p className="kicker">Facilitada por Geómetras, para todo el mundo</p>
-            <p className="mt-4 text-reading leading-relaxed text-ink-2">La Formación Profesional en Geometría Sagrada está diseñada para que la realices desde la comodidad de tu hogar. Está compuesta por 11 cursos, tiene una duración desde 9 meses, y entrega un Certificado Internacional con aval del Espacio de Geometría Sagrada.</p>
-          </div>
-        </div>
-      </section>
+      <FranjaFlor titulo="Te presentamos la primera Formación Profesional de Geometría Sagrada de habla hispana" kicker="Facilitada por Geómetras, para todo el mundo">
+        <p>La <b><i>Formación Profesional en Geometría Sagrada</i></b> está diseñada para que la realices desde la comodidad de tu hogar. Está compuesta por <b>11 módulos</b>, tiene una duración <b>desde 9 meses</b>, y entrega un <b>Certificado Internacional</b> con aval del Espacio de Geometría Sagrada.</p>
+      </FranjaFlor>
 
       {/* 12 · La Formación + botón entrevista */}
       <section className="wrap grid grid-cols-12 gap-x-6 gap-y-10 py-[var(--section-y)]" data-rv>
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>La Formación</h2>
-          <div className="prose-egs mt-6" dangerouslySetInnerHTML={{ __html: LISTA_FORMACION }} />
+          <div className="prose-egs egs-neg mt-6" dangerouslySetInnerHTML={{ __html: LISTA_FORMACION }} />
           <BtnEntrevista />
         </div>
-        {/* PENDIENTE: Pablo pasa la foto de la Formación Profesional */}
+        {/* Foto que mandó Nadia (22/12/2026), la misma de Qué hacemos */}
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-full lg:[&_img]:absolute lg:[&_img]:inset-0">
-            <Img name="fp-la-formacion" alt="Alumnas de la Formación trazando Geometría Sagrada" sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
+            <Img name="qh-prop-formacion" alt="Los 5 Sólidos Platónicos" sizes="(min-width:1024px) 46vw, 100vw" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>
 
       {/* 7 + 8 · Con tu certificado podrás: 6 cajas con imagen, 3 y 3 */}
-      <section className="bg-[var(--paper-2)] py-[var(--section-y)]">
-        <div className="wrap">
-          <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv>Con tu certificado de Formador Geómetra, podrás</h2>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SALIDAS.map((x, i) => (
-              <li key={x.t} data-rv className="rv fp-card group overflow-hidden rounded-[22px] bg-paper shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)]" style={{ ['--d' as string]: `${(i % 3) * 110}ms` }}>
-                <div className="aspect-[16/10] overflow-hidden">
-                  <Img name={x.img} alt="" sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-[21px] font-medium leading-tight text-ink">{x.t}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{x.x}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="wrap border-t hairline py-[var(--section-y)]">
+        <h2 className="max-w-[24ch] font-display font-medium tracking-[-0.03em]" style={h2} data-rv><b className="font-semibold italic">Con tu certificado de Formador Geómetra, podrás:</b></h2>
+        <TarjetasFinas items={SALIDAS} />
       </section>
 
-      {/* 6 · Dossier: a la derecha va la presentación (PENDIENTE: reemplazar la imagen de referencia por el ppt) */}
-      <section className="sec-azul relative overflow-hidden py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10" data-rv>
-        <div className="col-span-12 min-w-0 lg:col-span-5 lg:self-center">
-          <h2 className="font-display font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(30px, 3.4vw, 52px)', lineHeight: 1.05 }}>Descargá el Dossier y el Programa de Estudios</h2>
-          <div className="flex flex-wrap gap-3">
-            <BtnEntrevista />
-          </div>
-        </div>
-        <div className="col-span-12 min-w-0 lg:col-span-7">
-          <div className="fp-ppt relative aspect-video overflow-hidden rounded-[18px] bg-[#094372] text-white ring-1 ring-white/25 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.6)]" role="img" aria-label="Imagen de referencia: acá va la presentación del Dossier">
-            <Trazo tipo="semilla" className="absolute -right-[8%] top-1/2 w-[55%] -translate-y-1/2 opacity-30 [&_*]:!stroke-white" />
-            <div className="absolute inset-0 flex flex-col justify-between p-[6%]">
-              <p className="text-[12px] uppercase tracking-[0.2em] text-white/70">Espacio de Geometría Sagrada</p>
-              <div>
-                <p className="font-display text-[clamp(22px,3vw,40px)] font-medium leading-tight">Dossier y Programa<br />de Estudios</p>
-                <p className="mt-2 text-[14px] text-white/70">Formación Profesional en Geometría Sagrada</p>
-              </div>
-              <div className="flex items-center justify-between text-[12px] text-white/60"><span>1 / 12</span><span>‹ ›</span></div>
-            </div>
-          </div>
-          <p className="mt-3 text-[14px] text-white/60">Imagen de referencia. Acá va la presentación.</p>
-        </div>
+      {/* 6 · Programa de estudios: los 11 módulos del Dossier, que se abren al tocarlos */}
+      <section id="programa" className="sec-azul scroll-mt-24 py-[var(--section-y)]">
+        <div className="wrap egs-neg">
+          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>El programa de estudios: 11 módulos</h2>
+          <p className="mt-4 max-w-[70ch] text-reading leading-relaxed text-white/85"><b>Se cursan de a uno.</b> Los primeros 6 los hacés a tu ritmo y los otros 5, en vivo. Cada módulo se aprueba con <b>un trabajo práctico</b>, y ahí se habilita el siguiente. Tocá cada uno para ver qué vas a aprender.</p>
+          <Abanico hojas={PROGRAMA} />
+          <BtnEntrevista />
         </div>
       </section>
 
       <SecTestimonios />
 
-      {/* Cifras: el mismo módulo de la home */}
-      <Cifras />
-
-      {/* 13 · Inscripción: acá va la encuesta de precalificación (PENDIENTE: embeber la encuesta de GHL) */}
+      {/* 13 · Inscripción (PENDIENTE: embudo de la entrevista de admisión, a definir con Pablo) */}
       <section id="inscripcion" className="wrap grid scroll-mt-24 grid-cols-12 gap-x-6 gap-y-8 py-[var(--section-y)]" data-rv>
         <div className="col-span-12 lg:col-span-5">
           <h2 className="font-display font-semibold tracking-[-0.03em]" style={h2}>¿Querés anotarte? ¿Conocer los medios de pago disponibles?</h2>
           <p className="mt-5 text-reading text-ink-2">Solicitá tu entrevista de admisión.</p>
         </div>
         <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-          <div className="grid min-h-[320px] place-items-center rounded-[22px] border-2 border-dashed border-[#094372]/30 bg-[var(--paper-2)] p-8 text-center">
-            <div>
-              <p className="font-display text-[22px] font-medium text-ink">Encuesta de precalificación</p>
-              <p className="mt-2 text-ink-3">Acá va la encuesta.</p>
-              <BtnEntrevista texto="Solicitá tu entrevista de admisión" />
-            </div>
-          </div>
+          <p className="text-reading leading-relaxed text-ink-2">La entrevista no es un filtro para excluir: es <b className="font-semibold text-ink">una conversación para conocerte</b>, entender desde dónde venís y hacia dónde querés ir, y despejar todas tus dudas antes de empezar.</p>
+          <BtnEntrevista texto="Solicitá tu entrevista de admisión" />
         </div>
       </section>
 
-      {quienesHtml && <SecExperiencia html={quienesHtml} />}
-
+      {/* Orden de Pablo, 22/12/2026: formadores, dudas, números, experiencia y misión, y el llamado final */}
       <SecFormadores />
 
       {dudas && <SecDudas html={dudas.html} />}
+
+      <Cifras />
+
+      {quienesHtml && <SecExperiencia html={quienesHtml} />}
+
+      <SecCierre />
     </>
   );
 }
 
 /* ---------- Secciones compartidas con Especialización en Terapias ---------- */
 // F · Testimonios reales: fondo azul, citas en cajas blancas intercaladas con 6 videos
-export function SecTestimonios({ entrevista = ENTREVISTA, cta = 'Solicitá tu entrevista de admisión', max, claro }: { entrevista?: string; cta?: string; max?: number; claro?: boolean }) {
-  // Columnas de testimonios: cita y video intercalados; la columna del medio arranca más abajo.
+export function SecTestimonios({ entrevista = ENTREVISTA, cta = 'Solicitá tu entrevista de admisión' }: { entrevista?: string; cta?: string }) {
+  // Cita y video intercalados, en un carrusel que pasa solo.
   const piezas = TESTIMONIOS.flatMap((t, i) => {
-    const c = { k: 'c' as const, t, i }, v = { k: 'v' as const, id: VIDEOS[i], i };
-    return Math.floor(i / 2) % 2 === 0 ? [c, v] : [v, c];
-  }).slice(0, max);
+    return [{ k: 'c' as const, t, i }, { k: 'v' as const, id: VIDEOS[i], i }];
+  });
   return (
-  <section className={`${claro ? 'border-t hairline' : 'sec-azul border-t border-white/10'} overflow-hidden py-[var(--section-y)]`} aria-labelledby="fp-testimonios">
+  <section className="sec-azul overflow-hidden border-t border-white/10 py-[var(--section-y)]" aria-labelledby="fp-testimonios">
     <div className="wrap">
-      <div className="mx-auto max-w-[860px] text-center" data-rv>
+      <div className="egs-neg mx-auto max-w-[860px] text-center" data-rv>
         <p className="kicker">¿Qué dicen nuestros estudiantes?</p>
         <h2 id="fp-testimonios" className="mt-4 font-display font-medium tracking-[-0.03em]" style={h2}>Testimonios reales de personas reales</h2>
-        <p className="mt-5 text-reading text-ink-2">Luego de 12 años compartiendo y multiplicando este conocimiento, podemos decir con orgullo y alegría que tenemos testimonios reales… de personas reales.</p>
+        <p className="mt-5 text-reading text-ink-2">Luego de <b>12 años</b> <b><i>compartiendo y multiplicando</i></b> este conocimiento, podemos decir con orgullo y alegría que tenemos testimonios reales… de personas reales.</p>
       </div>
-      <div className="mx-auto mt-12 grid max-w-[1180px] grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-        {piezas.map((p, j) => p.k === 'c' ? <Cita key={'c' + p.i} t={p.t} d={(j % 4) * 90} /> : <VideoCaja key={'v' + p.i} id={p.id} d={(j % 4) * 90} />)}
+      <div className="mx-auto mt-12 max-w-[1180px]">
+        <Carrusel nombre="Testimonios de estudiantes">
+          {piezas.map((p) => p.k === 'c' ? <Cita key={'c' + p.i} t={p.t} /> : <VideoCaja key={'v' + p.i} id={p.id} />)}
+        </Carrusel>
       </div>
       <div className="mt-16 grid items-center gap-6 lg:grid-cols-12" data-rv>
         <p className="font-display text-[clamp(22px,2.2vw,32px)] leading-snug lg:col-span-7">Podríamos poner cientos y cientos de testimonios…<br />pero el que más nos importa es el próximo: <b className="font-semibold">el tuyo</b>.</p>
@@ -259,6 +256,23 @@ export function SecTestimonios({ entrevista = ENTREVISTA, cta = 'Solicitá tu en
           <a href={entrevista} className="btn btn-primary inline-flex">{cta} <ArrowRight size={18} aria-hidden /></a>
         </div>
       </div>
+    </div>
+  </section>
+  );
+}
+
+// Versión corta, sin carrusel: 2 citas y 2 videos, con el cierre y el botón centrados (eBooks)
+export function TestimoniosFijos({ href, cta }: { href: string; cta: string }) {
+  return (
+  <section className="border-t hairline py-[var(--section-y)]" aria-labelledby="tf-titulo">
+    <div className="wrap egs-neg text-center">
+      <p className="kicker">¿Qué dicen nuestros estudiantes?</p>
+      <h2 id="tf-titulo" className="mt-4 font-display font-medium tracking-[-0.03em]" style={h2}>Testimonios reales de personas reales</h2>
+      <div className="mx-auto mt-10 grid max-w-[1180px] gap-4 text-left min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <Cita t={TESTIMONIOS[0]} /><VideoCaja id={VIDEOS[0]} /><Cita t={TESTIMONIOS[1]} /><VideoCaja id={VIDEOS[1]} />
+      </div>
+      <p className="mx-auto mt-12 max-w-[34ch] font-display text-[clamp(22px,2.2vw,32px)] leading-snug">Podríamos poner cientos de testimonios, pero el que más nos importa es el próximo: <b>el tuyo</b>.</p>
+      <a href={href} className="btn btn-primary mt-7 inline-flex">{cta} <ArrowRight size={18} aria-hidden /></a>
     </div>
   </section>
   );
@@ -277,7 +291,7 @@ export function SecExperiencia({ html }: { html: string }) {
       <ol className="mt-6 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ['Democratizar el conocimiento', 'Nuestra misión es expandir la Geometría Sagrada al mayor número de personas posible. Estas clases tienen un valor simbólico, para que cualquiera pueda dar sus primeros pasos y beneficiarse de este conocimiento ancestral.'],
-          ['Una Trayectoria de 12 Años', 'Llevamos más de once años compartiendo y multiplicando esta enseñanza. A lo largo de este camino hemos acompañado a miles de personas en su proceso de transformación, siempre con honestidad y respeto por cada estudiante.'],
+          ['Una Trayectoria de 12 Años', 'Llevamos más de 12 años compartiendo y multiplicando esta enseñanza. A lo largo de este camino hemos acompañado a miles de personas en su proceso de transformación, siempre con honestidad y respeto por cada estudiante.'],
           ['Experiencias Transformadoras', 'Estas clases son el primer contacto con un conocimiento ancestral que puede aplicarse en tu vida diaria. No es solo teoría: son experiencias que te permiten sentir la geometría en tu cuerpo, tus emociones y tu entorno.'],
           ['El Camino a la Maestría', 'Para quienes buscan ir más allá, tenemos propuestas de aprendizaje profesional. No prometemos soluciones rápidas: se trata de un viaje de práctica y compromiso, diseñado para quienes quieren integrar esta sabiduría en profundidad.'],
         ].map(([t, x], i) => (
@@ -297,16 +311,31 @@ export function SecExperiencia({ html }: { html: string }) {
 }
 
 // 16 · Nuestro equipo de formadores
-export function SecFormadores() {
+export function SecFormadores({ titulo = 'Nuestro equipo de formadores', intro, nombres }: { titulo?: string; intro?: string; nombres?: string[] }) {
   return (
   <section aria-labelledby="fp-formadores" className="wrap py-[var(--section-y)]" data-rv>
-    <h2 id="fp-formadores" className="font-display font-medium tracking-[-0.03em]" style={h2}>Nuestro equipo de formadores</h2>
-    <FormadoresEquipo />
+    <h2 id="fp-formadores" className="font-display font-medium tracking-[-0.03em]" style={h2}>{titulo}</h2>
+    {intro && <p className="mt-4 text-reading text-ink-2">{intro}</p>}
+    <FormadoresEquipo nombres={nombres} conMonique />
   </section>
   );
 }
 
-// 15 · Dudas o consultas, abajo de todo, con formulario que incluye mensaje
+// Último llamado, al pie de la página
+export function SecCierre({ entrevista = ENTREVISTA, titulo = '¿Empezamos? Contanos de vos' }: { entrevista?: string; titulo?: string }) {
+  return (
+  <section aria-labelledby="fp-cierre" className="wrap py-[var(--section-y)] text-center" data-rv>
+    <h2 id="fp-cierre" className="mx-auto max-w-[22ch] font-display font-medium tracking-[-0.03em]" style={h2}>{titulo}</h2>
+    <p className="mx-auto mt-4 max-w-[52ch] text-reading leading-relaxed text-ink-2">En la entrevista de admisión nos conocemos, resolvemos tus dudas y te contamos los medios de pago disponibles en tu país.</p>
+    <div className="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={entrevista} className="btn btn-primary inline-flex">Solicitá tu entrevista de admisión <ArrowRight size={18} aria-hidden /></a>
+      <a href="#formulario" className="btn btn-ghost inline-flex">Tengo una duda</a>
+    </div>
+  </section>
+  );
+}
+
+// 15 · Dudas o consultas, con formulario que incluye mensaje
 export function SecDudas({ html, form = CONTACTO }: { html: string; form?: typeof CONTACTO }) {
   return (
   <section id="formulario" className="bg-[var(--paper-2)] scroll-mt-24 py-[var(--section-y)]">

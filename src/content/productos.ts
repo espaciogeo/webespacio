@@ -28,6 +28,7 @@ export type Producto = {
   cuotas?: number;          // Mercado Pago: cuotas máximas (las "sin interés" dependen de la configuración de la cuenta)
   envio?: boolean;          // producto físico: el checkout pide provincia y código postal y suma el envío (content/envios.ts)
   detalle?: string;         // línea corta debajo del precio (ej.: "15 meses de Club · hasta 6 cuotas sin interés")
+  primerMesAR?: boolean;    // suscripción sin link propio en Mercado Pago: en pesos se cobra el primer mes (pago único), como en los bumps
   linkAR?: string;          // link fijo de Mercado Pago para pesos (suscripciones o cuotas sin interés ya configuradas en MP)
 };
 
@@ -94,6 +95,17 @@ export const PRODUCTOS: Record<string, Producto> = {
     vuelta: CLUB_BIENVENIDA('mensual'),
     linkAR: 'https://mpago.la/2tVDGxs', // suscripción mensual en pesos ya creada en Mercado Pago (con link fijo no se pueden sumar bumps)
     bumps: [BUMP_EBOOKS],
+  },
+  // Oferta para quien acaba de comprar el ebook (página de descarga, 23/12/2026): mismo Club mensual a precio de ebook.
+  'club-mensual-ebook': {
+    id: 'club-mensual-ebook',
+    nombre: 'Club de Geómetras · mensual',
+    img: '/img/regalo-club.webp',
+    incluye: ['Trazás __en vivo con Monique__ **todos los jueves**, con grabación', 'Arrancás con [[Trazos I]] y **cada 2 meses** se habilita el siguiente curso de tu camino', '[[La Travesía]] de regalo el primer mes', '__Comunidad de geómetras__, grupo privado de WhatsApp', '**Cancelás cuando quieras**'],
+    precios: { base: { ARS: 47000, USD: 47, cada: 'mes' } },
+    detalle: 'Precio especial por haber comprado tu eBook',
+    vuelta: CLUB_BIENVENIDA('mensual'),
+    primerMesAR: true,
   },
   'club-anual': {
     id: 'club-anual',

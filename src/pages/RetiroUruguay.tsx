@@ -95,7 +95,7 @@ export default function RetiroUruguay({ page }: { page: PageData }) {
   return (
     <>
       {/* Portada: toda la caja (texto, datos y video) con la foto del retiro de fondo */}
-      <section className="wrap pb-[7svh] pt-28 sm:pt-32 lg:pt-36">
+      <section className="wrap pb-[7svh] tope">
         <div className="relative overflow-hidden rounded-[28px]">
           {portada && <MediaImg m={portada} eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-[#094372]/65 lg:hidden" aria-hidden="true" />
