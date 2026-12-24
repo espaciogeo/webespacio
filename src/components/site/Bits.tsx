@@ -42,18 +42,12 @@ export function MaskTitle({ text, className = '', style, lineas }: { text: strin
   );
 }
 
-export function PageHero({ kicker, title, lede, trazo, children, facts, subtitle, alineado, image, breadcrumb }: { kicker: string; title: string; lede?: string; trazo: TrazoTipo; children?: React.ReactNode; facts?: { label: string; value: string }[]; subtitle?: string; alineado?: 'centro'; image?: MediaRef | null; breadcrumb?: { label: string; href: string }[] }) {
+export function PageHero({ kicker, title, lede, trazo, children, facts, subtitle, image, breadcrumb }: { kicker: string; title: string; lede?: string; trazo: TrazoTipo; children?: React.ReactNode; facts?: { label: string; value: string }[]; subtitle?: string; alineado?: 'centro'; image?: MediaRef | null; breadcrumb?: { label: string; href: string }[] }) {
   return (
-    <section className={`wrap relative grid grid-cols-12 gap-x-4 gap-y-8 pb-[7svh] tope ${alineado ? 'items-center' : 'items-end'}`}>
-      <div className={`col-span-12 min-w-0 lg:col-span-8 ${alineado ? 'lg:-translate-y-10' : ''}`}>
-        {breadcrumb && (
-          <nav aria-label="Ruta" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-ink-2">
-              {breadcrumb.map((b) => <li key={b.href} className="flex items-center gap-2"><a href={b.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{b.label}</a><span aria-hidden="true">/</span></li>)}
-            </ol>
-          </nav>
-        )}
-        <p className="kicker">{kicker}</p>
+    <section className={`wrap relative grid grid-cols-12 gap-x-4 gap-y-8 pb-[7svh] tope items-start`}>
+      <div className={`col-span-12 min-w-0 lg:col-span-8`}>
+        {/* La ruta va en el mismo renglón: el título arranca a la misma altura en todas las páginas (Pablo, 24/12/2026). */}
+        <p className="kicker">{breadcrumb?.map((b) => <span key={b.href}><a href={b.href} className="underline underline-offset-4 hover:text-ink">{b.label}</a><span aria-hidden="true"> / </span></span>)}{kicker}</p>
         <MaskTitle text={title} className="display mt-5" style={{ fontSize: title.length > 48 ? 'var(--fs-article)' : 'var(--fs-hero)', lineHeight: 0.98 }} />
         {subtitle && <p className="mt-3 font-display text-[clamp(20px,2vw,28px)] font-medium leading-snug text-ink-2">{subtitle}</p>}
         {lede && <p className="mt-7 max-w-[56ch] text-reading leading-relaxed text-ink-2">{lede}</p>}
@@ -69,7 +63,7 @@ export function PageHero({ kicker, title, lede, trazo, children, facts, subtitle
         )}
         {children}
       </div>
-      <div className={`pointer-events-none relative col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 lg:self-center ${image ? '' : 'col-span-8 col-start-3 sm:col-span-6 sm:col-start-4'}`}>
+      <div className={`pointer-events-none relative col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 ${image ? '' : 'col-span-8 col-start-3 sm:col-span-6 sm:col-start-4'}`}>
         {image ? (
           <div className="relative">
             {(trazo as string) !== 'ninguno' && <Trazo tipo={trazo} className="absolute inset-0 w-full opacity-60 lg:-inset-[12%] lg:w-[124%]" />}

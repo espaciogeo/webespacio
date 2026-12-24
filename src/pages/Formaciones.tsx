@@ -1,11 +1,14 @@
 // /formaciones/: rediseño 23/10/2026 con el modelo de Formación profesional (pedido de Pablo).
 // Antes usaba la grilla genérica (Collection). Cursos online quedan fuera por ahora (off).
 // Las fotos de los eventos son las mismas que usan los flyers de /formaciones/experiencias/.
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { MaskTitle } from '../components/site/Bits';
 import { Img } from '../lib/Img';
-import { IMG, experienciasEventos } from '../content/formaciones';
-import { FlorFondo, h2 } from './FormacionProfesional';
+import { CajaClase } from '../components/Propuestas';
+import { Encuesta } from '../components/Encuesta';
+import { EVENTOS, EventoBloque } from '../components/site/EventoBloque';
+import { ENCUESTA } from '../content/encuesta';
+import { h2 } from './FormacionProfesional';
 
 function Pic({ src, alt, sizes, eager }: { src: string; alt: string; sizes: string; eager?: boolean }) {
   return src.startsWith('http') || src.startsWith('/')
@@ -22,23 +25,32 @@ const FORMACIONES: { path: string; kicker: string; title: string; img: string; d
   { path: '/formaciones/armonizacion-de-espacios/', kicker: 'Especialización', title: 'Especialización en Armonización de Espacios', img: 'construccion-manos',
     datos: [['Para quién', 'Para sumarlo a tu actividad, con un camino especial para arquitectos'], ['Duración', '9 meses · 7 módulos'], ['Ingreso', 'Entrevista de admisión']], cta: 'Elegí tu camino' },
 ];
-// Misma imagen en esta página y en el flyer de Experiencias
-export const FOTO_EVENTO: Record<string, string> = {
-  '/formaciones/experiencias/buenos-aires-28-de-noviembre/': IMG.entrada,
-  '/formaciones/experiencias/retiro-maldonado-uruguay/': IMG.uruguay[0],
-};
-const COMUNIDAD = [
-  { path: '/clase-gratuita/', kicker: 'Gratis · un sábado al mes', title: 'Clase gratuita mensual', x: 'Una clase en vivo por mes para dar tus primeros pasos.', cta: 'Inscribite gratis' },
-];
 const PROGRAMAS = [
-  { path: '/formaciones/actualizate/', kicker: 'Programa', title: 'Actualiza tu "identidad" con Geometría Sagrada', x: 'Para vivir una vida más consciente, más plena y más evolucionada.' },
-  { path: '/formaciones/mentoria-emprendimientos/', kicker: 'Mentoría con Pablo', title: 'Transforma tu "Don" en un Servicio que Impacte (muchas) Vidas', x: 'Si sentís que tu servicio o terapia podría ayudar a más personas.' },
+  { path: '/workshop/los-3-campos/', kicker: 'Workshop online · Próxima edición', title: 'Los 3 Campos', x: 'Geometría Sagrada para terapeutas: 2 encuentros en vivo para ver cómo se aplica en una sesión real.', cta: 'Conocer el workshop', img: 'prog-camilla', pos: '50% 30%' },
+  { path: '/formaciones/actualizate/', kicker: 'Programa', title: 'Actualiza tu "identidad" con Geometría Sagrada', x: 'Para vivir una vida más consciente, más plena y más evolucionada.', cta: 'Ver el programa', img: '/media/2024-12-cdv-actualizate-800.webp', pos: '80% 50%' },
+  { path: '/formaciones/mentoria-emprendimientos/', kicker: 'Mentoría con Pablo', title: 'Transforma tu "Don" en un Servicio que Impacte (muchas) Vidas', x: 'Si sentís que tu servicio o terapia podría ayudar a más personas.', cta: 'Ver la mentoría', img: '/media/2024-12-pablo-800.webp', pos: '50% 22%' },
 ];
 const ANTERIORES = [
   { path: '/formaciones/experiencias/workshop-julio-2025/', fecha: '26 de julio de 2025', title: 'Workshop Experiencias Geométricas', lugar: 'Presencial, Palermo, Buenos Aires' },
   { path: '/formaciones/seminario-emprendimiento/', fecha: '3 y 4 de febrero de 2024', title: 'Geometría Sagrada para Potenciar tu Emprendimiento', lugar: 'Online, sala de Zoom' },
   { path: '/formaciones/seminario-activando-tu-campo-de-potencial/', fecha: '1 y 2 de abril de 2023', title: 'Seminario Activando tu Campo de Potencial', lugar: 'Online, sala de Zoom' },
 ];
+
+// La encuesta de la home. Mientras no esté activada (content/encuesta.ts → lista), online se ve la caja con la entrevista.
+function PorDondeEmpezar() {
+  if (ENCUESTA.lista || import.meta.env.DEV) return <Encuesta />;
+  return (
+    <div id="por-donde-empezar" className="rounded-[28px] p-7 shadow-[inset_0_0_0_2px_var(--ochre)] sm:p-9">
+      <h2 className="font-display font-semibold tracking-[-0.03em]" style={{ fontSize: 'clamp(26px, 2.6vw, 42px)', lineHeight: 1.05 }}>¿No sabés por dónde empezar?</h2>
+      <p className="mt-3 max-w-[64ch] text-[18px] leading-relaxed text-ink-2">Agendá una Entrevista Informativa de 30 minutos y resolvé todas tus consultas. También podés empezar por el libro o por los eBooks.</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href="/formaciones/admision/" className="btn btn-primary">Agendar mi entrevista <ArrowRight size={18} aria-hidden /></a>
+        <a href="/libro/" className="btn btn-ghost">El libro</a>
+        <a href="/ebooks/" className="btn btn-ghost">eBooks</a>
+      </div>
+    </div>
+  );
+}
 
 export default function Formaciones() {
   return (
@@ -50,7 +62,7 @@ export default function Formaciones() {
         <p className="mt-6 max-w-[56ch] text-reading leading-relaxed text-ink-2">Elegí por dónde empezar. Cada propuesta te dice para quién es, cuánto dura y cómo se ingresa.</p>
         <nav aria-label="Secciones" className="mt-8 flex flex-wrap gap-3">
           {[['#formacion', 'Formación y especializaciones'], ['#presenciales', 'Presenciales'], ['#comunidad', 'Para empezar y comunidad'], ['#programas', 'Programas online']].map(([h, t]) => (
-            <a key={h} href={h} className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--paper-2)] px-5 text-[16px] font-medium text-[#094372] transition-colors hover:bg-[#094372] hover:text-white">{t}</a>
+            <a key={h} href={h} className="btn bg-[#094372] !min-h-[48px] !px-6 !text-[16px] text-white hover:bg-[#0b5590]">{t} <ArrowDown size={16} aria-hidden /></a>
           ))}
         </nav>
       </section>
@@ -85,27 +97,45 @@ export default function Formaciones() {
         </ul>
       </section>
 
-      {/* Presenciales, en azul */}
-      <section id="presenciales" className="sec-azul relative scroll-mt-24 overflow-hidden py-[var(--section-y)]">
-        <FlorFondo />
-        <div className="wrap relative">
+      {/* ¿No sabés por dónde empezar? Justo debajo de las formaciones (Pablo, 24/12/2026) */}
+      <section className="wrap pb-[var(--section-y)] [&>div]:!mt-0"><PorDondeEmpezar /></section>
+
+      {/* Presenciales: la misma caja que en /formaciones/experiencias/ */}
+      <section id="presenciales" className="bg-[var(--paper-2)] scroll-mt-24 py-[var(--section-y)]">
+        <div className="wrap">
           <div className="grid grid-cols-12 gap-x-6 gap-y-4" data-rv>
-            <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Presenciales: Experiencias Geométricas</h2>
+            <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-6" style={h2}>Experiencias presenciales</h2>
             <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
               <p className="text-reading text-ink-2">Workshops de un día, retiros intensivos y encuentros con la comunidad, en persona junto a Monique, Pablo y el equipo.</p>
-              <a href="/formaciones/experiencias/" className="mt-5 inline-flex items-center gap-1 font-medium text-[#66cc99] underline underline-offset-4">Ver cómo son las Experiencias <ArrowRight size={16} aria-hidden /></a>
+              <a href="/formaciones/experiencias/" className="mt-4 inline-flex items-center gap-1 font-medium text-[#094372] underline underline-offset-4">Ver cómo son las Experiencias <ArrowRight size={16} aria-hidden /></a>
             </div>
           </div>
-          <p className="kicker mt-12 !text-white/70">Próximas fechas</p>
-          <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {experienciasEventos.map((e, i) => (
-              <li key={e.path} data-rv className="rv" style={{ ['--d' as string]: `${i * 110}ms` }}>
-                <a href={e.path} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white text-[#094372]">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#eef4f9]"><Pic src={e.flyer || FOTO_EVENTO[e.path]} alt="" sizes="(min-width:1024px) 32vw, 100vw" /></div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="mono text-[13px] uppercase tracking-[0.06em] text-[#094372]/60">{e.fecha} · {e.lugar}</p>
-                    <h3 className="mt-2 font-display text-[22px] font-medium leading-tight">{e.nombre}</h3>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-5 font-medium underline underline-offset-4">Ver detalles y entradas <ArrowRight size={16} aria-hidden /></span>
+          <div className="mt-12 grid gap-8">
+            {EVENTOS.map((e) => <div key={e.path} data-rv className="rv"><EventoBloque e={e} /></div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Para empezar y comunidad: la caja de la clase gratuita, igual a la de la home */}
+      <section id="comunidad" className="wrap scroll-mt-24 py-[var(--section-y)]">
+        <h2 className="mb-10 font-display font-medium tracking-[-0.03em]" style={h2}>Para empezar y comunidad</h2>
+        <CajaClase />
+      </section>
+
+      {/* Programas online, con su miniatura */}
+      <section id="programas" className="bg-[var(--paper-2)] scroll-mt-24 py-[var(--section-y)]">
+        <div className="wrap" data-rv>
+          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Programas online</h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PROGRAMAS.map((p) => (
+              <li key={p.path}>
+                <a href={p.path} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-paper shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)]">
+                  <div className="aspect-video overflow-hidden [&_img]:[object-position:var(--pos)]" style={{ ['--pos' as string]: p.pos }}><Pic src={p.img} alt="" sizes="(min-width:1024px) 32vw, 100vw" /></div>
+                  <div className="flex flex-1 flex-col p-6 lg:p-7">
+                    <p className="kicker">{p.kicker}</p>
+                    <h3 className="mt-3 font-display text-[24px] font-medium leading-tight text-ink">{p.title}</h3>
+                    <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{p.x}</p>
+                    <span className="btn btn-primary mt-auto inline-flex self-start !mt-7">{p.cta} <ArrowRight size={18} aria-hidden /></span>
                   </div>
                 </a>
               </li>
@@ -114,66 +144,20 @@ export default function Formaciones() {
         </div>
       </section>
 
-      {/* Para empezar y comunidad */}
-      <section id="comunidad" className="wrap scroll-mt-24 py-[var(--section-y)]" data-rv>
-        <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Para empezar y comunidad</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {COMUNIDAD.map((c) => (
-            <li key={c.path}>
-              <a href={c.path} className="group flex h-full flex-col rounded-[22px] bg-[var(--paper-2)] p-7 transition-colors hover:bg-[#eef4f9]">
-                <p className="kicker">{c.kicker}</p>
-                <h3 className="mt-3 font-display text-[24px] font-medium leading-tight text-ink">{c.title}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{c.x}</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-6 font-medium text-[#094372] underline underline-offset-4">{c.cta} <ArrowRight size={16} aria-hidden /></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Programas online */}
-      <section id="programas" className="bg-[var(--paper-2)] scroll-mt-24 py-[var(--section-y)]">
-        <div className="wrap" data-rv>
-          <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>Programas online</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
-            {PROGRAMAS.map((p) => (
-              <li key={p.path}>
-                <a href={p.path} className="group flex h-full flex-col rounded-[22px] bg-paper p-7 shadow-[0_20px_44px_-34px_rgb(9_67_114/0.5)]">
-                  <p className="kicker">{p.kicker}</p>
-                  <h3 className="mt-3 font-display text-[24px] font-medium leading-tight text-ink">{p.title}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{p.x}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-6 font-medium text-[#094372] underline underline-offset-4">Ver el programa <ArrowRight size={16} aria-hidden /></span>
+      {/* Ediciones anteriores */}
+      <section className="sec-azul py-[var(--section-y)]">
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-8" data-rv>
+          <h2 className="col-span-12 font-display font-medium tracking-[-0.03em] lg:col-span-5" style={h2}>Ediciones anteriores</h2>
+          <ul className="col-span-12 grid lg:col-span-6 lg:col-start-7">
+            {ANTERIORES.map((a) => (
+              <li key={a.path} className="border-t border-white/20">
+                <a href={a.path} className="flex flex-col gap-1 py-4 hover:text-[#66cc99]">
+                  <span className="mono text-[13px] text-white/60">{a.fecha} · {a.lugar}</span>
+                  <span className="font-display text-[19px] font-medium leading-tight">{a.title}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ¿No sabés por dónde empezar? */}
-      <section className="sec-azul py-[var(--section-y)]">
-        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-8" data-rv>
-          <div className="col-span-12 lg:col-span-6">
-            <h2 className="font-display font-medium tracking-[-0.03em]" style={h2}>¿No sabés por dónde empezar?</h2>
-            <p className="mt-5 text-reading leading-relaxed text-ink-2">Agendá una Entrevista Informativa de 30 minutos y resolvé todas tus consultas. También podés empezar por el libro o por los eBooks.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/libro/" className="btn btn-ghost inline-flex !border-white !text-white">El libro</a>
-              <a href="/ebooks/" className="btn btn-ghost inline-flex !border-white !text-white">eBooks</a>
-            </div>
-          </div>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <p className="kicker !text-white/70">Ediciones anteriores</p>
-            <ul className="mt-4 grid">
-              {ANTERIORES.map((a) => (
-                <li key={a.path} className="border-t border-white/20">
-                  <a href={a.path} className="flex flex-col gap-1 py-4 hover:text-[#66cc99]">
-                    <span className="mono text-[13px] text-white/60">{a.fecha} · {a.lugar}</span>
-                    <span className="font-display text-[19px] font-medium leading-tight">{a.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
     </>

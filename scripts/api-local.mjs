@@ -3,7 +3,7 @@
 // Sin claves cargadas usa la verificación de prueba de Cloudflare y no guarda en Supabase ni manda mails.
 import { loadEnv } from 'vite';
 
-const RUTAS = { '/api/contacto': '/api/contacto.ts', '/api/pagar': '/api/pagar.ts', '/api/ultima-clase': '/api/ultima-clase.ts' };
+const RUTAS = { '/api/contacto': '/api/contacto.ts', '/api/pagar': '/api/pagar.ts', '/api/avisos-pago': '/api/avisos-pago.ts', '/api/evento': '/api/evento.ts', '/api/ultima-clase': '/api/ultima-clase.ts' };
 
 /** @returns {import('vite').Plugin} */
 export function apiLocal() {

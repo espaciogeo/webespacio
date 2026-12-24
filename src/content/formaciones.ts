@@ -2,6 +2,7 @@
 // Armonización de Espacios, los eBooks y el libro. Los textos son los de cada fuente (ver `source`);
 // precios, cupos y links de pago viven aparte, en _contenido/precios.json.
 // Las imágenes se referencian por su URL original (manifest) o como `local:<nombre>` (public/img).
+import { EMBUDOS, rutaDe } from './embudos';
 import { FORM_POSTULA_ESPACIO, FORM_PRODUCTORES } from './formularios';
 import precios from './precios.json';
 import { CAPITULOS } from './lectores';
@@ -677,6 +678,17 @@ export const newsletter = page({
   sections: [],
 });
 
+// Botón de arrepentimiento y de baja de servicio (23/12/2026). Diseño en src/pages/Arrepentimiento.tsx; textos en content/arrepentimiento.ts.
+export const arrepentimiento = page({
+  slug: 'arrepentimiento',
+  path: '/arrepentimiento/',
+  title: 'Botón de arrepentimiento',
+  kind: 'legal',
+  source: 'propia, 23/12/2026',
+  seo: { title: 'Botón de arrepentimiento y baja de servicio', description: 'Pedí la devolución de una compra o la baja de un servicio del Espacio de Geometría Sagrada, y mirá cuántos días tenés según tu país.' },
+  sections: [],
+});
+
 export const productores = page({
   slug: 'productores',
   path: '/formaciones/experiencias/productores/',
@@ -985,6 +997,9 @@ export const clubBienvenida = page({ slug: 'club-bienvenida', path: '/club-de-ge
 // Resultado de la encuesta de la home (21/12/2026). Sin indexar. Diseño en src/pages/TuRecomendacion.tsx.
 export const tuRecomendacion = page({ slug: 'tu-recomendacion', path: '/tu-recomendacion/', title: 'Tu recomendación', source: 'Encuesta de la home', seo: { title: 'Tu recomendación', description: '' }, sections: [], noindex: true });
 // Zona de lectores del libro (22/12/2026). Sin indexar: se entra con el QR y la palabra clave. Diseño en src/pages/Lectores.tsx.
+// Embudos: venta, gracias y acceso de cada uno (content/embudos.ts). Sin indexar hasta que Pablo los publique.
+const embudos = EMBUDOS.flatMap((e) => ([['venta', `${e.titulo} · ${e.bajada}`], ['gracias', 'Tu lugar está reservado'], ['acceso', 'Tus bonos y tu acceso']] as const)
+  .map(([paso, t]) => page({ slug: `${e.id}-${paso}`, path: rutaDe(e, paso), title: e.titulo, source: 'workshop.espaciodegeometriasagrada.com', seo: { title: t, description: paso === 'venta' ? e.intro.replace(/\*\*/g, '') : '' }, sections: [], noindex: true })));
 const lectores = [['', 'Recursos para lectores del libro'], ['bienvenida', 'Te damos la bienvenida'], ...CAPITULOS.map((c) => [c.id, c.t])]
   .map(([id, t]) => page({ slug: `lectores${id ? `-${id}` : ''}`, path: `/lectores/${id ? `${id}/` : ''}`, title: t, source: 'libro.espaciodegeometriasagrada.com', seo: { title: `${t} · Zona de lectores`, description: '' }, sections: [], noindex: true }));
-export const externas = [...lectores, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, newsletter, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];
+export const externas = [...lectores, ...embudos, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, newsletter, arrepentimiento, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

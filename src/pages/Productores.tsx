@@ -78,7 +78,7 @@ export default function Productores({ page }: { page: PageData }) {
   return (
     <>
       {/* Portada: texto a la izquierda, foto a la derecha */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[6svh] tope">
+      <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[6svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Para productores, escuelas y espacios</span></p>
           <MaskTitle text="Llevá Experiencias Geométricas a tu ciudad" className="display mt-6" style={{ fontSize: 'clamp(38px, 4.6vw, 76px)', lineHeight: 0.98 }} />

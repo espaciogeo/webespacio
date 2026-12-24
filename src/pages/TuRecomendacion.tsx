@@ -56,7 +56,14 @@ export default function TuRecomendacion() {
   const [nombre, setNombre] = useState('');
   const [mapa, setMapa] = useState(false);
   useEffect(() => {
-    setR(leerRespuestas(location.search));
+    // Las respuestas pasan a la memoria de esta visita y salen de la dirección: Meta y Analytics leen la dirección de cada página.
+    const nuevas = leerRespuestas(location.search);
+    let guardadas = '';
+    try {
+      if (nuevas) { sessionStorage.setItem('egs-respuestas', location.search); history.replaceState(history.state, '', location.pathname); }
+      else guardadas = sessionStorage.getItem('egs-respuestas') ?? '';
+    } catch { /* sin storage: quedan en la dirección y el píxel no se carga (lib/medicion.ts) */ }
+    setR(nuevas ?? leerRespuestas(guardadas));
     setMapa(import.meta.env.DEV && new URLSearchParams(location.search).has('mapa'));
     try { setNombre(sessionStorage.getItem('egs-nombre') ?? ''); } catch { /* sin storage */ }
   }, []);
@@ -64,7 +71,7 @@ export default function TuRecomendacion() {
   if (mapa) return <Mapa />;
   if (!r) {
     return (
-      <section className="wrap flex min-h-[80svh] flex-col items-start justify-center pb-20 tope">
+      <section className="wrap flex min-h-[80svh] flex-col items-start pb-20 tope">
         <h1 className="h-section max-w-[16ch]" style={{ fontSize: 'var(--fs-article)' }}>Primero contanos qué buscás</h1>
         <p className="mt-5 text-reading text-ink-2">Son 4 preguntas cortas y te decimos por dónde empezar.</p>
         <a href="/#por-donde-empezar" className="btn btn-primary mt-8">Responder las preguntas <ArrowRight size={18} aria-hidden /></a>

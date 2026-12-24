@@ -8,6 +8,7 @@ import { Accordion, Video } from '../components/site/Bits';
 import { Img } from '../lib/Img';
 import { useBonosClub } from '../lib/bonosClub';
 import { Segmented } from '../components/site/Blocks';
+import { CajaOferta, SelectorPais, type Fila } from '../components/site/CajaOferta';
 import { Abanico } from '../components/site/Programa';
 import { Torbellino } from '../components/site/Torbellino';
 import type { PageData } from '../types';
@@ -330,15 +331,19 @@ function Caminos() {
   );
 }
 
-// Bonos apilados: imagen, qué es y su valor (solo los valores confirmados). Van debajo de la imagen del paquete completo.
-// PENDIENTE: valor en dinero de los cursos, La Travesía y el seminario. Los pasa Pablo.
-const BONOS: { img: string; t: string; x: string; para: string }[] = [
-  { img: 'curso-trazos-reconociendo', t: 'Los 6 cursos de nuestra formación', x: 'Los tenés mientras seas parte del Club.', para: 'Adentro del Club' },
-  { img: 'home-manifiesto', t: 'La Travesía: 4 encuentros en vivo con Pablo', x: 'Por Zoom, los miércoles a las 19:30 (hora Argentina). Para cerrar el 2026 y proyectar tu 2027 con intención. Quedan grabados.', para: 'De regalo' },
-  { img: 'libro-presentacion', t: 'Nuestro libro Geometría Sagrada', x: 'Para las primeras 10 personas que elijan el plan anual, con envío gratis a cualquier parte del mundo.', para: 'De regalo, plan anual' },
-  { img: 'taller-monique', t: 'Experiencias presenciales', x: 'Descuento en nuestros talleres y retiros.', para: '25% de descuento' },
-  { img: 'home-pilar-medicina', t: 'Si después querés seguir con la formación', x: 'Descontás parte de lo que pagaste en el Club.', para: 'Se descuenta' },
+// La oferta del plan anual, con la misma caja que el workshop y los eBooks. Valores en dólares, pasados por Pablo el 24/12/2026.
+// fundador: solo mientras corren los 4 días de la persona (lib/bonosClub.ts). El Club: 15 meses x USD 57 = USD 855.
+const OFERTA: (Fila & { fundador?: boolean })[] = [
+  { img: '/img/taller-monique-800.webp', t: 'Club de Geómetras, 15 meses', x: 'Clases en vivo todos los jueves con Monique, con grabación, y la comunidad de geómetras.', valor: 855, etiqueta: 'Plan anual' },
+  // USD 97 cada curso (Pablo, 24/12/2026). 6 x 97 = 582.
+  { incluido: true, img: '/img/curso-trazos-reconociendo-800.webp', t: 'Los 6 cursos de nuestros 4 pilares', x: 'Se habilita uno cada 2 meses. Con el plan anual tenés los 6 desde el primer día.', valor: 6 * 97, etiqueta: 'Incluido en la membresía' },
+  { img: '/img/home-manifiesto-800.webp', t: 'La Travesía: 4 encuentros en vivo con Pablo', x: 'Por Zoom, los miércoles a las 19:30 (hora Argentina). Para cerrar el 2026 y proyectar tu 2027 con intención. Quedan grabados.', valor: 97, etiqueta: 'De regalo' },
+  { fundador: true, img: '/img/libro-presentacion-800.webp', t: 'Nuestro libro Geometría Sagrada, con envío', x: 'Para las primeras 10 personas que elijan el plan anual, a cualquier parte del mundo.', valor: 45, etiqueta: 'De regalo en el plan anual' },
+  { fundador: true, img: '/img/taller-grupo-800.webp', t: 'Experiencias presenciales', x: 'Descuento en nuestros talleres y retiros.', etiqueta: '25% de descuento' },
+  { fundador: true, img: '/img/home-pilar-medicina-800.webp', t: 'Si querés seguir con nuestra formación', x: 'Descontás parte de lo que pagaste en el Club.', etiqueta: 'Bono para tu formación' },
 ];
+
+const NOTA_CURSOS = 'Los cursos no se suman al precio real, porque ya vienen con la membresía.';
 
 // Ítem con check para listas de tarjetas.
 function Item({ children }: { children: ReactNode }) {
@@ -568,32 +573,22 @@ export default function ClubGeometras({ carta = false }: { page?: PageData; cart
           <p className="mt-4 text-reading leading-relaxed text-ink-2">Con el anual asegurás hoy este precio y arrancás cuando quieras: ahora o en marzo. Con el mensual pagás de a poco, mes a mes.</p>
         </div>
         {!vencidos && <img src="/img/club-pack-1600.webp" srcSet="/img/club-pack-800.webp 800w, /img/club-pack-1600.webp 1600w" sizes="(min-width:1100px) 960px, 92vw" width={1600} height={608} loading="lazy" alt="Las clases en vivo, los 6 cursos, La Travesía y el libro" className="mx-auto mt-8 w-full max-w-[960px]" />}
-        <div className="mx-auto mt-8 max-w-[960px] overflow-hidden rounded-[24px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
-          {!vencidos && <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b hairline px-6 py-5 sm:px-8">
+        <div className="mt-8"><SelectorPais region={moneda === 'ARS' ? 'ar' : 'usd'} setRegion={(r) => setMoneda(r === 'ar' ? 'ARS' : 'USD')} /></div>
+        <div className="mt-8"><CajaOferta
+          filas={OFERTA.filter((f) => !(vencidos && f.fundador))}
+          region={moneda === 'ARS' ? 'ar' : 'usd'}
+          precio={moneda === 'ARS' ? '$597.000' : 'USD 597'}
+          detalle={moneda === 'ARS' ? 'Plan anual, hasta 6 cuotas sin interés' : 'Plan anual, un solo pago'}
+          href={CTA} cta="Quiero mi lugar"
+          nota={vencidos ? NOTA_CURSOS : `${NOTA_CURSOS} Cuando el reloj llega a cero, el libro, el seminario y los descuentos ya no están.`}
+          cabecera={!vencidos && <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b hairline px-6 py-5 sm:px-8">
             <div>
               <p className="font-display text-[clamp(20px,1.7vw,25px)] font-semibold leading-tight text-ink">Si entrás como miembro fundador, tenés estos bonos</p>
               <p className="mt-1.5 text-[16px] text-ink-2">Tenés 4 días desde tu primera visita.</p>
             </div>
             {resta !== null && <Reloj ms={resta} />}
           </div>}
-          {!vencidos && <ul>
-            {BONOS.map((b) => (
-              <li key={b.t} className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b hairline px-6 py-4 sm:flex-nowrap sm:px-8">
-                <span className="relative h-[72px] w-[96px] flex-none overflow-hidden rounded-[12px]"><img src={`/img/${b.img}-800.webp`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
-                <span className="min-w-0 flex-1 basis-[180px]"><span className="block font-display text-[18px] font-semibold leading-tight text-ink">{b.t}</span><span className="mt-1 block text-[15px] leading-snug text-ink-2">{b.x}</span></span>
-                <span className="flex-none rounded-full bg-[#66CC99]/20 px-4 py-2 text-[14px] font-medium text-ink">{b.para}</span>
-              </li>
-            ))}
-          </ul>}
-          <div className="sec-azul flex flex-wrap items-center justify-between gap-x-8 gap-y-5 px-6 py-7 sm:px-8">
-            <div>
-              <p className="text-[16px] text-white/75">Plan anual: 15 meses de Club <s className="decoration-[var(--ochre)] decoration-2">{moneda === 'ARS' ? '$855.000' : 'USD 855'}</s></p>
-              <p className="mt-1 font-display text-[clamp(30px,3.2vw,46px)] font-bold leading-none tracking-[-0.04em] text-white">{moneda === 'ARS' ? '$597.000' : 'USD 597'}</p>
-              {!vencidos && <p className="mt-2 text-[16px] text-white">Cuando el reloj llega a cero, el libro, el seminario y los descuentos ya no están.</p>}
-            </div>
-            <a href={CTA} className="btn btn-primary !min-h-[60px] !px-8 !text-[18px]">Quiero mi lugar <ArrowRight size={20} aria-hidden /></a>
-          </div>
-        </div>
+        /></div>
       </section>
 
       {/* 14 · Precios */}

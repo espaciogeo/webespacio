@@ -99,9 +99,8 @@ export default function EspecializacionArmonizacion(_: { page: PageData }) {
   return (
     <>
       {/* Hero */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
+      <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-6">
-          <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">12 años formando Especialistas</span></p>
           <MaskTitle text="Armonización de Espacios" className="display mt-6" style={{ fontSize: 'min(var(--fs-hero), clamp(40px, 4.6vw, 80px))', lineHeight: 0.98 }} />
           <p className="egs-neg mt-6 max-w-[46ch] text-reading leading-relaxed text-ink-2">Leé, diagnosticá y armonizá espacios con <b>Geometría Sagrada</b>, aplicando principios de <b>Feng Shui, Geobiología y Radiestesia</b>. <b>100% online. 9 meses. Certificación.</b></p>

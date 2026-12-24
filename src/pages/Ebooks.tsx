@@ -4,7 +4,9 @@ import { ArrowRight, Check } from 'lucide-react';
 import { MaskTitle, Accordion } from '../components/site/Bits';
 import { Img } from '../lib/Img';
 import { TestimoniosFijos } from './FormacionProfesional';
-import type { ReactNode } from 'react';
+import { CajaOferta, SelectorPais, type Fila } from '../components/site/CajaOferta';
+import type { Region } from '../content/productos';
+import { useEffect, useState, type ReactNode } from 'react';
 
 // Compra: checkout propio (12/12/2026). Precios y formas de pago en src/content/productos.ts.
 const CHECKOUT = '/checkout/?p=ebook-7-trazos';
@@ -72,7 +74,7 @@ function IconoLogro({ icono }: { icono: string }) {
 }
 
 // Mockups hechos en CSS (11/12/2026): libro tipo cuadernito (lomo, hojas y sombra) y tablet.
-function Libro({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+export function Libro({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`relative pb-[3%] pr-[5%] ${className}`}>
       {/* hojas que asoman a la derecha y abajo */}
@@ -88,7 +90,7 @@ function Libro({ src, alt, className = '' }: { src: string; alt: string; classNa
   );
 }
 
-function Tablet({ src, alt }: { src: string; alt: string }) {
+export function Tablet({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="mx-auto w-[78%] rounded-[18px] bg-[#1c1f24] p-[6%] shadow-[0_34px_50px_-26px_rgb(9_67_114/0.6),inset_0_0_0_2px_#3a3f47]">
       <img src={src} alt={alt} loading="lazy" className="block w-full rounded-[4px]" />
@@ -125,17 +127,17 @@ function Postal() {
 const REGALOS = [
   { t: 'Ebook "Los secretos de los Sólidos Platónicos"', v: 'USD 47', img: '/img/ebook-solidos-tapa.webp', tipo: 'libro', x: <><b>Más de 70 páginas a color:</b> cómo trazarlos desde la Flor de la Vida, su relación con los chakras y los elementos, y cómo meditar con ellos.</> },
   { t: 'Ebook "Trazos de Círculos de Cosecha"', v: 'USD 47', img: '/img/ebook-cosecha-tapa.webp', tipo: 'libro', x: <>Cómo observar los círculos de cosecha y <b>convertirlos en tus propios mandalas</b>.</> },
-  { t: '6 audios "Meditando con los Sólidos Platónicos"', v: 'USD 27', img: '/img/audios-pantalla.webp', tipo: 'tablet', x: <>Para escuchar <b>en la computadora, el celular o la tablet</b>.</> },
+  { t: '6 audios "Meditando con los Sólidos Platónicos"', v: 'USD 47', img: '/img/audios-pantalla.webp', tipo: 'tablet', x: <>Para escuchar <b>en la computadora, el celular o la tablet</b>.</> },
   { t: 'Pase gratuito al Club de Geómetras', v: 'USD 67', img: '/img/regalo-club.webp', tipo: 'foto', x: <>Tu invitación a <b>una clase en vivo</b> del Club de Geómetras, junto a Monique y la comunidad.</> },
 ];
 
-// En el mismo orden que la imagen del paquete (public/img/ebook-pack).
-const PRECIOS = [
-  ['Ebook "Los secretos de los Sólidos Platónicos"', 'USD 47'],
-  ['Ebook "7 Trazos de Geometría Sagrada"', 'USD 67'],
-  ['Ebook "Trazos de Círculos de Cosecha"', 'USD 47'],
-  ['6 audios de meditación', 'USD 27'],
-  ['Pase a una clase en vivo del Club', 'USD 67'],
+// La caja de la oferta: el ebook y sus regalos, con su valor en dólares.
+const OFERTA: Fila[] = [
+  { t: '7 Trazos de Geometría Sagrada', x: 'Ebook en PDF, 45 páginas', img: '/img/ebook-7-trazos-tapa.webp', valor: 67, etiqueta: 'Tu ebook' },
+  { t: 'Los secretos de los Sólidos Platónicos', x: 'Ebook en PDF, más de 70 páginas a color', img: '/img/ebook-solidos-tapa.webp', valor: 47, etiqueta: 'Regalo 1' },
+  { t: 'Trazos de Círculos de Cosecha', x: 'Ebook en PDF', img: '/img/ebook-cosecha-tapa.webp', valor: 47, etiqueta: 'Regalo 2' },
+  { t: 'Meditando con los Sólidos Platónicos', x: '6 audios de meditación', img: '/img/audios-pantalla.webp', valor: 47, etiqueta: 'Regalo 3' },
+  { t: 'Una clase en vivo del Club de Geómetras', x: 'Tu pase, junto a Monique y la comunidad', img: '/img/regalo-club.webp', valor: 67, etiqueta: 'Regalo 4' },
 ];
 const FICHA: ReactNode[] = [<><b>PDF</b> descargable e imprimible</>, <><b>45 páginas</b></>, <><b>Autora:</b> Monique Dumoulin</>, <><b>Edición:</b> Pablo Pettinaroli</>, <><b>Diseño:</b> Nadia Presberg</>, <><b>©</b> Espacio de Geometría Sagrada</>];
 
@@ -152,10 +154,12 @@ const FAQ = [
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
 
 export default function Ebooks() {
+  const [region, setRegion] = useState<Region>('ar');
+  useEffect(() => { if (!/Argentina|Buenos_Aires/.test(Intl.DateTimeFormat().resolvedOptions().timeZone ?? '')) setRegion('usd'); }, []);
   return (
     <>
       {/* 1 · Hero: título en 3 renglones del mismo tamaño; el ancho del bloque lo marca el renglón más largo */}
-      <section className="overflow-hidden"><div className="wrap grid grid-cols-12 items-center gap-x-4 gap-y-10 pb-[8svh] tope">
+      <section className="overflow-hidden"><div className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-7">
           <div className="w-fit max-w-full">
             <p className="kicker">EBOOK · PARA EMPEZAR DESDE CERO</p>
@@ -304,27 +308,12 @@ export default function Ebooks() {
       {/* 8 · Testimonios: 4 a la vista, sin carrusel, y el cierre centrado con el botón (Pablo, 22/12/2026) */}
       <TestimoniosFijos href={CHECKOUT} cta="Quiero mi ebook" />
 
-      {/* 9 · Venta: todo centrado, con la imagen del paquete completo y el precio en tres renglones (Pablo, 22/12/2026) */}
+      {/* 9 · Venta: la misma caja que el workshop y el Club (Pablo, 24/12/2026) */}
       <section id="comprar" className="wrap scroll-mt-20 pb-[var(--section-y)]">
-        <div className="sec-azul rounded-[28px] px-5 py-12 text-center sm:px-10 lg:px-14 lg:py-16">
-          <p className="kicker">Tu ebook y los 4 regalos</p>
-          <h2 className="mt-3 font-display font-bold tracking-[-0.03em]" style={h2}>Todo lo que te llevás</h2>
-          <div className="mx-auto mt-8 max-w-[1080px]">
-            <img src="/img/ebook-pack-1600.webp" srcSet="/img/ebook-pack-800.webp 800w, /img/ebook-pack-1600.webp 1600w" sizes="(min-width:1200px) 1080px, 92vw" width={1600} height={720} loading="lazy" alt="Los 3 ebooks, los 6 audios y el pase al Club de Geómetras" className="w-full" />
-            <ul className="mt-4 grid text-left text-[16px] leading-snug lg:grid-cols-[19fr_28fr_18fr_18fr_17fr] lg:gap-x-4 lg:text-center">
-              {PRECIOS.map(([n, p]) => (
-                <li key={n} className="flex items-baseline justify-between gap-4 border-b border-white/15 py-3 lg:flex-col lg:items-center lg:justify-start lg:gap-1 lg:border-0 lg:py-0"><span className="text-white">{n}</span><span className="whitespace-nowrap text-white/75">Valor <s className="font-bold text-white decoration-[var(--ochre)] decoration-2">{p}</s></span></li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-10 grid justify-items-center gap-3 border-t border-white/20 pt-10 font-display">
-            <span className="text-[clamp(20px,1.9vw,28px)] font-medium text-white/80">Precio real <s className="font-bold text-white decoration-[var(--ochre)] decoration-[3px]">USD 255</s></span>
-            <span className="text-[clamp(36px,5vw,76px)] font-bold leading-none tracking-[-0.04em] text-white">Abonás solo USD 27</span>
-            <span className="text-[clamp(18px,1.6vw,24px)] font-medium text-white/85">En Argentina, <b className="font-bold">$27.000</b></span>
-          </div>
-          <a href={CHECKOUT} className="btn btn-primary mt-9 inline-flex w-full max-w-[460px] justify-center !min-h-[76px] !px-10 !text-[clamp(20px,1.7vw,24px)]">Quiero mi ebook <ArrowRight size={26} aria-hidden /></a>
-          <p className="mt-5 text-[16px] text-white/75">Te llega todo por correo apenas confirmás el pago. Tenés 15 días de garantía.</p>
-        </div>
+        <h2 className="text-center font-display font-bold tracking-[-0.03em]" style={h2}>Todo lo que te llevás</h2>
+        <img src="/img/ebook-pack-1600.webp" srcSet="/img/ebook-pack-800.webp 800w, /img/ebook-pack-1600.webp 1600w" sizes="(min-width:1200px) 960px, 92vw" width={1600} height={720} loading="lazy" alt="Los 3 ebooks, los 6 audios y el pase al Club de Geómetras" className="mx-auto mt-8 w-full max-w-[960px]" />
+        <div className="mt-8"><SelectorPais region={region} setRegion={setRegion} /></div>
+        <div className="mt-8"><CajaOferta filas={OFERTA} region={region} precio={region === 'ar' ? '$27.000' : 'USD 27'} href={`${CHECKOUT}&r=${region}`} cta="Quiero mi ebook" nota="Te llega todo por correo apenas confirmás el pago. Tenés 15 días de garantía." /></div>
       </section>
 
       {/* 10 · Preguntas frecuentes (mismo estilo que la home) */}

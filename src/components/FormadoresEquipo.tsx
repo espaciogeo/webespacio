@@ -6,34 +6,35 @@ import { IconoRed } from './site/IconoRed';
 // Se usa en Quiénes somos, Formación profesional, Especialización en Terapias y Armonización de Espacios.
 // Formadoras y Formadores del equipo. Pilares confirmados por Pablo el 03/12.
 // Las que no tienen `img` todavía no mandaron foto: se muestra un recuadro azul con sus iniciales.
+// Lo que va entre ** se ve en azul y negrita: nombre, pilar y lo que tiene a cargo (Pablo, 24/12/2026).
 // texto: la descripción que aprobó cada formador por Slack (15 al 21/12/2026). ig: sus cuentas de Instagram.
 // Datos de base: https://docs.google.com/document/d/1qmpuDf4m1P5c5QS7TbQUWcTaM-SMTzAN2EhLwsqNIfs
 export const formadoresEquipo: { nombre: string; rol?: string; img?: string; lugar?: string; texto?: string; ig?: string[] }[] = [
   { nombre: 'Patricia Altamir', rol: 'Medicina de las Formas', img: '/img/formador-patricia-altamir-800.webp',
-    lugar: 'Cañada de Gómez, Argentina', texto: 'Patricia es formadora en el pilar de Medicina de las Formas. Está a cargo de la Especialización en Terapias con Geometría Sagrada. Además, acompaña procesos de transformación con esencias florales, sonoterapia con diapasones y como Guía de Transformación Consciente.', ig: ['patrilunaviajera'] },
+    lugar: 'Cañada de Gómez, Argentina', texto: '**Patricia** es formadora en el pilar de **Medicina de las Formas**. Está a cargo de la **Especialización en Terapias con Geometría Sagrada**. Además, acompaña procesos de transformación con esencias florales, sonoterapia con diapasones y como Guía de Transformación Consciente.', ig: ['patrilunaviajera'] },
   { nombre: 'Javier Stocco', rol: 'Construcciones y Armonización de Espacios', img: '/img/formador-javier-stocco-800.webp',
-    lugar: 'Buenos Aires, Argentina', texto: 'Javier es arquitecto y formador en los pilares de Construcciones y Armonización de Espacios. Además, lleva adelante un proyecto de Oráculo de Geometría Sagrada.', ig: ['espacioconsciente.369'] },
+    lugar: 'Buenos Aires, Argentina', texto: '**Javier** es arquitecto y formador en los pilares de **Construcciones** y **Armonización de Espacios**. Además, lleva adelante un proyecto de Oráculo de Geometría Sagrada.', ig: ['espacioconsciente.369'] },
   { nombre: 'Silvia Gagliesi Lund', rol: 'Armonización de Espacios', img: '/img/formador-silvia-glagliessi-800.webp',
-    lugar: 'Pinamar, Argentina', texto: 'Silvia es arquitecta y artista, formadora y mentora en Armonización de Espacios. Une arquitectura, arte y Geometría Sagrada: entiende que el espacio que habitamos refleja nuestro momento interior, y que armonizarlo es también una forma de conocernos.', ig: ['amareljuego', 'arquitecta.silviagagliessi'] },
+    lugar: 'Pinamar, Argentina', texto: '**Silvia** es arquitecta y artista, formadora y mentora en **Armonización de Espacios**. Une arquitectura, arte y Geometría Sagrada: entiende que el espacio que habitamos refleja nuestro momento interior, y que armonizarlo es también una forma de conocernos.', ig: ['amareljuego', 'arquitecta.silviagagliessi'] },
   { nombre: 'Liliana Colman', rol: 'Construcciones', img: '/img/formador-liliana-colman-800.webp',
-    lugar: 'Lanús Oeste, Argentina', texto: 'Liliana es formadora en el pilar de Construcciones: Sólidos Platónicos, Estrella Madre y Vector Equilibrio. Además, aplica en lo cotidiano la filosofía de la Geometría Sagrada y la comparte desde su propia experiencia.' },
+    lugar: 'Lanús Oeste, Argentina', texto: '**Liliana** es formadora en el pilar de **Construcciones**: Sólidos Platónicos, Estrella Madre y Vector Equilibrio. Además, aplica en lo cotidiano la filosofía de la Geometría Sagrada y la comparte desde su propia experiencia.' },
   { nombre: 'Marisa Balducci', rol: 'Trazos', img: '/img/formador-marisa-balducci-800.webp',
-    lugar: 'Girona, España', texto: 'Marisa es formadora en el pilar de Trazos y acompaña a estudiantes de la Formación. Además, pinta mandalas, une los trazos de Geometría Sagrada con la música y da talleres presenciales.', ig: ['marisabalducci'] },
+    lugar: 'Girona, España', texto: '**Marisa** es formadora en el pilar de **Trazos** y acompaña a estudiantes de la Formación. Además, pinta mandalas, une los trazos de Geometría Sagrada con la música y da talleres presenciales.', ig: ['marisabalducci'] },
   { nombre: 'Zunilda Brussa', rol: 'Construcciones', img: '/img/formador-zunilda-brussa-800.webp',
-    lugar: 'San Justo, Argentina', texto: 'Zunilda es formadora en el pilar de Construcciones. Además, brinda encuentros y experiencias donde la Geometría Sagrada, la respiración y el movimiento consciente se integran para despertar la curiosidad, descubrir conexiones y nuevas maneras de mirar.', ig: ['zunildabrussa'] },
+    lugar: 'San Justo, Argentina', texto: '**Zunilda** es formadora en el pilar de **Construcciones**. Además, brinda encuentros y experiencias donde la Geometría Sagrada, la respiración y el movimiento consciente se integran para despertar la curiosidad, descubrir conexiones y nuevas maneras de mirar.', ig: ['zunildabrussa'] },
   { nombre: 'Marcela Corti', rol: 'Trazos', img: '/img/formador-marcela-corti-800.webp',
-    lugar: 'Escobar, Argentina', texto: 'Marcela es formadora en el pilar de Trazos y formadora auxiliar en las clases de acompañamiento. Además, trabaja con una terapia que mueve la energía que se estancó en el cuerpo por emociones que nos condicionan.', ig: ['marcelacuario'] },
+    lugar: 'Escobar, Argentina', texto: '**Marcela** es formadora en el pilar de **Trazos** y formadora auxiliar en las **clases de acompañamiento**. Además, trabaja con una terapia que mueve la energía que se estancó en el cuerpo por emociones que nos condicionan.', ig: ['marcelacuario'] },
   { nombre: 'Graciela Castro', rol: 'Trazos', img: '/img/formador-graciela-castro-800.webp',
-    lugar: 'Ciudad Madero, Argentina', texto: 'Graciela es formadora en el pilar de Trazos. Acompaña a estudiantes de la Formación, da clases del curso de Trazos e integra el equipo de Admisión. Además, es terapeuta, trabaja con ángeles, da sesiones de Reiki y clases particulares de Geometría Sagrada, y cursos presenciales y online.', ig: ['gadla_terapias'] },
+    lugar: 'Ciudad Madero, Argentina', texto: '**Graciela** es formadora en el pilar de **Trazos**. Acompaña a estudiantes de la Formación, da clases del **curso de Trazos** e integra el equipo de **Admisión**. Además, es terapeuta, trabaja con ángeles, da sesiones de Reiki y clases particulares de Geometría Sagrada, y cursos presenciales y online.', ig: ['gadla_terapias'] },
   // Sin foto todavía (pedidas a Nadia el 03/12). Pilares confirmados por Pablo el 03/12.
   { nombre: 'Nancy Pujadas', rol: 'Armonización de Espacios', img: '/img/formador-nancy-pujadas-800.webp',
-    lugar: 'Adrogué, Argentina', texto: 'Nancy es formadora en el pilar de Armonización de Espacios y mentora de estudiantes de Armonización. Acompaña en cada paso a quienes empiezan.' },
+    lugar: 'Adrogué, Argentina', texto: '**Nancy** es formadora en el pilar de **Armonización de Espacios** y **mentora de estudiantes de Armonización**. Acompaña en cada paso a quienes empiezan.' },
   { nombre: 'Sandra Oliva Pires', rol: 'Medicina de las Formas', img: '/img/formador-sandra-oliva-pires-800.webp',
-    lugar: 'San Antonio de Padua, Argentina', texto: 'Sandra es formadora en el pilar de Medicina de las Formas y mentora de estudiantes de la Especialización en Terapias. Además, es psicopedagoga y neuropsicóloga, y trabaja con consultantes de la tercera edad.' },
+    lugar: 'San Antonio de Padua, Argentina', texto: '**Sandra** es formadora en el pilar de **Medicina de las Formas** y mentora de estudiantes de la **Especialización en Terapias**. Además, es psicopedagoga y neuropsicóloga, y trabaja con consultantes de la tercera edad.' },
   { nombre: 'Romina Gayo Streinzer', rol: 'Construcciones', img: '/img/formador-romina-gayo-800.webp',
-    lugar: 'Capilla del Monte, Argentina', texto: 'Romina es formadora en el pilar de Construcciones y acompaña a estudiantes de la Formación.' },
+    lugar: 'Capilla del Monte, Argentina', texto: '**Romina** es formadora en el pilar de **Construcciones** y acompaña a estudiantes de la Formación.' },
   { nombre: 'Natividad Ontivero González', rol: 'Trazos y Construcciones', img: '/img/formador-natividad-ontivero-gonzalez-800.webp',
-    lugar: 'Sax, España', texto: 'Natividad es formadora en los pilares de Trazos y Construcciones.', ig: ['mandalamimundointerior'] },
+    lugar: 'Sax, España', texto: '**Natividad** es formadora en los pilares de **Trazos** y **Construcciones**.', ig: ['mandalamimundointerior'] },
 ];
 
 const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -41,8 +42,9 @@ const iniciales = (n: string) => n.split(' ').filter(Boolean).slice(0, 2).map((w
 // Monique abre la lista en Formación y en las dos especializaciones, con la tarjeta del mismo tamaño que las demás (Pablo, 23/12/2026).
 // En Quiénes somos no va: ya está arriba de todo. Texto tomado de su presentación de esa página.
 const MONIQUE: Persona = { nombre: 'Monique Dumoulin', rol: 'Fundadora y Facilitadora Geómetra', img: '/img/equipo-monique-800.webp',
-  texto: 'Monique es arquitecta egresada de la Universidad de Buenos Aires y Formadora Geómetra. Desde hace más de 20 años trabaja en la misión de compartir y multiplicar este conocimiento, y en 2014 fundó el Espacio de Geometría Sagrada.' };
+  texto: '**Monique** es arquitecta egresada de la Universidad de Buenos Aires y **Formadora Geómetra**. Desde hace más de 20 años trabaja en la misión de compartir y multiplicar este conocimiento, y en 2014 fundó el **Espacio de Geometría Sagrada**.' };
 type Persona = (typeof formadoresEquipo)[number];
+const Negrita = ({ t = '' }: { t?: string }) => <>{t.split('**').map((x, i) => (i % 2 ? <b key={i} className="font-bold text-ink">{x}</b> : x))}</>;
 const Redes = ({ p }: { p: Persona }) => <>{p.ig?.map((u) => <a key={u} href={`https://www.instagram.com/${u}/`} target="_blank" rel="noopener" aria-label={`Instagram de ${p.nombre}: ${u}`} className="mt-3 flex items-start gap-1.5 text-[12px] font-medium leading-[18px] tracking-tight text-ink underline underline-offset-4 lg:text-[14px]"><IconoRed red="Instagram" size={18} /><span className="min-w-0 break-all">@{u}</span></a>)}</>;
 const Foto = ({ p }: { p: Persona }) => (p.img
   ? <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
@@ -74,10 +76,10 @@ export function FormadoresEquipo({ className = 'mt-10', nombres, conMonique }: {
                       <div className="fe-panel hidden lg:block" inert={!on}>
                         <div className="fe-texto">
                           <button type="button" onClick={tocar} aria-label="Cerrar" className="float-right grid h-9 w-9 place-items-center rounded-full bg-[#094372] text-white"><ChevronDown size={18} className="rotate-90" aria-hidden /></button>
-                          <p className="font-display text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink">{p.nombre}</p>
-                          {p.rol && <p className="mt-1 text-[15px] text-ink-2">{p.rol}</p>}
+                          <p className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-ink">{p.nombre}</p>
+                          {p.rol && <p className="mt-1 text-[15px] font-bold text-ink">{p.rol}</p>}
                           {p.lugar && <p className="mono mt-3 text-[12px] text-accent-ink">{p.lugar}</p>}
-                          <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{p.texto}</p>
+                          <p className="mt-3 text-[16px] leading-relaxed text-ink-2"><Negrita t={p.texto} /></p>
                           <Redes p={p} />
                         </div>
                       </div>
@@ -94,7 +96,7 @@ export function FormadoresEquipo({ className = 'mt-10', nombres, conMonique }: {
                     <div id={id} className="grid transition-[grid-template-rows] duration-500 lg:hidden" style={{ gridTemplateRows: on ? '1fr' : '0fr' }} inert={!on}>
                       <div className="overflow-hidden text-[15px] leading-relaxed text-ink-2">
                         <p className="mono pt-4 text-[12px] text-accent-ink">{p.lugar}</p>
-                        <p className="mt-2">{p.texto}</p>
+                        <p className="mt-2"><Negrita t={p.texto} /></p>
                         <Redes p={p} />
                       </div>
                     </div>

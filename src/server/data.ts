@@ -4,6 +4,7 @@ import site from '../content/wp/site.json';
 import postsIndex from '../content/wp/posts-index.json';
 import mediaManifest from '../content/media-manifest.json';
 import newsManifest from '../content/news-manifest.json';
+import { LEGALES } from '../content/legales';
 import { formadoresEquipo } from '../components/FormadoresEquipo';
 import newsTodos from '../content/substack/news-index.json';
 import newsRedirects from '../content/substack/news-redirects.json';
@@ -284,7 +285,7 @@ export function routes(): R[] {
           ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.title, acceptedAnswer: { '@type': 'Answer', text: f.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() } })) }
           : isCourse ? { '@context': 'https://schema.org', '@type': 'Course', name: p.title, description: p.seo.description || p.hero?.lede, provider: { '@type': 'Organization', name: SITE_NAME, sameAs: ORIGIN } }
           : isEvent ? undefined : undefined;
-        return { type: 'page', page: p, ...(p.slug === 'que-hacemos' ? { latest: entries.slice(0, 4).map(card) } : p.path === '/libro/' ? { latest: NEWS_DEL_LIBRO.flatMap((s) => entries.filter((e) => e.slug === s)).map(card) } : {}), head: head({ path: p.path, title: p.seo.title || p.title, description: p.seo.description || p.hero?.lede, noindex: p.noindex, image: ogImg(p.hero?.image ?? firstImg?.src ?? null), jsonld }) };
+        return { type: 'page', page: LEGALES[p.path] ? { ...p, sections: [] } : p, ...(p.slug === 'que-hacemos' ? { latest: entries.slice(0, 4).map(card) } : p.path === '/libro/' ? { latest: NEWS_DEL_LIBRO.flatMap((s) => entries.filter((e) => e.slug === s)).map(card) } : {}), head: head({ path: p.path, title: p.seo.title || p.title, description: p.seo.description || p.hero?.lede, noindex: p.noindex, image: ogImg(p.hero?.image ?? firstImg?.src ?? null), jsonld }) };
       },
     });
   }

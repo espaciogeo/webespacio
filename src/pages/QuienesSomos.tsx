@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, MessageCircle, MonitorPlay, Share2, Users } from 'lucide-react';
 import type { PageData } from '../types';
 import { Img } from '../lib/Img';
+import { scrollToId } from '../lib/scroll';
 import { SOLIDS } from '../lib/geometry';
 import { Propuestas } from '../components/Propuestas';
 import { Cierre } from '../components/Cierre';
@@ -66,28 +67,34 @@ function Fundadores() {
 }
 
 // Buscador por país. Se usa para formadores, terapeutas y especialistas en armonización.
-// Con pocas personas (hasta 20) la lista se ve entera y el país solo filtra. 'Exterior' = sin país cargado: no lleva bandera.
+// Las tres listas arrancan cerradas: se ven al tocar un país (Pablo, 24/12/2026). 'Exterior' = sin país cargado: no lleva bandera.
 function Bandera({ pais }: { pais: string }) {
   return flag(pais) ? <img src={flag(pais)} alt="" width={20} height={14} className="h-[14px] w-[20px] flex-none rounded-[2px] object-cover" loading="lazy" /> : null;
 }
 
-function Certificados({ id, titulo, texto, gente }: { id: string; titulo: string; texto: string; gente: Formador[] }) {
+// "13 terapeutas en 3 países". Se calcula solo; 'Exterior' no cuenta como país.
+function enPaises(gente: Formador[], uno: string, varios: string) {
+  const n = new Set(gente.map((x) => x.pais).filter((p) => codigosPais[p])).size;
+  return `${gente.length} ${gente.length === 1 ? uno : varios} en ${n} ${n === 1 ? 'país' : 'países'}`;
+}
+
+function Certificados({ id, ancla, titulo, texto, gente }: { id: string; ancla: string; titulo: string; texto: string; gente: Formador[] }) {
   const paises = [...Object.keys(codigosPais), 'Exterior'].filter((p) => gente.some((x) => x.pais === p));
   const corta = gente.length <= 20;
   const [pais, setPais] = useState<string | null>(null);
   const lista = useMemo(
-    () => gente.filter((f) => (pais ? f.pais === pais : corta)).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
-    [pais, gente, corta],
+    () => gente.filter((f) => f.pais === pais).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
+    [pais, gente],
   );
   return (
-    <section aria-labelledby={id} className={`wrap border-t hairline ${corta ? 'py-[9svh]' : 'py-[14svh]'}`}>
+    <section id={ancla} aria-labelledby={id} className={`wrap border-t hairline ${corta ? 'py-[9svh]' : 'py-[14svh]'}`}>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 lg:grid-cols-[2fr_3fr]">
         <div className="min-w-0">
           <h2 id={id} className="h-section" style={{ fontSize: corta ? 'clamp(27px, 3.6vw, 56px)' : 'clamp(27px, 4.6vw, 72px)' }}>{titulo}</h2>
           <p className="mt-5 max-w-[34ch] text-[18px] leading-relaxed text-ink-2">{texto}</p>
         </div>
         <div className="min-w-0">
-          {paises.length > 1 && (
+          {(
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por país">
               {paises.map((p) => (
                 <button key={p} type="button" onClick={() => setPais(pais === p ? null : p)} aria-pressed={pais === p} title={p}
@@ -98,7 +105,7 @@ function Certificados({ id, titulo, texto, gente }: { id: string; titulo: string
               ))}
             </div>
           )}
-          {lista.length > 0 && <ul key={pais ?? 'todos'} className={`fc-abre ${paises.length > 1 ? 'mt-8' : ''}`}>
+          {lista.length > 0 && <ul key={pais ?? 'todos'} className="fc-abre mt-8">
             {lista.map((f) => (
               <li key={f.nombre} className="grid grid-cols-[2fr_1.5fr_1fr] gap-4 border-b hairline py-3 text-[16px] last:border-b-0">
                 <span className="text-ink">{f.nombre}</span>
@@ -181,6 +188,13 @@ function TarjetaAzul({ Ic, titulo, texto, children }: { Ic: typeof Users; titulo
 }
 
 export default function QuienesSomos(_props: { page?: PageData }) {
+  // Links del menú a cada grupo de certificados (/quienes-somos/#terapeutas-certificados)
+  useEffect(() => {
+    const ir = () => { const id = window.location.hash.slice(1); if (id.endsWith('-certificados') || id === 'formadores-del-equipo') scrollToId(id, 60); };
+    const t = window.setTimeout(ir, 400);
+    window.addEventListener('hashchange', ir);
+    return () => { window.clearTimeout(t); window.removeEventListener('hashchange', ir); };
+  }, []);
   return (
     <div className="home-white">
 
@@ -245,18 +259,19 @@ export default function QuienesSomos(_props: { page?: PageData }) {
       </section>
 
       {/* 4 · Formadoras y Formadores del equipo (misma caja que "Nuestro equipo") */}
-      <section aria-labelledby="formadores-equipo-title" className="wrap border-t hairline py-[14svh]">
+      <section id="formadores-del-equipo" aria-labelledby="formadores-equipo-title" className="wrap border-t hairline py-[14svh]">
         <h2 id="formadores-equipo-title" className="h-section" style={{ fontSize: 'clamp(31px, calc(6.4vw - 9px), 95px)' }}>Formadoras y Formadores del equipo</h2>
         <FormadoresEquipo />
       </section>
 
       {/* 5 · Formadores certificados */}
-      <Certificados id="formadores-title" titulo="Formadores certificados" gente={formadores}
-        texto={`${formadores.length} Formadores Geómetras en ${Object.keys(codigosPais).length} países. Elegí un país para ver quiénes están cerca tuyo.`} />
-      <Certificados id="terapeutas-title" titulo="Terapeutas certificados" gente={terapeutas}
-        texto="Aprobaron la Especialización en Terapias con Geometría Sagrada." />
-      <Certificados id="armonizadores-title" titulo="Especialistas en Armonización de Espacios" gente={armonizadores}
-        texto="Aprobaron la Especialización en Armonización de Espacios." />
+      <Certificados id="formadores-title" ancla="formadores-certificados" titulo="Formadores certificados" gente={formadores}
+        texto={`${enPaises(formadores, 'Formador Geómetra', 'Formadores Geómetras')}. Elegí un país para ver quiénes están cerca tuyo.`} />
+      <Certificados id="terapeutas-title" ancla="terapeutas-certificados" titulo="Terapeutas certificados" gente={terapeutas}
+        texto={`${enPaises(terapeutas, 'terapeuta', 'terapeutas')}, con la Especialización en Terapias con Geometría Sagrada aprobada. Elegí un país para ver quiénes están cerca tuyo.`} />
+      {/* Con menos de 5 personas no se dice cuántas son (Pablo, 24/12/2026) */}
+      <Certificados id="armonizadores-title" ancla="especialistas-certificados" titulo="Especialistas en Armonización de Espacios" gente={armonizadores}
+        texto={`${armonizadores.length < 5 ? 'Con' : `${enPaises(armonizadores, 'especialista', 'especialistas')}, con`} la Especialización en Armonización de Espacios aprobada. Elegí un país para ver quiénes están cerca tuyo.`} />
 
       {/* 6 · Propuestas, igual a la home */}
       <Propuestas />

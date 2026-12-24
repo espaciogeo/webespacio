@@ -5,22 +5,29 @@ import { ClaseCard } from './ClaseCard';
 import { Encuesta } from './Encuesta';
 import { Img } from '../lib/Img';
 
+// La misma caja en la home, Quiénes somos y Formaciones.
+export function CajaClase() {
+  return (
+    <article id="clase" className="relative overflow-hidden rounded-[28px] bg-ink text-paper" aria-labelledby="clase-title">
+      <div className="grid lg:grid-cols-12">
+        <div className="flex flex-col p-6 sm:p-9 lg:col-span-8 lg:p-10">
+          <ClaseCard />
+        </div>
+        <div className="relative hidden min-h-[320px] overflow-hidden lg:col-span-4 lg:block">
+          <Img name="clase-trazo" alt="Manos que trazan con compás sobre una hoja" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
+        </div>
+      </div>
+      <span id="clase-title" className="sr-only">Clase gratuita</span>
+    </article>
+  );
+}
+
 export function Propuestas() {
   return (
     <section id="propuestas" aria-labelledby="propuestas-title" className="wrap relative pb-[10svh] pt-6">
       {/* El título está en el final del Hero, al lado del Cubo de Metatrón. */}
       {/* Clase gratuita: una sola caja */}
-      <article id="clase" className="relative overflow-hidden rounded-[28px] bg-ink text-paper" aria-labelledby="clase-title">
-        <div className="grid lg:grid-cols-12">
-          <div className="flex flex-col p-6 sm:p-9 lg:col-span-8 lg:p-10">
-            <ClaseCard />
-          </div>
-          <div className="relative hidden min-h-[320px] overflow-hidden lg:col-span-4 lg:block">
-            <Img name="clase-trazo" alt="Manos que trazan con compás sobre una hoja" sizes="34vw" className="absolute inset-0 h-full w-full object-cover opacity-80" />
-          </div>
-        </div>
-        <span id="clase-title" className="sr-only">Clase gratuita</span>
-      </article>
+      <CajaClase />
 
       {/* Resto de las propuestas: cajas lado a lado */}
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

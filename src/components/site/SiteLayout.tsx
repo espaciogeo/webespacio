@@ -1,6 +1,8 @@
+import { esPaginaDeCliente, recordar } from '../../lib/persona';
 import { useEffect, useRef, useState } from 'react';
 import { Navbar } from '../Navbar';
 import { Footer } from '../Footer';
+import { Cookies } from './Cookies';
 import { Outlet, useLocation } from 'react-router-dom';
 import { startLenis } from '../../lib/scroll';
 import { setReady } from '../../lib/ready';
@@ -10,6 +12,7 @@ import { setReady } from '../../lib/ready';
 // sinMenu: páginas tipo carta de venta (sin navbar ni footer, no se puede navegar al resto del sitio).
 // Adentro de la plataforma (/academia/) el menú y el pie del sitio desaparecen: la plataforma pone los suyos.
 export function SiteLayout({ isHome, sinMenu: cartaDeVenta = false }: { isHome: boolean; sinMenu?: boolean }) {
+  useEffect(() => { if (esPaginaDeCliente(location.pathname)) recordar(); }, []); // ya es cliente: no se le vuelve a preguntar (lib/persona.ts)
   const sinMenu = /^\/academia(\/|$)/.test(useLocation().pathname) || cartaDeVenta;
   const footer = useRef<HTMLElement>(null);
   const [fh, setFh] = useState(0);
@@ -49,6 +52,7 @@ export function SiteLayout({ isHome, sinMenu: cartaDeVenta = false }: { isHome: 
       {!sinMenu && <Navbar />}
       <main id="contenido" className="relative z-10 bg-paper" style={{ marginBottom: !sinMenu && reveal ? fh : 0 }}><Outlet /></main>
       {!sinMenu && <Footer ref={footer} reveal={reveal} />}
+      <Cookies />
       <div className="paper-grain" aria-hidden="true" />
     </>
   );

@@ -15,7 +15,7 @@
 export type Region = 'ar' | 'usd' | 'eur';
 export type Moneda = 'ARS' | 'USD' | 'EUR';
 export type Precio = { ARS?: number; USD?: number; EUR?: number; cada?: 'mes' | 'año' };
-export type Bump = { producto: string; precio: string; texto?: string };
+export type Bump = { producto: string; precio: string; texto?: string; textoAfuera?: string; nombre?: string; envioIncluido?: boolean }; // envioIncluido: producto físico con el envío ya dentro del precio; la dirección se pide después de pagar
 export type Producto = {
   id: string;
   nombre: string;           // así aparece en el checkout y en el comprobante
@@ -29,6 +29,7 @@ export type Producto = {
   envio?: boolean;          // producto físico: el checkout pide provincia y código postal y suma el envío (content/envios.ts)
   detalle?: string;         // línea corta debajo del precio (ej.: "15 meses de Club · hasta 6 cuotas sin interés")
   primerMesAR?: boolean;    // suscripción sin link propio en Mercado Pago: en pesos se cobra el primer mes (pago único), como en los bumps
+  cerrado?: boolean;        // no se vende: el checkout avisa y /api/pagar no cobra (en localhost se puede recorrer igual)
   linkAR?: string;          // link fijo de Mercado Pago para pesos (suscripciones o cuotas sin interés ya configuradas en MP)
 };
 
@@ -66,7 +67,7 @@ export const PRODUCTOS: Record<string, Producto> = {
     nombre: 'Libro Geometría Sagrada',
     img: '/img/libro-800.webp',
     incluye: ['**1 ejemplar** de [[Geometría Sagrada]], 228 páginas', '__Regalos sorpresa__', '**Envío por Andreani** a todo el país. Después de pagar te pedimos la dirección'],
-    precios: { base: { ARS: 34000 } },
+    precios: { base: { ARS: 35000 }, 'con-envio': { ARS: 45000, USD: 47 } }, // con-envio: sumado al workshop. ARS: a sucursal de Andreani. USD: a cualquier país, lo manda el Espacio (Pablo, 24/12/2026)
     envio: true,
     detalle: 'Envíos dentro de Argentina',
     vuelta: '/pago-confirmado/?p=libro',
@@ -119,6 +120,25 @@ export const PRODUCTOS: Record<string, Producto> = {
     bumps: [{ producto: 'mentoria-emprendimientos', precio: 'oferta-anual', texto: 'Para llevar __la Geometría Sagrada a tu trabajo o tu emprendimiento__. **Solo por hoy**, con tu plan anual.' }],
   },
 
+  // Embudos (content/embudos.ts). Para venderlo: cerrado: false acá y estado: 'abierto' allá.
+  'workshop-3-campos': {
+    id: 'workshop-3-campos',
+    nombre: 'Workshop Los 3 Campos · Geometría Sagrada para terapeutas',
+    img: '/img/prog-camilla-800.webp',
+    cerrado: true,
+    incluye: [
+      '**2 encuentros en vivo** por Zoom, de __2 horas cada uno__',
+      '**La grabación** por __7 días__',
+      '**eBooks** [[7 Trazos de Geometría Sagrada]] y [[Los secretos de los Sólidos Platónicos]]',
+      '**6 audios** [[Meditando con los Sólidos Platónicos]]',
+      '**Certificado de asistencia**, con un trabajo práctico y una entrevista final',
+      '**Garantía:** si después del primer encuentro no es para vos, te devolvemos el 100%',
+    ],
+    precios: { base: { ARS: 47000, USD: 47 } }, // Preventa 1 (Pablo, 24/12/2026: 47 dólares). Edición de junio: $77.997 / USD 77
+    vuelta: '/workshop/los-3-campos/gracias/',
+    bumps: [{ producto: 'libro', precio: 'con-envio', envioIncluido: true, nombre: 'Libro Geometría Sagrada, con envío', texto: 'El libro impreso de Monique, **228 páginas**, __con el envío incluido a la sucursal de Andreani más cercana__.', textoAfuera: 'El libro impreso de Monique, **228 páginas**, __con el envío incluido a tu país__. Lo despachamos en **15 a 25 días**.' }],
+  },
+
   // ---------- Productos que hoy se ofrecen solo como order bump ----------
   'pack-3-ebooks': {
     id: 'pack-3-ebooks',
@@ -155,8 +175,8 @@ export function bumpsDe(p: Producto, region: Region) {
     if (!prod || !precio || monto == null) return [];
     if (region === 'ar' && p.linkAR) return []; // pesos con link fijo de Mercado Pago: no se pueden sumar bumps
     const primerMes = region === 'ar' && !!precio.cada;
-    const nombre = primerMes ? `${prod.nombre.split(' · ')[0]} · primer ${precio.cada}` : prod.nombre;
-    return [{ ...b, prod, nombre, monto, cada: primerMes ? undefined : precio.cada, primerMes, normal: prod.precios.base[MONEDA[region]] }];
+    const nombre = b.nombre ?? (primerMes ? `${prod.nombre.split(' · ')[0]} · primer ${precio.cada}` : prod.nombre);
+    return [{ ...b, texto: region !== 'ar' && b.textoAfuera ? b.textoAfuera : b.texto, prod, nombre, monto, cada: primerMes ? undefined : precio.cada, primerMes, normal: prod.precios.base[MONEDA[region]] }];
   });
 }
 

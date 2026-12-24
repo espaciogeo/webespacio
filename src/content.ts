@@ -18,17 +18,27 @@ export const links = {
   admision: '/formaciones/admision/',
   blog: '/newsletter/', // formulario propio: queda en nuestro CRM, ya no va a Substack (Pablo, 22/12/2026)
   contacto: `${SITE}/contacto/`,
-  acceso: '/ingresar/',
+  acceso: 'https://campus.espaciodegeometriasagrada.com/', // plataforma de alumnos, aparte de la web (Pablo, 24/12/2026)
   quienesSomos: `${SITE}/quienes-somos/`,
   monique: `${SITE}/quienes-somos/monique-dumolin/`,
   pablo: `${SITE}/quienes-somos/pablo-pettinaroli/`,
 };
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string; text?: string }[] };
+export type NavItem = { label: string; href: string; children?: { label: string; href: string; text?: string }[]; todas?: string };
+// `todas`: el nombre abre el submenú y este es el texto del botón a la página. Sin `todas`: el nombre lleva a la página y la flechita abre el submenú.
 export const nav: NavItem[] = [
-  { label: 'Qué hacemos', href: links.queHacemos },
   {
-    label: 'Formaciones', href: links.formacion,
+    // Pedido de Pablo, 24/12/2026: reemplaza a «Qué hacemos»
+    label: 'Nosotros', href: links.quienesSomos,
+    children: [
+      { label: 'Qué hacemos', href: links.queHacemos },
+      { label: 'Formadores certificados', href: `${links.quienesSomos}#formadores-del-equipo` },
+      { label: 'Terapeutas certificados', href: `${links.quienesSomos}#terapeutas-certificados` },
+      { label: 'Especialistas certificados', href: `${links.quienesSomos}#especialistas-certificados`, text: 'En Armonización de Espacios' },
+    ],
+  },
+  {
+    label: 'Formaciones', href: links.formacion, todas: 'Ver todas las formaciones',
     children: [
       // Orden pedido por Pablo, 11/12/2026
       { label: 'Clase gratuita mensual', href: links.claseGratuita, text: 'Un sábado al mes, en vivo' },
@@ -56,7 +66,6 @@ export const redes = [
 export const legales = [
   { label: 'Políticas de privacidad', href: `${SITE}/politica-de-privacidad/` },
   { label: 'Descargo de responsabilidad', href: `${SITE}/descargo-de-responsabilidad/` },
-  { label: 'Responsabilidad empresarial', href: `${SITE}/responsabilidad-empresarial/` },
 ];
 
 // Formulario real de la home actual (Elementor Pro, form "Banner_Clase_gratuita").
@@ -295,7 +304,7 @@ export const cierre = {
 
 export const footer = {
   comunidad: 'Somos una comunidad de buscadores con más de 100.000 personas en las redes que estamos compartiendo y multiplicando.',
-  copyright: '© 2014 – 2026 Espacio de Geometría Sagrada es una marca registrada por Monique Dumoulin',
-  horario: 'Lunes a viernes de 10.30 a 15.30 hs, hora Argentina.',
+  copyright: '© 2014 – 2027 Espacio de Geometría Sagrada es una marca registrada por Monique Dumoulin',
+  horario: 'Lunes a viernes de 10:30 a 18:30 h, hora argentina.',
   email: 'info@espaciodegeometriasagrada.com',
 };

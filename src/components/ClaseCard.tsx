@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { clase } from '../content';
 import { armarOrigen, enviarFormulario, useAntiSpam } from './site/FormContacto';
-import { GRACIAS_CLASE } from '../content/formularios';
+import { despuesDeAnotarse } from '../lib/persona';
 import { momento } from './site/ProximaClase';
 
 const GLYPHS = [
@@ -93,7 +93,7 @@ export function ClaseCard() {
       nombre: String(fd.get('name') ?? '').trim(), email: String(fd.get('email') ?? '').trim(),
       sitio_web: String(fd.get('sitio_web') ?? ''), t: Date.now() - anti.inicio.current, token: anti.token.current,
     });
-    if (r === 'ok') { setState('done'); push(av(0, true)); location.href = GRACIAS_CLASE; return; }
+    if (r === 'ok') { setState('done'); push(av(0, true)); location.href = despuesDeAnotarse(); return; }
     setState('error');
     anti.reiniciar();
   };

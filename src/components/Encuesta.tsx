@@ -21,6 +21,7 @@ function Datos({ r }: { r: Respuestas }) {
         tipo: 'encuesta', formulario: 'Encuesta · por dónde empezar', origen: armarOrigen('encuesta'), nombre, email: String(fd.get('email') ?? '').trim(),
         mensaje: String(fd.get('lograr') ?? '').trim(),
         campos: [...PREGUNTAS.map((p) => ({ etiqueta: p.q, valor: textoOpcion(p.id, r[p.id]) })), { etiqueta: 'Recomendación', valor: recomendar(r).map((k) => PRODS[k].nombre).join(' · ') }],
+        recomendacion: recomendar(r)[0], camino: r.c,
         sitio_web: String(fd.get('sitio_web') ?? ''), t: Date.now() - anti.inicio.current, token: anti.token.current,
       });
       if (res !== 'ok' && res !== 'limite') { setEstado('error'); anti.reiniciar(); return; }

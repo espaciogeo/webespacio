@@ -41,7 +41,7 @@ export default function Libro({ page, latest = [] }: { page: PageData; latest?: 
     <>
       {/* Portada */}
       <section className="overflow-hidden">
-        <div className="wrap grid grid-cols-12 items-center gap-x-4 gap-y-8 pb-[8svh] tope">
+        <div className="wrap grid grid-cols-12 items-start gap-x-4 gap-y-8 pb-[8svh] tope">
           <div className="col-span-12 lg:col-span-6">
             <p className="kicker">El libro</p>
             <h1 className="display mt-5" style={{ fontSize: 'clamp(48px, 7vw, 118px)', lineHeight: 0.94 }}>Geometría Sagrada</h1>

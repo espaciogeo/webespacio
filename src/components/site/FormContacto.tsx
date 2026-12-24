@@ -2,6 +2,8 @@
 // Mandan los datos a /api/contacto (servidor de Vercel): anti-spam, Supabase, planilla, aviso a info@ y mail a la persona.
 // Llevan un "asunto" oculto que dice desde qué página escribió la persona.
 import { Telefono } from './Telefono';
+import { prepararFormulario } from '../../lib/medicion';
+import { despuesDeAnotarse, guardarPersona, recordar } from '../../lib/persona';
 import { useEffect, useId, useRef, useState } from 'react';
 import { PROGRAMA_POR_PAGINA, MENSAJE_EN_PAGINA, paginaDespues, type Programa, type TipoFormulario } from '../../content/formularios';
 
@@ -79,7 +81,7 @@ function nombreDesdeRuta(path: string): string {
 const PALABRA: Record<TipoFormulario, string> = {
   consulta: 'Contacto', 'consulta-programa': 'Contacto', pago: 'Pago confirmado', clase: 'Clase gratuita', 'clase-perfil': 'Clase gratuita',
   'postulacion-espacio': 'Postulación de espacio', 'postulacion-productor': 'Postulación de productor', 'productor-numeros': 'Productor: ver los números',
-  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club', encuesta: 'Encuesta', newsletter: 'Newsletter', entrevista: 'Entrevista', lectores: 'Zona de lectores',
+  'inscripcion-retiro': 'Inscripción al retiro', club: 'Alta al Club', encuesta: 'Encuesta', newsletter: 'Newsletter', entrevista: 'Entrevista', lectores: 'Zona de lectores', arrepentimiento: 'Arrepentimiento', ficha: 'Ficha', 'lista-espera': 'Lista de espera',
 };
 // "Contacto desde Formación profesional", "Clase gratuita desde Inicio", "Contacto desde Contacto · Problema con ebooks (venía de: Ebooks)"…
 export function armarOrigen(tipo: TipoFormulario, asunto = ''): string {
@@ -99,21 +101,29 @@ export function utmDeLaUrl(): Record<string, string> {
   return u;
 }
 
-export type Envio = { tipo: TipoFormulario; programa?: Programa | null; formulario: string; origen: string; nombre: string; email: string; mensaje?: string; campos?: { etiqueta: string; valor: string }[]; sitio_web: string; t: number; token: string };
-export async function enviarFormulario(d: Envio): Promise<'ok' | 'limite' | 'verificacion' | 'error'> {
+export type Envio = { tipo: TipoFormulario; programa?: Programa | null; formulario: string; origen: string; nombre: string; email: string; mensaje?: string; campos?: { etiqueta: string; valor: string }[]; sitio_web: string; t: number; token: string; recomendacion?: string; camino?: string };
+type Resultado = 'ok' | 'limite' | 'verificacion' | 'error';
+export async function enviarFormulario(d: Envio): Promise<Resultado> { return (await enviarPedido(d)).estado; }
+// Igual que enviarFormulario, pero también devuelve el código (arrepentimiento y baja de servicio).
+export async function enviarPedido(d: Envio): Promise<{ estado: Resultado; codigo?: string }> {
+  const { medicion, avisar } = prepararFormulario(d.tipo, d.programa, d.recomendacion);
   try {
     const res = await fetch('/api/contacto', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...d, pagina: location.href.split('#')[0], utm: utmDeLaUrl() }),
+      body: JSON.stringify({ ...d, pagina: location.href.split('#')[0], utm: utmDeLaUrl(), medicion }),
     });
-    const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-    if (res.ok && j?.ok) return 'ok';
-    if (j?.error === 'limite') return 'limite';
-    if (j?.error === 'verificacion') return 'verificacion';
-    return 'error';
+    const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; codigo?: string; conocido?: boolean } | null;
+    if (res.ok && j?.ok) {
+      if (d.tipo === 'clase') { guardarPersona({ nombre: d.nombre, email: d.email }); if (j.conocido) recordar(); }
+      if (['clase-perfil', 'club', 'inscripcion-retiro', 'ficha'].includes(d.tipo)) recordar();
+      if (!d.sitio_web && d.t >= 3000) await avisar(); // a los bots el servidor también les contesta "ok", sin guardar nada
+      return { estado: 'ok', codigo: j.codigo };
+    }
+    if (j?.error === 'limite' || j?.error === 'verificacion') return { estado: j.error };
+    return { estado: 'error' };
   } catch {
-    return 'error';
+    return { estado: 'error' };
   }
 }
 
@@ -155,7 +165,7 @@ export function FormContacto({ name, fields, submit, dark = false, tipo: tipoPro
       sitio_web: String(fd.get('sitio_web') ?? ''), t: Date.now() - anti.inicio.current, token: anti.token.current,
     });
     if (r === 'ok') {
-      const destino = paginaDespues(tipo, programa);
+      const destino = tipo === 'clase' ? despuesDeAnotarse() : paginaDespues(tipo, programa);
       if (destino) { location.href = destino; return; }
       setState('ok');
       return;

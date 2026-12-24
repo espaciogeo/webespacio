@@ -18,6 +18,9 @@ export type TipoFormulario =
   | 'inscripcion-retiro'    // Retiro de Uruguay, después de pagar
   | 'lectores'              // Entrada a la zona de lectores del libro (/lectores/): solo Supabase, sin mail
   | 'encuesta'              // "¿No sabés por dónde empezar?" (home): por ahora solo Supabase, sin mail
+  | 'ficha'                 // Embudos: preguntas después de pagar un workshop, masterclass, etc. (Supabase + planilla)
+  | 'lista-espera'          // Embudos: aviso de la próxima fecha (Supabase + planilla)
+  | 'arrepentimiento'       // Botón de arrepentimiento y de baja de servicio (Supabase + planilla + aviso, con código)
   | 'club';                 // Alta al Club de Geómetras, después de comprar
 
 export type Programa = 'formacion-profesional' | 'especializacion-en-terapias' | 'armonizacion-de-espacios';
@@ -52,6 +55,8 @@ export function paginaDespues(tipo: TipoFormulario, programa?: Programa | null):
     case 'encuesta': return '/tu-recomendacion/';
     case 'entrevista': return null; // sigue el calendario en la misma página
     case 'newsletter': return null; // el gracias se ve en la misma página
+    case 'ficha': case 'lista-espera': return null; // sigue en el mismo embudo (pages/Embudo.tsx)
+    case 'arrepentimiento': return null; // el código se ve en la misma página
     case 'productor-numeros': return null; // se abre la calculadora en la misma página
     case 'pago': return null; // se queda en la página con el mensaje
   }

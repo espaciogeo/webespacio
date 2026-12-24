@@ -53,7 +53,7 @@ export default function ConsultaRecibida() {
   }
 
   return (
-    <section className="wrap grid min-h-[80svh] grid-cols-12 items-center gap-x-4 gap-y-12 pb-20 tope">
+    <section className="wrap grid min-h-[80svh] grid-cols-12 items-start gap-x-4 gap-y-12 pb-20 tope">
       <div className="col-span-12 lg:col-span-6">
         <p className="kicker">{tx.kicker}</p>
         <MaskTitle text={tx.titulo} className="display mt-5" style={{ fontSize: 'var(--fs-hero)' }} />

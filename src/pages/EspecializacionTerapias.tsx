@@ -73,9 +73,8 @@ export default function EspecializacionTerapias(_: { page: PageData }) {
   return (
     <>
       {/* Hero: texto a la izquierda, foto a la derecha (no hay video de presentación) */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
+      <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-6">
-          <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Pilar Medicina de las Formas</span></p>
           <MaskTitle text="Especialización en Terapias" className="display mt-6" style={{ fontSize: 'min(var(--fs-hero), clamp(40px, 4.6vw, 80px))', lineHeight: 0.98 }} />
           <p className="mt-6 max-w-[44ch] text-reading leading-relaxed text-ink-2">Aplicá protocolos de Geometría Sagrada en tus terapias. 100% Online. 9 meses. Certificación.</p>

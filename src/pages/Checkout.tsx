@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Lock } from 'lucide-react';
 import { esBonoFundador, useBonosClub } from '../lib/bonosClub';
+import { avisarCheckout, datosMedicion } from '../lib/medicion';
 import { PROVINCIAS, costoEnvio, type ModoEnvio } from '../content/envios';
 import { PRODUCTOS, TRANSFERENCIA, MONEDA, regiones, bumpsDe, formatoPrecio, type Region } from '../content/productos';
 
@@ -50,6 +51,7 @@ export default function Checkout() {
 
   const opciones = useMemo(() => (p ? regiones(p) : []), [p]);
   useEffect(() => { if (opciones.length && !opciones.includes(region)) setRegion(opciones[0]); }, [opciones, region]);
+  useEffect(() => { if (p && !p.cerrado && opciones.includes(region)) avisarCheckout(p.id, region); }, [p, opciones, region]);
   const moneda = MONEDA[region];
   const bumpsDisp = p ? bumpsDe(p, region) : [];
   const sel = bumpsDisp.filter((b) => bumps.includes(b.producto));
@@ -68,6 +70,14 @@ export default function Checkout() {
     </section>
   );
 
+  if (p.cerrado && !import.meta.env.DEV) return (
+    <section className="wrap min-h-[60svh] tope">
+      <h1 className="display" style={{ fontSize: 'clamp(30px,3.4vw,48px)' }}>Las inscripciones están cerradas</h1>
+      <p className="mt-5 text-reading text-ink-2">{p.nombre}</p>
+      <a href="/formaciones/" className="btn btn-primary mt-8 inline-flex">Ver nuestras propuestas</a>
+    </section>
+  );
+
   const pagar = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -76,7 +86,7 @@ export default function Checkout() {
     if (transf) return;
     setBusy(true);
     try {
-      const r = await fetch('/api/pagar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region, ...(p.envio ? { envio: { provincia, cp: cp.trim(), modo } } : {}) }) });
+      const r = await fetch('/api/pagar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region, medicion: datosMedicion(), ...(p.envio ? { envio: { provincia, cp: cp.trim(), modo } } : {}) }) });
       const d = await r.json().catch(() => ({}));
       if (d.prueba) { setPrueba(d as Prueba); setBusy(false); return; }
       if (!r.ok || !d.url) throw new Error(d.error || 'No pudimos iniciar el pago. Probá de nuevo.');
@@ -112,7 +122,7 @@ export default function Checkout() {
             </span>
             <span className="min-w-0">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0f7a4f]">Sí, quiero sumarlo</span>
-              <b className="mt-1 block text-ink">{b.nombre}: {b.normal != null && b.normal !== b.monto && <s className="font-normal text-ink-3">{formatoPrecio(b.normal, moneda)}</s>} {formatoPrecio(b.monto, moneda, b.cada)}</b>
+              <b className="mt-1 block text-ink">{b.nombre}: {b.normal != null && b.normal > b.monto && <s className="font-normal text-ink-3">{formatoPrecio(b.normal, moneda)}</s>} {formatoPrecio(b.monto, moneda, b.cada)}</b>
               {b.texto && <span className="mt-1 block text-small text-ink-2"><Rico t={b.texto} /></span>}
               {b.primerMes && <span className="mt-1 block text-small text-ink-2">Se cobra una sola vez, junto con tu compra. Después te escribimos para que sigas si querés.</span>}
             </span>
@@ -200,7 +210,7 @@ export default function Checkout() {
             </div>
           </div>
         )}
-        <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3"><Lock size={14} aria-hidden /> Pagás en la pantalla segura de {region === 'ar' ? 'Mercado Pago' : 'Stripe'} y volvés directo {p.id.startsWith('club-') ? 'a completar tu ingreso' : p.id === 'libro' ? 'a cargar tu dirección' : 'a tu descarga'}.{p.id === 'club-clase' || p.id === 'libro' ? '' : ' 15 días de garantía.'}</p>
+        <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3"><Lock size={14} aria-hidden /> Pagás en la pantalla segura de {region === 'ar' ? 'Mercado Pago' : 'Stripe'} y volvés directo {p.id.startsWith('club-') ? 'a completar tu ingreso' : p.id.startsWith('workshop-') ? 'a completar tu ficha' : p.id === 'libro' ? 'a cargar tu dirección' : 'a tu descarga'}.{p.id === 'club-clase' || p.id === 'libro' || p.id.startsWith('workshop-') ? '' : ' 15 días de garantía.'}</p>
       </form>
     </section>
   );

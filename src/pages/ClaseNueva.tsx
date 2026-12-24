@@ -8,6 +8,8 @@ import { Accordion } from '../components/site/Bits';
 import { armarOrigen, enviarFormulario, useAntiSpam } from '../components/site/FormContacto';
 import { Horarios, momento } from '../components/site/ProximaClase';
 import { GRACIAS_CLASE, PROXIMA_CLASE_GRATUITA as C } from '../content/formularios';
+import { leerPersona, olvidar, yaConocemos } from '../lib/persona';
+import { scrollToId } from '../lib/scroll';
 import { Telefono } from '../components/site/Telefono';
 import { Img } from '../lib/Img';
 
@@ -71,6 +73,20 @@ function Inscripcion({ id }: { id?: string }) {
   const [whats, setWhats] = useState(false);
   const [persona, setPersona] = useState({ nombre: '', email: '' });
   const anti = useAntiSpam(false);
+  // Solo en localhost: /clase-gratuita/?ver=paso2 muestra el segundo paso sin anotarse.
+  // ?olvidar hace que este navegador vuelva a ser "nuevo", para probar.
+  useEffect(() => {
+    if (import.meta.env.DEV && location.search.includes('olvidar')) olvidar();
+    if (import.meta.env.DEV && location.search.includes('ver=paso2')) setPaso(2);
+    // Se anotó en otra página (home, artículos…): sigue acá con el paso 2.
+    if (!id || new URLSearchParams(location.search).get('paso') !== '2') return;
+    if (yaConocemos()) { location.replace(GRACIAS_CLASE); return; }
+    const p = leerPersona();
+    if (!p) return;
+    setPersona(p); setPaso(2);
+    const t = window.setTimeout(() => scrollToId(id, 100), 350);
+    return () => window.clearTimeout(t);
+  }, [id]);
 
   const anotar = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -80,7 +96,7 @@ function Inscripcion({ id }: { id?: string }) {
     setEstado('busy');
     const r = await enviarFormulario({ tipo: 'clase', formulario: 'Clase gratuita', origen: armarOrigen('clase'), nombre, email, sitio_web: String(fd.get('sitio_web') ?? ''), t: Date.now() - anti.inicio.current, token: anti.token.current });
     anti.reiniciar();
-    if (r === 'ok') { setPersona({ nombre, email }); setPaso(2); setEstado('idle'); return; }
+    if (r === 'ok') { if (yaConocemos()) { location.href = GRACIAS_CLASE; return; } setPersona({ nombre, email }); setPaso(2); setEstado('idle'); return; }
     setEstado(r === 'limite' ? 'limite' : 'error');
   };
 
@@ -100,7 +116,7 @@ function Inscripcion({ id }: { id?: string }) {
   };
 
   const opcion = (name: string, valor: string) => (
-    <label key={valor} className="flex items-center gap-2 text-body text-ink"><input type="radio" name={name} value={valor} className="h-4 w-4 accent-[#094372]" />{valor}</label>
+    <label key={valor} className="flex items-center gap-2 text-body text-ink"><input type="radio" name={name} value={valor} required className="h-4 w-4 accent-[#094372]" />{valor}</label>
   );
 
   return (

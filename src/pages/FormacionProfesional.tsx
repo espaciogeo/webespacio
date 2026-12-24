@@ -112,9 +112,9 @@ export function FranjaFlor({ titulo, kicker, children }: { titulo: string; kicke
     </section>
   );
 }
-const VIDEOS = ['6Sz_iQ3Al1g', 'AoXVntT4J5k', 'OChXAUjjsas', 'MCqYnVsQ5Do', 'foohKfmeD7M', 'JZGZVp04obw'];
+export const VIDEOS = ['6Sz_iQ3Al1g', 'AoXVntT4J5k', 'OChXAUjjsas', 'MCqYnVsQ5Do', 'foohKfmeD7M', 'JZGZVp04obw'];
 
-function Cita({ t }: { t: (typeof TESTIMONIOS)[number] }) {
+export function Cita({ t }: { t: { texto: string; nombre: string; lugar: string; pais: string } }) {
   return (
     <figure className="fp-card m-0 flex h-full flex-col rounded-[16px] bg-white p-5 text-[#094372] shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]">
       <span aria-hidden className="block font-display text-[40px] leading-[0.6] text-[#66cc99]">“</span>
@@ -132,7 +132,7 @@ function Cita({ t }: { t: (typeof TESTIMONIOS)[number] }) {
     </figure>
   );
 }
-function VideoCaja({ id }: { id: string }) {
+export function VideoCaja({ id }: { id: string }) {
   return (
     <div className="fp-card rounded-[16px] bg-white p-1.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.55)]">
       <Video provider="youtube" id={id} title="Testimonio en video" vertical chico />
@@ -150,9 +150,8 @@ export default function FormacionProfesional({ page }: { page: PageData }) {
   return (
     <>
       {/* 1 · Hero: texto a la izquierda, video a la derecha */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[8svh] tope">
+      <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[8svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-5">
-          <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Inscripciones abiertas</span></p>
           <MaskTitle text="Formación Profesional" className="display mt-6" style={{ fontSize: 'var(--fs-hero)', lineHeight: 0.98 }} />
           <p className="mt-6 max-w-[44ch] text-reading leading-relaxed text-ink-2">100% Online. Aval Internacional. Salida Laboral.</p>

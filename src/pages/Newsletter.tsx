@@ -23,7 +23,7 @@ export default function Newsletter() {
   };
   const input = 'h-14 w-full rounded-[14px] border-0 bg-[#f1f6fa] px-5 text-reading text-ink outline-none ring-1 ring-[var(--hair)] focus:ring-2 focus:ring-[var(--ochre)]';
   return (
-    <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[12svh] tope">
+    <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[12svh] tope">
       <div className="col-span-12 lg:col-span-6">
         <p className="kicker">News Geométrico</p>
         <MaskTitle text="Recibí el newsletter" className="display mt-4" style={{ fontSize: 'min(var(--fs-hero), clamp(38px, 4.4vw, 76px))', lineHeight: 1 }} />

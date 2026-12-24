@@ -5,9 +5,9 @@
 import { ArrowRight } from 'lucide-react';
 import type { PageData } from '../types';
 import { MaskTitle, Video } from '../components/site/Bits';
-import { experienciasEventos, IMG } from '../content/formaciones';
+import { IMG } from '../content/formaciones';
 import { h2 } from './FormacionProfesional';
-import { FOTO_EVENTO } from './Formaciones';
+import { EVENTOS, EventoBloque } from '../components/site/EventoBloque';
 import { PanelesFotos, ChecklistAntes } from '../components/site/ExperienciasUx';
 
 const FOTOS = [
@@ -18,8 +18,6 @@ const FOTOS = [
   { src: IMG.talleres[4], titulo: 'Meditar', texto: 'Con las formas, más allá de los 5 sentidos.' },
   { src: IMG.talleres[5], titulo: 'Celebrar', texto: '12 años escribiendo una historia juntos.' },
 ];
-// 11/12/2026: el Workshop Laberinto de Chartres (Vol. 3) ya no va; en esta página se muestra solo el retiro.
-const EVENTOS = experienciasEventos.filter((e) => !e.path.includes('buenos-aires-28-de-noviembre'));
 
 const ANTES = [
   { t: 'Ganas de aprender y vivir una experiencia única', tag: 'Sin experiencia previa' },
@@ -29,37 +27,12 @@ const ANTES = [
   { t: 'Si no podés ir, cambiás tu entrada por un ebook o curso', tag: 'Tranquilidad' },
 ];
 
-// Bloque del evento: foto cuadrada a la izquierda, información y botón a la derecha
-function EventoBloque({ e }: { e: (typeof experienciasEventos)[number] }) {
-  const foto = e.flyer || FOTO_EVENTO[e.path];
-  return (
-    <div className="grid grid-cols-12 items-center gap-x-10 gap-y-8 overflow-hidden rounded-[28px] bg-paper p-5 shadow-[0_24px_50px_-34px_rgb(9_67_114/0.55)] sm:p-8">
-      <a href={e.path} className="group col-span-12 block md:col-span-5">
-        <div className="aspect-square overflow-hidden rounded-[20px] bg-[#094372]">
-          {foto && <img src={foto} alt={`${e.nombre}, ${e.fecha}, ${e.lugar}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />}
-        </div>
-      </a>
-      <div className="col-span-12 min-w-0 md:col-span-7">
-        <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">{e.sub}</span></p>
-        <h3 className="mt-6 font-display text-[clamp(28px,3vw,42px)] font-medium leading-tight tracking-[-0.02em] text-ink">{e.nombre}</h3>
-        <dl className="mt-6 grid gap-3 text-[18px]">
-          <div className="flex gap-3"><dt className="w-[70px] flex-none text-ink-2">Fecha</dt><dd className="font-medium text-ink">{e.fecha}</dd></div>
-          <div className="flex gap-3"><dt className="w-[70px] flex-none text-ink-2">Lugar</dt><dd className="font-medium text-ink">{e.lugar}</dd></div>
-        </dl>
-        <p className="mt-6 max-w-[48ch] text-reading leading-relaxed text-ink-2">Una propuesta intensiva en el medio de la naturaleza: 2 noches y dos días con Monique, Pablo y equipo.</p>
-        <a href={e.path} className="btn btn-primary mt-8 inline-flex">Ver detalles y entradas <ArrowRight size={18} aria-hidden /></a>
-      </div>
-    </div>
-  );
-}
-
 export default function Experiencias(_: { page: PageData }) {
   return (
     <>
       {/* Hero: texto a la izquierda, video a la derecha */}
-      <section className="wrap grid grid-cols-12 items-center gap-x-6 gap-y-10 pb-[6svh] tope">
+      <section className="wrap grid grid-cols-12 items-start gap-x-6 gap-y-10 pb-[6svh] tope">
         <div className="col-span-12 min-w-0 lg:col-span-5">
-          <nav aria-label="Ruta" className="mb-5 text-small text-ink-2"><a href="/formaciones/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Formaciones</a> <span aria-hidden>/</span></nav>
           <p className="kicker"><span className="rounded-full bg-[#66cc99] px-3 py-1 text-[#094372]">Presenciales</span></p>
           <MaskTitle text="Experiencias Geométricas" className="display mt-6" style={{ fontSize: 'min(var(--fs-hero), clamp(40px, 4.4vw, 76px))', lineHeight: 0.98 }} />
           <p className="mt-6 max-w-[44ch] text-reading leading-relaxed text-ink-2">La energía de nuestras clases en vivo, en persona: eventos presenciales en tu ciudad junto a Monique, Pablo y todo el equipo.</p>
