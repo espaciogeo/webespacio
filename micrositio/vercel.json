@@ -1,0 +1,340 @@
+{
+  "installCommand": "cd .. && npm install",
+  "buildCommand": "cd .. && npm run build:micrositio",
+  "outputDirectory": "dist",
+  "framework": null,
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "compra_directa"
+        }
+      ],
+      "destination": "https://campus.espaciodegeometriasagrada.com/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "add-to-cart"
+        }
+      ],
+      "destination": "https://campus.espaciodegeometriasagrada.com/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "wc-api"
+        }
+      ],
+      "destination": "https://campus.espaciodegeometriasagrada.com/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-admin/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-admin/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:archivo((?!admin-ajax)[^/]+\\.php)",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-admin/:archivo",
+      "permanent": false
+    },
+    {
+      "source": "/courses/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/courses/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/courses/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/courses/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lessons/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/lessons/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/lessons/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/lessons/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/topics/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/topics/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/topics/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/topics/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/groups/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/groups/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/groups/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/groups/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/quizzes/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/quizzes/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/quizzes/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/quizzes/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/producto/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/producto/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/producto/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/producto/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-login.php",
+      "permanent": false
+    },
+    {
+      "source": "/wp-content/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-content/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-content/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wp-includes/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-includes/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-includes/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-includes/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "https://campus.espaciodegeometriasagrada.com/xmlrpc.php",
+      "permanent": false
+    },
+    {
+      "source": "/tienda/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/tienda/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/tienda/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/tienda/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/carrito/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/carrito/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/carrito/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/carrito/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/finalizar-compra/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/finalizar-compra/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/finalizar-compra/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/finalizar-compra/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/ingreso-a-la-plataforma/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/ingreso-a-la-plataforma/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/ingreso-a-la-plataforma/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/ingreso-a-la-plataforma/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/acceso/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/acceso/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/acceso/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/acceso/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mis-cursos/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mis-cursos/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/mis-cursos/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mis-cursos/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/ayuda/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/ayuda/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/ayuda/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/ayuda/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/tus-datos/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/tus-datos/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/mi-cuenta/tus-datos/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/mi-cuenta/tus-datos/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/registration/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/registration/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/registration-success/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-success/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/registration-success/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-success/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/registration-2/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-2/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/registration-2/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/registration-success-2/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-success-2/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/registration-success-2/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/registration-success-2/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/course-category/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/course-category/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/course-category/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/course-category/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/categoria-producto/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/categoria-producto/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/categoria-producto/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/categoria-producto/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/club-de-geometras/",
+      "destination": "/club-de-geometras/carta/",
+      "permanent": false
+    },
+    {
+      "source": "/libro/",
+      "destination": "/libro/carta/",
+      "permanent": false
+    },
+    {
+      "source": "/formaciones/experiencias/retiro-maldonado-uruguay/",
+      "destination": "/formaciones/experiencias/retiro-maldonado-uruguay/carta/",
+      "permanent": false
+    },
+    {
+      "source": "/:resto((?!api/|_vercel/|wp-|wc-api|club-de-geometras/carta(?:/|$)|libro/carta(?:/|$)|formaciones/experiencias/retiro-maldonado-uruguay/carta(?:/|$)|checkout(?:/|$)|pago-pendiente(?:/|$)|pago-confirmado(?:/|$)|club-de-geometras/bienvenida(?:/|$)|consulta-recibida(?:/|$)|descarga/7-trazos-gs27(?:/|$)|contacto(?:/|$)|arrepentimiento(?:/|$)|politica-de-privacidad(?:/|$)|descargo-de-responsabilidad(?:/|$)|responsabilidad-empresarial(?:/|$))[^.]+)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/wp-json/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-json/:path*/"
+    },
+    {
+      "source": "/wp-json/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-json/:path*"
+    },
+    {
+      "source": "/wc-api/:path*/",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wc-api/:path*/"
+    },
+    {
+      "source": "/wc-api/:path*",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wc-api/:path*"
+    },
+    {
+      "source": "/wp-admin/admin-ajax.php",
+      "destination": "https://campus.espaciodegeometriasagrada.com/wp-admin/admin-ajax.php"
+    }
+  ]
+}

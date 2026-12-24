@@ -11,7 +11,6 @@ import { Segmented } from '../components/site/Blocks';
 import { CajaOferta, SelectorPais, type Fila } from '../components/site/CajaOferta';
 import { Abanico } from '../components/site/Programa';
 import { Torbellino } from '../components/site/Torbellino';
-import type { PageData } from '../types';
 
 const CTA = '#precios';
 const h2 = { fontSize: 'var(--fs-h2)', lineHeight: 1.02 } as const;
@@ -110,7 +109,7 @@ const ITEMS_CLASE = [
   <>Si te gusta, seguís con el mensual o el anual</>,
 ];
 
-// OJO: estos links los usa solo la carta; la página normal va al checkout.
+// Los dos (página y carta) van al checkout propio desde el 24/12/2026; estos links directos quedan de respaldo.
 // Links de pago confirmados por Pablo (Brújula, 04/12/2026): ARS → Mercado Pago, USD → Stripe.
 const PRECIOS = {
   ARS: [
@@ -350,13 +349,13 @@ function Item({ children }: { children: ReactNode }) {
   return <li className="flex gap-3"><Check size={18} aria-hidden className="mt-1 flex-none text-[#66CC99]" /><span>{children}</span></li>;
 }
 
-// Checkout propio (21/12/2026). La carta (/club-de-geometras/carta/) sigue con los links de pago directos: Pablo la dejó como está.
+// Checkout propio (21/12/2026), también en la carta (24/12/2026).
 const PRODUCTO_POR_PLAN = ['club-clase', 'club-geometras', 'club-anual'];
 
-export default function ClubGeometras({ carta = false }: { page?: PageData; carta?: boolean }) {
+export default function ClubGeometras() {
   const [moneda, setMoneda] = useState<'ARS' | 'USD'>('ARS');
   const { resta, vencidos } = useBonosClub();
-  const planes = PRECIOS[moneda].map((p) => (vencidos ? { ...p, items: p.items.filter((x) => !esBono(x)) } : p)).map((pl, i) => (carta ? pl : { ...pl, href: `/checkout/?p=${PRODUCTO_POR_PLAN[i]}&r=${moneda === 'ARS' ? 'ar' : 'usd'}` }));
+  const planes = PRECIOS[moneda].map((p) => (vencidos ? { ...p, items: p.items.filter((x) => !esBono(x)) } : p)).map((pl, i) => ({ ...pl, href: `/checkout/?p=${PRODUCTO_POR_PLAN[i]}&r=${moneda === 'ARS' ? 'ar' : 'usd'}` }));
   return (
     <div className="club-pag">
       {/* 1 · Inicio */}

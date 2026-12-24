@@ -30,6 +30,8 @@ import Productores from './pages/Productores';
 import Newsletter from './pages/Newsletter';
 import Arrepentimiento from './pages/Arrepentimiento';
 import Legal from './pages/Legal';
+import Temporal from './pages/Temporal';
+import { MICROSITIO, esCarta } from './lib/micrositio';
 import { LEGALES } from './content/legales';
 import Embudo from './pages/Embudo';
 import { embudoDe } from './content/embudos';
@@ -50,8 +52,9 @@ const AppArea = import.meta.env.DEV || PLATAFORMA_ABIERTA ? lazy(() => import('.
 function View({ data }: { data: RouteData }) {
   switch (data.type) {
     case 'home': return <Home latest={data.latest} />;
+    case 'temporal': return <Temporal />;
     case 'clase': return <ClaseNueva />; // landing nueva (12/12/2026); la anterior queda en pages/ClaseGratuita.tsx
-    case 'page': { const emb = embudoDe(data.page.path); if (emb) return <Embudo {...emb} />; } if (LEGALES[data.page.path]) return <Legal path={data.page.path} />; return data.page.path.startsWith('/lectores/') ? <Lectores path={data.page.path} /> : data.page.path === '/libro/' ? <Libro page={data.page} latest={data.latest} /> : data.page.path === '/arrepentimiento/' ? <Arrepentimiento /> : data.page.path === '/contacto/' ? <Contacto page={data.page} /> : data.page.slug === 'que-hacemos' ? <QueHacemos page={data.page} latest={data.latest} /> : data.page.path === '/quienes-somos/' ? <QuienesSomos page={data.page} /> : data.page.path === '/formaciones/formacion-profesional/' ? <FormacionProfesional page={data.page} /> : data.page.path === '/formaciones/especializacion-en-terapias/' ? <EspecializacionTerapias page={data.page} /> : data.page.path === '/formaciones/armonizacion-de-espacios/' ? <EspecializacionArmonizacion page={data.page} /> : data.page.path === '/club-de-geometras/' || data.page.path === '/club-de-geometras/carta/' ? <ClubGeometras carta={data.page.path === '/club-de-geometras/carta/'} /> : data.page.path === '/descarga/7-trazos-gs27/' ? <DescargaEbook /> : data.page.path === '/formaciones/admision/' ? <Admision /> : data.page.path === '/newsletter/' ? <Newsletter /> : data.page.path === '/checkout/' ? <Checkout /> : data.page.path === '/tu-recomendacion/' ? <TuRecomendacion /> : data.page.path === '/consulta-recibida/' ? <ConsultaRecibida /> : data.page.path === '/clase-gratuita/gracias/' ? <ClaseGracias /> : data.page.path === '/club-de-geometras/bienvenida/' ? <ClubBienvenida /> : data.page.path === '/pago-confirmado/' ? <PagoConfirmado page={data.page} /> : data.page.path === '/formaciones/experiencias/postula-tu-espacio/' ? <PostulaEspacio page={data.page} /> : data.page.path === '/formaciones/experiencias/productores/' ? <Productores page={data.page} /> : data.page.path === '/formaciones/experiencias/retiro-maldonado-uruguay/' ? <RetiroUruguay page={data.page} /> : data.page.path === '/formaciones/experiencias/' ? <Experiencias page={data.page} /> : <WpPage page={data.page} />;
+    case 'page': { const emb = embudoDe(data.page.path); if (emb) return <Embudo {...emb} />; } if (LEGALES[data.page.path]) return <Legal path={data.page.path} />; return data.page.path.startsWith('/lectores/') ? <Lectores path={data.page.path} /> : data.page.path === '/libro/' || data.page.path === '/libro/carta/' ? <Libro page={data.page} latest={data.latest} carta={esCarta(data.page.path)} /> : data.page.path === '/arrepentimiento/' ? <Arrepentimiento /> : data.page.path === '/contacto/' ? <Contacto page={data.page} /> : data.page.slug === 'que-hacemos' ? <QueHacemos page={data.page} latest={data.latest} /> : data.page.path === '/quienes-somos/' ? <QuienesSomos page={data.page} /> : data.page.path === '/formaciones/formacion-profesional/' ? <FormacionProfesional page={data.page} /> : data.page.path === '/formaciones/especializacion-en-terapias/' ? <EspecializacionTerapias page={data.page} /> : data.page.path === '/formaciones/armonizacion-de-espacios/' ? <EspecializacionArmonizacion page={data.page} /> : data.page.path === '/club-de-geometras/' || data.page.path === '/club-de-geometras/carta/' ? <ClubGeometras /> : data.page.path === '/descarga/7-trazos-gs27/' ? <DescargaEbook /> : data.page.path === '/formaciones/admision/' ? <Admision /> : data.page.path === '/newsletter/' ? <Newsletter /> : data.page.path === '/checkout/' ? <Checkout /> : data.page.path === '/tu-recomendacion/' ? <TuRecomendacion /> : data.page.path === '/consulta-recibida/' ? <ConsultaRecibida /> : data.page.path === '/clase-gratuita/gracias/' ? <ClaseGracias /> : data.page.path === '/club-de-geometras/bienvenida/' ? <ClubBienvenida /> : data.page.path === '/pago-confirmado/' ? <PagoConfirmado page={data.page} /> : data.page.path === '/formaciones/experiencias/postula-tu-espacio/' ? <PostulaEspacio page={data.page} /> : data.page.path === '/formaciones/experiencias/productores/' ? <Productores page={data.page} /> : data.page.path.startsWith('/formaciones/experiencias/retiro-maldonado-uruguay/') ? <RetiroUruguay page={data.page} /> : data.page.path === '/formaciones/experiencias/' ? <Experiencias page={data.page} /> : <WpPage page={data.page} />;
     case 'archive': return <Archive data={data} />;
     case 'collection': return data.collection.title === formacionesIndex.title ? <Formaciones /> : data.collection.title === ebooksIndex.title ? <Ebooks /> : <Collection data={data.collection} />;
     case 'app': return <Suspense fallback={<div className="min-h-[70svh]" />}><AppArea /></Suspense>;
@@ -61,9 +64,11 @@ function View({ data }: { data: RouteData }) {
 }
 
 export default function App({ data }: { data: RouteData }) {
+  const inicioTemporal = data.type === 'temporal';
+  const temporal = inicioTemporal ? 'inicio' : MICROSITIO || (data.type === 'page' && esCarta(data.page.path)) ? 'carta' : undefined;
   return (
     <Routes>
-      <Route element={<SiteLayout isHome={data.type === 'home'} sinMenu={data.type === 'page' && (!!embudoDe(data.page.path) || data.page.path === '/club-de-geometras/carta/' || data.page.path.startsWith('/lectores/'))} />}>
+      <Route element={<SiteLayout isHome={data.type === 'home' || inicioTemporal} temporal={temporal} sinMenu={data.type === 'page' && (!!embudoDe(data.page.path) || data.page.path.startsWith('/lectores/'))} />}>
         <Route path="*" element={<View data={data} />} />
       </Route>
     </Routes>

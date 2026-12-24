@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:micrositio": "node scripts/micrositio.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "content:parse": "node scripts/parse-wxr.ts ../_export/espaciodegeometrasagrada.WordPress.2026-10-16.xml && node scripts/media.ts && rm -rf src/content/wp && cp -R ../_contenido/wp src/content/wp && node scripts/substack.ts",

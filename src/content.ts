@@ -18,7 +18,7 @@ export const links = {
   admision: '/formaciones/admision/',
   blog: '/newsletter/', // formulario propio: queda en nuestro CRM, ya no va a Substack (Pablo, 22/12/2026)
   contacto: `${SITE}/contacto/`,
-  acceso: 'https://campus.espaciodegeometriasagrada.com/', // plataforma de alumnos, aparte de la web (Pablo, 24/12/2026)
+  acceso: 'https://campus.espaciodegeometriasagrada.com/acceso/', // pantalla de ingreso de la plataforma (Pablo, 24/12/2026). Sin /acceso/ el campus rebota a la portada del dominio.
   quienesSomos: `${SITE}/quienes-somos/`,
   monique: `${SITE}/quienes-somos/monique-dumolin/`,
   pablo: `${SITE}/quienes-somos/pablo-pettinaroli/`,

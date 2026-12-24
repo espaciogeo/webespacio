@@ -31,7 +31,7 @@ const BANDERA: Record<string, string> = {
   'Emiratos Árabes': 'ae', Egipto: 'eg', Sudáfrica: 'za', 'Nueva Zelanda': 'nz',
 };
 
-export default function Libro({ page, latest = [] }: { page: PageData; latest?: PostCard[] }) {
+export default function Libro({ page, latest = [], carta = false }: { page: PageData; latest?: PostCard[]; carta?: boolean }) {
   const compra = page.sections.flatMap((s) => s.blocks).find((b) => b.t === 'bookbuy') as Extract<Block, { t: 'bookbuy' }> | undefined;
   const [vive, setVive] = useState<'ar' | 'mundo'>('ar');
   const paises = compra?.world.countries ?? [];
@@ -129,18 +129,18 @@ export default function Libro({ page, latest = [] }: { page: PageData; latest?: 
 
       {/* Los 4 pilares */}
       <section className="wrap py-[var(--section-y)]">
-        <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>Los 4 pilares del libro, y dónde seguir</h2>
+        <h2 className="font-display font-medium tracking-[-0.03em] text-ink" style={h2}>{carta ? 'Los 4 pilares del libro' : 'Los 4 pilares del libro, y dónde seguir'}</h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PILARES.map((p) => (
-            <a key={p.t} href={p.href} className="group flex flex-col overflow-hidden rounded-[22px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
+          {PILARES.map((p) => { const Caja = carta ? 'div' : 'a'; return (
+            <Caja key={p.t} {...(carta ? {} : { href: p.href })} className="group flex flex-col overflow-hidden rounded-[22px] bg-paper shadow-[inset_0_0_0_1px_var(--line-2)]">
               <span className="relative block aspect-[4/3] overflow-hidden"><Img name={p.img} alt="" sizes="(min-width:1024px) 24vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></span>
               <span className="flex flex-1 flex-col p-6">
                 <b className="font-display text-[22px] font-semibold leading-tight text-ink">{p.t}</b>
                 <span className="mt-2 flex-1 text-[16px] leading-relaxed text-ink-2">{p.x}</span>
-                <span className="link-arrow mt-5 self-start">{p.cta} <ArrowRight size={16} aria-hidden /></span>
+                {!carta && <span className="link-arrow mt-5 self-start">{p.cta} <ArrowRight size={16} aria-hidden /></span>}
               </span>
-            </a>
-          ))}
+            </Caja>
+          ); })}
         </div>
       </section>
 

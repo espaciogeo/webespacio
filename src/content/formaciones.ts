@@ -971,6 +971,10 @@ export const clubGeometrasCarta = page({
   noindex: true,
 });
 
+// Libro y retiro en formato carta para el micrositio temporal (24/12/2026): mismo contenido, sin menú ni salidas al resto de la web. Sin indexar.
+export const libroCarta = { ...libro, slug: 'libro-carta', path: '/libro/carta/', noindex: true };
+export const retiroCarta = { ...eventoUruguay, slug: 'retiro-maldonado-uruguay-carta', path: '/formaciones/experiencias/retiro-maldonado-uruguay/carta/', breadcrumb: undefined, noindex: true };
+
 // Página de descarga del ebook 7 Trazos (11/12/2026): adonde vuelven Stripe y Mercado Pago después de pagar. Sin indexar.
 export const descarga7Trazos = page({
   slug: 'descarga-7-trazos',
@@ -1002,4 +1006,4 @@ const embudos = EMBUDOS.flatMap((e) => ([['venta', `${e.titulo} · ${e.bajada}`]
   .map(([paso, t]) => page({ slug: `${e.id}-${paso}`, path: rutaDe(e, paso), title: e.titulo, source: 'workshop.espaciodegeometriasagrada.com', seo: { title: t, description: paso === 'venta' ? e.intro.replace(/\*\*/g, '') : '' }, sections: [], noindex: true })));
 const lectores = [['', 'Recursos para lectores del libro'], ['bienvenida', 'Te damos la bienvenida'], ...CAPITULOS.map((c) => [c.id, c.t])]
   .map(([id, t]) => page({ slug: `lectores${id ? `-${id}` : ''}`, path: `/lectores/${id ? `${id}/` : ''}`, title: t, source: 'libro.espaciodegeometriasagrada.com', seo: { title: `${t} · Zona de lectores`, description: '' }, sections: [], noindex: true }));
-export const externas = [...lectores, ...embudos, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, newsletter, arrepentimiento, libro, clubGeometras, clubGeometrasCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];
+export const externas = [...lectores, ...embudos, tuRecomendacion, armonizacion, terapias, admision, club, experiencias, eventoBsAs, eventoUruguay, postulaEspacio, productores, newsletter, arrepentimiento, libro, clubGeometras, clubGeometrasCarta, libroCarta, retiroCarta, descarga7Trazos, checkout, consultaRecibida, claseGracias, clubBienvenida, pagoPendiente, ...ebooks];

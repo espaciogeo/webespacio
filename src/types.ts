@@ -60,6 +60,7 @@ export type Head = { title: string; description: string; canonical: string; imag
 export type RouteData = { head: Head } & (
   | { type: 'home'; latest?: PostCard[] }
   | { type: 'clase' }
+  | { type: 'temporal' }
   | { type: '404' }
   | { type: 'app' }
   | { type: 'page'; page: PageData; latest?: PostCard[] }
