@@ -6,9 +6,11 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = path.resolve('dist');
 const ORIGIN = 'https://espaciodegeometriasagrada.com';
-// WordPress sigue atendiendo plataforma, tienda y formularios. Cuando el dominio apunte al sitio nuevo,
-// WordPress tiene que quedar accesible en este origen (configurable).
-const LEGACY = process.env.LEGACY_ORIGIN || 'https://wp.espaciodegeometriasagrada.com';
+// WordPress (plataforma de alumnos y tienda) pasa a campus. (Pablo, 24/12/2026). Cuando el dominio apunte al
+// sitio nuevo, las direcciones viejas de los alumnos se redirigen a la misma página en este origen.
+const LEGACY = process.env.LEGACY_ORIGIN || 'https://campus.espaciodegeometriasagrada.com';
+// false = temporales (307), para poder corregir sin que el navegador las recuerde. Pasar a true cuando esté todo probado.
+const LEGACY_PERMANENTE = false;
 
 const { routes, render, notFoundData, movedRedirects, subdomainRedirects, libroLocal } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -72,8 +74,21 @@ for (let i = redirects.length - 1; i >= 0; i--) { if (seen.has(redirects[i][0]))
 const prerendered = new Set(written.map((w) => w.path));
 const clash = redirects.filter(([a]) => prerendered.has(a));
 if (clash.length) console.warn('redirecciones que pisan rutas prerenderizadas:', clash);
-const proxyPrefixes = site.legacyPrefixes.map((p) => p.replace(/\/$/, ''));
-const proxyPages = site.legacyPages.map((p) => p.replace(/\/$/, ''));
+const sinBarra = (p) => p.replace(/\/$/, '');
+// Se atienden sin cambiar la dirección: los usan programas (avisos de pago de WooCommerce), que pueden no seguir una redirección.
+const legacyProxy = ['/wp-json', '/wc-api'];
+// wp-admin va aparte: admin-ajax.php (formularios viejos de la web) no se puede redirigir.
+const legacyMovidas = [...new Set([...site.legacyPrefixes, ...site.legacyPages, '/course-category/', '/categoria-producto/'].map(sinBarra))]
+  .filter((p) => p !== '/wp-admin' && !legacyProxy.includes(p));
+const aLegacy = (source, destination, has) => ({ source, ...(has && { has }), destination: `${LEGACY}${destination}`, permanent: LEGACY_PERMANENTE });
+const legacyRedirects = [
+  // enlaces y avisos de WooCommerce sobre la portada (?compra_directa=, ?add-to-cart=, ?wc-api=). Van como redirección: en Vercel la portada le gana a un rewrite.
+  ...['compra_directa', 'add-to-cart', 'wc-api'].map((key) => aLegacy('/', '/', [{ type: 'query', key }])),
+  aLegacy('/wp-admin', '/wp-admin/'), aLegacy('/wp-admin/', '/wp-admin/'),
+  aLegacy('/wp-admin/:archivo((?!admin-ajax)[^/]+\\.php)', '/wp-admin/:archivo'),
+  // Con y sin barra final: la regla sin barra no agarra /acceso/ ni las clases, que en WordPress terminan en barra.
+  ...legacyMovidas.flatMap((p) => (p.endsWith('.php') ? [aLegacy(p, p)] : [`${p}/:path*/`, `${p}/:path*`].map((ruta) => aLegacy(ruta, ruta)))),
+];
 // Subdominios traídos al sitio: solo actúan cuando ese host apunte a este deploy (cambio de dominio).
 const hostRules = subdomainRedirects.map((r) => ({ ...r, source: r.from === '/*' ? '/:path*' : r.from === '/' ? '/' : r.from, destination: ORIGIN + r.to }));
 const vercel = {
@@ -84,12 +99,12 @@ const vercel = {
     ...libroLocal.reglas.flatMap(([de, a]) => (de === '/' ? ['/'] : [de, `${de}/`]).map((source) => ({ source, has: [{ type: 'host', value: libroLocal.host }], destination: a, permanent: false }))),
     ...hostRules.map((r) => ({ source: r.source, has: [{ type: 'host', value: r.host }], destination: r.destination, permanent: true })),
     ...redirects.map(([source, destination]) => ({ source, destination, permanent: true })),
+    // Plataforma de alumnos y tienda → campus. Van al final: las mudanzas propias de la web tienen prioridad.
+    ...legacyRedirects,
   ],
   rewrites: [
-    // checkout directo de WooCommerce (?compra_directa=ID): lo sigue atendiendo WordPress
-    { source: '/', has: [{ type: 'query', key: 'compra_directa' }], destination: `${LEGACY}/` },
-    ...proxyPrefixes.map((p) => ({ source: p.endsWith('.php') ? p : `${p}/:path*`, destination: p.endsWith('.php') ? `${LEGACY}${p}` : `${LEGACY}${p}/:path*` })),
-    ...proxyPages.map((p) => ({ source: `${p}/:path*`, destination: `${LEGACY}${p}/:path*` })),
+    ...legacyProxy.flatMap((p) => [`${p}/:path*/`, `${p}/:path*`].map((ruta) => ({ source: ruta, destination: `${LEGACY}${ruta}` }))),
+    { source: '/wp-admin/admin-ajax.php', destination: `${LEGACY}/wp-admin/admin-ajax.php` },
     // Academia: las rutas internas (curso, lección) se resuelven en el navegador
     { source: '/academia/:path+', destination: '/academia/index.html' },
     { source: '/ingresar/:path+', destination: '/ingresar/index.html' },
@@ -101,17 +116,18 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
   ...hostRules.map((r) => `https://${r.host}${r.from === '/*' ? '/*' : r.from}  ${r.destination}  301!`),
   '',
   '# Checkout directo de WooCommerce',
-  `/ compra_directa=:id  ${LEGACY}/?compra_directa=:id  200`,
+  `/ compra_directa=:id  ${LEGACY}/?compra_directa=:id  302`,
   '',
   '# 301: rutas viejas',
   ...redirects.map(([a, b]) => `${a}  ${b}  301`),
   '',
-  '# Proxy (200): plataforma de estudiantes, cursos, tienda y formularios siguen en WordPress',
-  ...proxyPrefixes.map((p) => (p.endsWith('.php') ? `${p}  ${LEGACY}${p}  200` : `${p}/*  ${LEGACY}${p}/:splat  200`)),
-  ...proxyPages.map((p) => `${p}/*  ${LEGACY}${p}/:splat  200`),
+  '# Plataforma de alumnos y tienda: siguen en WordPress, en campus.',
+  `/wp-admin/admin-ajax.php  ${LEGACY}/wp-admin/admin-ajax.php  200`,
+  ...legacyProxy.map((p) => `${p}/*  ${LEGACY}${p}/:splat  200`),
+  ...['/wp-admin', ...legacyMovidas].map((p) => (p.endsWith('.php') ? `${p}  ${LEGACY}${p}  302` : `${p}/*  ${LEGACY}${p}/:splat  302`)),
   '',
 ].join('\n'));
 fs.writeFileSync(path.resolve('dist-ssr/routes.json'), JSON.stringify(written, null, 1));
 
 const byType = written.reduce((a, w) => ((a[w.type] = (a[w.type] || 0) + 1), a), {});
-console.log('prerenderizadas', written.length, 'rutas', byType, '· sitemap', urls.length, '· redirecciones', redirects.length, '+', hostRules.length, 'de subdominio · proxy', proxyPrefixes.length + proxyPages.length + 1);
+console.log('prerenderizadas', written.length, 'rutas', byType, '· sitemap', urls.length, '· redirecciones', redirects.length, '+', hostRules.length, 'de subdominio · a campus', legacyRedirects.length);
