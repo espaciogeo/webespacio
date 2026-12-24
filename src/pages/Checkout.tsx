@@ -1,6 +1,7 @@
 // Checkout propio (/checkout/?p=ID), 12/12/2026. Izquierda: producto + order bumps. Derecha: email, dónde paga y botón.
 // El nombre NO se pide acá: lo carga una sola vez en Mercado Pago o Stripe (como titular de la tarjeta).
 // El email sí: viaja precargado al medio de pago, así no lo escribe dos veces.
+import { TIPO_ENVIO, servidor } from '../lib/micrositio';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Lock } from 'lucide-react';
 import { esBonoFundador, useBonosClub } from '../lib/bonosClub';
@@ -86,7 +87,7 @@ export default function Checkout() {
     if (transf) return;
     setBusy(true);
     try {
-      const r = await fetch('/api/pagar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region, medicion: datosMedicion(), ...(p.envio ? { envio: { provincia, cp: cp.trim(), modo } } : {}) }) });
+      const r = await fetch(servidor('pagar'), { method: 'POST', headers: { 'content-type': TIPO_ENVIO }, body: JSON.stringify({ producto: p.id, bumps, email: email.trim(), region, medicion: datosMedicion(), ...(p.envio ? { envio: { provincia, cp: cp.trim(), modo } } : {}) }) });
       const d = await r.json().catch(() => ({}));
       if (d.prueba) { setPrueba(d as Prueba); setBusy(false); return; }
       if (!r.ok || !d.url) throw new Error(d.error || 'No pudimos iniciar el pago. Probá de nuevo.');

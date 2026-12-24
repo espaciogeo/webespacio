@@ -7,11 +7,12 @@
 import { costoEnvio, type Envio } from '../src/content/envios.js';
 import { PRODUCTOS, MONEDA, bumpsDe, type Region } from '../src/content/productos.js';
 import { leerMedicion } from './_meta.js';
+import { conPermiso, origenPermitido } from './_origen.js';
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
 const INTERVALO = { mes: 'month', año: 'year' } as const;
 
-export async function POST(request: Request) {
+async function atender(request: Request) {
   let body: { producto?: string; bumps?: string[]; email?: string; region?: Region; envio?: Partial<Envio>; medicion?: unknown };
   try { body = await request.json(); } catch { return json({ error: 'Pedido inválido' }, 400); }
 
@@ -45,7 +46,8 @@ export async function POST(request: Request) {
   }
   const conSuscripcion = items.some((i) => i.cada);
 
-  const origin = new URL(request.url).origin;
+  const servidor = new URL(request.url).origin;
+  const origin = origenPermitido(request) || servidor; // adónde vuelve el comprador
   // Vuelta: la página del producto (con ?sumo= los bumps). Si el producto vuelve a un formulario de alta (Club) pero
   // se sumó algo descargable (ebooks), vuelve a esa descarga con ?sumo=ID del producto, que muestra el botón al formulario.
   const esAlta = (v: string) => v.startsWith('http') || v.startsWith('/club-de-geometras/bienvenida/');
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
           payer: { email },                       // llega precargado: no lo vuelve a escribir
           back_urls: { success: vuelta, pending: `${origin}/pago-pendiente/`, failure: `${volverAlCheckout}&error=pago` },
           ...(origin.startsWith('https://') ? { auto_return: 'approved' } : {}), // Mercado Pago no lo acepta en localhost
-          ...(origin.startsWith('https://') ? { notification_url: `${origin}/api/avisos-pago` } : {}), // confirma el pago solo (api/avisos-pago.ts)
+          ...(servidor.startsWith('https://') ? { notification_url: `${servidor}/api/avisos-pago` } : {}), // confirma el pago solo (api/avisos-pago.ts)
           external_reference: referencia,
           statement_descriptor: 'GEOMETRIA SAGRADA',
           ...(p.cuotas ? { payment_methods: { installments: p.cuotas } } : {}),
@@ -108,3 +110,5 @@ export async function POST(request: Request) {
     return json({ error: 'No pudimos conectar con el medio de pago. Probá de nuevo.' }, 502);
   }
 }
+
+export const POST = conPermiso(atender);

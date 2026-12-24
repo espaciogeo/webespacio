@@ -3,6 +3,7 @@
 //   · Cada conversión lleva un número (event_id) que también manda el servidor: Meta cuenta una sola.
 //   · A Analytics va por Tag Manager (evento egs_conversion). Qué se avisa en cada caso: content/conversiones.ts.
 import { META_PIXEL, conversionDeCheckout, conversionDeFormulario, type Conversion } from '../content/conversiones';
+import { TIPO_ENVIO, servidor } from './micrositio';
 import type { Region } from '../content/productos';
 
 type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; push: unknown; loaded: boolean; version: string; disablePushState?: boolean };
@@ -128,7 +129,7 @@ export function avisarCheckout(producto: string, region: Region): void {
     aMeta(c, id);
     for (let i = 0; i < 10 && !cookie('_fbp'); i++) await espera(200); // la cookie la crea el píxel al cargar
     const medicion = datosMedicion(id);
-    if (medicion.acepta) await fetch('/api/evento', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ producto, region, medicion }) }).catch(() => {});
+    if (medicion.acepta) await fetch(servidor('evento'), { method: 'POST', keepalive: true, headers: { 'content-type': TIPO_ENVIO }, body: JSON.stringify({ producto, region, medicion }) }).catch(() => {});
   };
   const e = leerEleccion();
   if (e === 'si') void avisar();

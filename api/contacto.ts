@@ -15,6 +15,7 @@ import { createHash, randomInt } from 'node:crypto';
 import { PROXIMA_CLASE_GRATUITA } from '../src/content/formularios.js';
 import { conversionDeFormulario } from '../src/content/conversiones.js';
 import { avisarAMeta, leerMedicion } from './_meta.js';
+import { conPermiso } from './_origen.js';
 
 const LIMITE_POR_HORA = 2;          // envíos por hora por conexión o por email
 const TIEMPO_MINIMO_MS = 3000;      // un humano tarda más de 3 s en completar el formulario
@@ -169,7 +170,7 @@ function codigoDe(prefijo: string): string {
   return `${prefijo}-${dia}-${Array.from({ length: 5 }, () => abc[randomInt(abc.length)]).join('')}`;
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function atender(req: Request): Promise<Response> {
   let e: Entrada;
   try {
     const crudo = await req.text();
@@ -289,6 +290,8 @@ export async function POST(req: Request): Promise<Response> {
 
   return json(200, { ok: true, ...(conocido ? { conocido: true } : {}) });
 }
+
+export const POST = conPermiso(atender);
 
 export function GET(): Response {
   return json(405, { ok: false });

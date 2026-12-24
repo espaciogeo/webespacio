@@ -26,7 +26,7 @@ export default function Temporal() {
           </div>
           <div className="wrap relative flex h-full flex-col justify-end pb-[max(28px,6svh)] pt-24 lg:justify-center lg:pb-0 lg:pt-20">
             <div className="lg:max-w-[46vw]">
-              <h1 id="hero-title" className={`u237 display hero-playfair mb-6 select-none lg:mb-8 ${ready || reduced ? 'is-in is-drawn' : ''}`} style={{ fontSize: 'clamp(44px, min(13vw, 19svh), 112px)' }}>
+              <h1 id="hero-title" className={`u237 display hero-playfair mb-6 select-none lg:mb-8 ${ready || reduced ? 'is-in is-drawn' : ''}`} style={{ whiteSpace: 'nowrap', fontSize: desktop ? 'min(6.6vw, 19svh, 124px)' : 'min(13vw, 14svh, 112px)' }}>
                 <span className="u237-ln"><span className="u237-in" style={linea(0)}>Todo empieza</span></span>
                 <span className="u237-ln relative">
                   <span className="relative inline-block">

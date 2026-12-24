@@ -1,6 +1,7 @@
 // Formularios propios de la web (12/12/2026). Siguen la REGLA DE FORMULARIOS de src/content/formularios.ts.
 // Mandan los datos a /api/contacto (servidor de Vercel): anti-spam, Supabase, planilla, aviso a info@ y mail a la persona.
 // Llevan un "asunto" oculto que dice desde qué página escribió la persona.
+import { TIPO_ENVIO, servidor } from '../../lib/micrositio';
 import { Telefono } from './Telefono';
 import { prepararFormulario } from '../../lib/medicion';
 import { despuesDeAnotarse, guardarPersona, recordar } from '../../lib/persona';
@@ -127,9 +128,9 @@ export async function enviarPedido(d: Envio): Promise<{ estado: Resultado; codig
     const token = d.token || otro?.token.current || '';
     const t = d.t + (Date.now() - desde);
     otro?.reiniciar(); // cada control sirve una sola vez
-    const res = await fetch('/api/contacto', {
+    const res = await fetch(servidor('contacto'), {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': TIPO_ENVIO },
       body: JSON.stringify({ ...d, token, t, pagina: location.href.split('#')[0], utm: utmDeLaUrl(), medicion }),
     });
     const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; codigo?: string; conocido?: boolean } | null;

@@ -9,3 +9,6 @@ export const MENU_TEMPORAL = [
   { label: 'Próximo retiro', href: '/formaciones/experiencias/retiro-maldonado-uruguay/carta/' },
 ];
 export const esCarta = (ruta: string) => ruta.endsWith('/carta/');
+// El micrositio no tiene claves: usa el servidor de la web de prueba (api/_origen.ts). Va como texto para que el navegador lo mande sin consulta previa.
+export const servidor = (ruta: 'pagar' | 'contacto' | 'evento') => (MICROSITIO ? `https://webespacio.vercel.app/api/${ruta}/` : `/api/${ruta}`);
+export const TIPO_ENVIO = MICROSITIO ? 'text/plain' : 'application/json';
