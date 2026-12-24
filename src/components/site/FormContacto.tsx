@@ -36,6 +36,18 @@ function cargarTurnstile(): Promise<void> {
   return cargaTurnstile;
 }
 
+// Controles anti-spam de la página. Quien completa rápido puede apretar "Enviar" antes de que Cloudflare termine:
+// el envío lo espera hasta 12 s en vez de dar error (24/12/2026, le pasó a Pablo en la clase gratuita).
+type Control = { token: { current: string }; reiniciar: () => void };
+const controles = new Set<Control>();
+async function esperarControl(): Promise<Control | null> {
+  for (let i = 0; i < 48; i++) {
+    for (const c of controles) if (c.token.current) return c;
+    await new Promise((ok) => { setTimeout(ok, 250); });
+  }
+  return null;
+}
+
 // Anti-spam reutilizable: Turnstile (casi siempre invisible), campo trampa y tiempo desde que se abrió la página.
 export function useAntiSpam(dark = false) {
   const caja = useRef<HTMLDivElement>(null);
@@ -45,6 +57,8 @@ export function useAntiSpam(dark = false) {
   const uid = useId();
   useEffect(() => {
     let vivo = true;
+    const control: Control = { token, reiniciar: () => { token.current = ''; if (widget.current && window.turnstile) window.turnstile.reset(widget.current); } };
+    controles.add(control);
     cargarTurnstile().then(() => {
       if (!vivo || !caja.current || !window.turnstile) return;
       widget.current = window.turnstile.render(caja.current, {
@@ -57,7 +71,7 @@ export function useAntiSpam(dark = false) {
         'error-callback': () => { token.current = ''; },
       });
     }).catch(() => { /* si no carga, el servidor rechaza y se muestra el error */ });
-    return () => { vivo = false; if (widget.current && window.turnstile) window.turnstile.remove(widget.current); };
+    return () => { vivo = false; controles.delete(control); if (widget.current && window.turnstile) window.turnstile.remove(widget.current); };
   }, [dark]);
   const reiniciar = () => { token.current = ''; if (widget.current && window.turnstile) window.turnstile.reset(widget.current); };
   const Trampa = () => (
@@ -108,16 +122,21 @@ export async function enviarFormulario(d: Envio): Promise<Resultado> { return (a
 export async function enviarPedido(d: Envio): Promise<{ estado: Resultado; codigo?: string }> {
   const { medicion, avisar } = prepararFormulario(d.tipo, d.programa, d.recomendacion);
   try {
+    const desde = Date.now();
+    const otro = d.token ? null : await esperarControl();
+    const token = d.token || otro?.token.current || '';
+    const t = d.t + (Date.now() - desde);
+    otro?.reiniciar(); // cada control sirve una sola vez
     const res = await fetch('/api/contacto', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...d, pagina: location.href.split('#')[0], utm: utmDeLaUrl(), medicion }),
+      body: JSON.stringify({ ...d, token, t, pagina: location.href.split('#')[0], utm: utmDeLaUrl(), medicion }),
     });
     const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; codigo?: string; conocido?: boolean } | null;
     if (res.ok && j?.ok) {
       if (d.tipo === 'clase') { guardarPersona({ nombre: d.nombre, email: d.email }); if (j.conocido) recordar(); }
       if (['clase-perfil', 'club', 'inscripcion-retiro', 'ficha'].includes(d.tipo)) recordar();
-      if (!d.sitio_web && d.t >= 3000) await avisar(); // a los bots el servidor también les contesta "ok", sin guardar nada
+      if (!d.sitio_web && t >= 3000) await avisar(); // a los bots el servidor también les contesta "ok", sin guardar nada
       return { estado: 'ok', codigo: j.codigo };
     }
     if (j?.error === 'limite' || j?.error === 'verificacion') return { estado: j.error };
